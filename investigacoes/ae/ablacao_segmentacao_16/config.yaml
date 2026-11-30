@@ -1,0 +1,17 @@
+# Ablacion: fondo original (A) vs fondo blanco (B), memorizacion 16 imagenes.
+# Solo escribe dentro de investigacoes/ae/ablacao_segmentacao_16/
+
+repo_root: ../../..
+dataset_dir: ../../../data/segmentado_128_v1
+originals_root: ../../../data
+image_size: 128
+latent_dim: 64
+lr: 0.0002
+batch_size: 16
+total_steps: 4400
+eval_steps: [0, 100, 500, 1000, 2000, 4400]
+selection_seed: 20261130
+train_seed: 20261130
+min_animal_frac: 0.20
+min_animal_frac_letterbox: 0.25
+device: null

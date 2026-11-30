@@ -1,0 +1,61 @@
+{
+  "checkpoint": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/main/block_00/ae/best.pt",
+  "family": "ae",
+  "seed_train": 921510790,
+  "epoch_metadata": 21,
+  "next_epoch_metadata": 22,
+  "global_step": 968,
+  "best_metric": 0.05495211109519005,
+  "prior_fitted_flag": true,
+  "config": {
+    "epochs": 100,
+    "batch_size": 32,
+    "lr": 0.0002,
+    "image_size": 128,
+    "extra": {}
+  },
+  "breed_names": [
+    "Bengal",
+    "Birman",
+    "Egyptian_Mau",
+    "Ragdoll",
+    "Siamese",
+    "american_bulldog",
+    "basset_hound",
+    "beagle",
+    "boxer",
+    "english_cocker_spaniel"
+  ],
+  "breed_to_idx": {
+    "Bengal": 0,
+    "Birman": 1,
+    "Egyptian_Mau": 2,
+    "Ragdoll": 3,
+    "Siamese": 4,
+    "american_bulldog": 5,
+    "basset_hound": 6,
+    "beagle": 7,
+    "boxer": 8,
+    "english_cocker_spaniel": 9
+  },
+  "input_transform": "RGB uint8/255 -> [-1,1]; resize bilineal solo si size!=image_size",
+  "output_display": "tensor_to_rgb_uint8: (x+1)/2 clamp [0,1] *255 (sin min-max por imagen)",
+  "decoder_activation": "Tanh -> [-1,1]",
+  "notes_uncertain": [],
+  "weight_epoch_inference": {
+    "metadata_epoch": 21,
+    "global_step": 968,
+    "note": "Tras el entrenamiento, fit_empirical_prior sobreescribe best.pt/last.pt con state_dict del modelo actual (fin de bucle) + prior. El campo epoch del checkpoint puede quedar desfasado respecto a los pesos.",
+    "estimated_steps_per_epoch_if_100_epochs": 9
+  },
+  "prior_stats": {
+    "mean_abs_prior_mean": 3.2983646392822266,
+    "prior_std_mean": 9.966104507446289,
+    "prior_std_min": 6.572777271270752,
+    "prior_std_max": 15.07337760925293,
+    "shape": [
+      10,
+      64
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+# Diagnostico AE + prior por raza (solo lectura del resto del repo).
+repo_root: ../..
+checkpoint: ../../runs/main/block_00/ae/best.pt
+dataset_dir: ../../data/segmentado_128_v1
+originals_root: ../../data
+image_size: 128
+selection_seed: 20261129
+n_per_breed_split: 2
+device: null  # resolve_device (mps>cuda>cpu)
+out_dir: out

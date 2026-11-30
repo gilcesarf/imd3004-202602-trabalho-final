@@ -1,0 +1,17 @@
+id,breed,species,seg_status,mask_source,animal_area_fraction_manifest,animal_frac_letterbox,animal_pixels,fg_mae_a_vs_b,b_vs_composed_disk_mae,rebuild,image_path
+39f9d2efdca8a155,Bengal,cat,ok,deeplabv3,0.7499441340782123,0.67462158203125,11053,0.0032243928872048855,0.0,letterbox_original + composed_disk,images/Bengal_150.jpg
+18a8361fd271d758,Birman,cat,ok,deeplabv3,0.8687139689578715,0.781005859375,12796,0.001393613638356328,0.0,letterbox_original + composed_disk,images/Birman_51.jpg
+4933e8d551f202fd,Egyptian_Mau,cat,ok,deeplabv3,0.7959333333333334,0.5712890625,9360,0.003037120681256056,0.0,letterbox_original + composed_disk,images/Egyptian_Mau_109.jpg
+209f71efc262518a,Ragdoll,cat,ok,deeplabv3,0.9234414414414416,0.61328125,10048,0.0009602275094948709,0.0,letterbox_original + composed_disk,images/Ragdoll_128.jpg
+66920a2a9c006ec2,Ragdoll,cat,ok,deeplabv3,0.8448734939759036,0.5611572265625,9194,0.0007340678130276501,0.0,letterbox_original + composed_disk,images/Ragdoll_111.jpg
+b9930aaaafdbeecd,Ragdoll,cat,ok,deeplabv3,0.8813273273273273,0.584716796875,9580,0.00223941495642066,0.0,letterbox_original + composed_disk,images/Ragdoll_44.jpg
+383c80a9fce2b13b,Siamese,cat,ok,deeplabv3,0.9244264264264264,0.61334228515625,10049,0.002010280266404152,0.0,letterbox_original + composed_disk,images/Siamese_151.jpg
+b09ec0a6d78cfdab,Siamese,cat,ok,deeplabv3,0.8191492329149233,0.6524658203125,10690,0.0018053645035251975,0.0,letterbox_original + composed_disk,images/Siamese_232.jpg
+440f90d48cd514a6,american_bulldog,dog,fallback,trimap_fallback,0.7237973333333333,0.54339599609375,8903,0.00217008450999856,0.0,native_mask+letterbox,images/american_bulldog_172.jpg
+3d445dff45325a91,basset_hound,dog,fallback,trimap_fallback,0.7825653333333333,0.58709716796875,9619,0.0036050654016435146,0.0,native_mask+letterbox,images/basset_hound_181.jpg
+b6daae2a13a5083d,basset_hound,dog,fallback,trimap_fallback,0.8494285300925926,0.84979248046875,13923,0.00217789807356894,0.0,native_mask+letterbox,images/basset_hound_151.jpg
+91a9411279e9ef0c,beagle,dog,fallback,trimap_fallback,0.7877186700767264,0.6142578125,10064,0.0038958510849624872,0.0,native_mask+letterbox,images/beagle_47.jpg
+ff54eac26fc19017,beagle,dog,fallback,trimap_fallback,0.740251497005988,0.4971923828125,8146,0.003423308953642845,0.0,native_mask+letterbox,images/beagle_14.jpg
+26e023bb466e70a2,boxer,dog,fallback,trimap_fallback,0.88916,0.889404296875,14572,0.002037034137174487,0.0,native_mask+letterbox,images/boxer_97.jpg
+52e4a3bd3cea3978,boxer,dog,fallback,trimap_fallback,0.7322107623318386,0.6522216796875,10686,0.00395961245521903,0.0,native_mask+letterbox,images/boxer_101.jpg
+5e9c5c3eb3367ef1,english_cocker_spaniel,dog,fallback,trimap_fallback,0.7335195195195195,0.4866943359375,7974,0.004898108076304197,0.0,native_mask+letterbox,images/english_cocker_spaniel_29.jpg

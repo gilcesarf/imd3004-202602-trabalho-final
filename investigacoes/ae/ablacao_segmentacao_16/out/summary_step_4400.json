@@ -1,0 +1,10 @@
+{
+  "n": 16,
+  "delta_animal_mean": 0.0011900801910087466,
+  "delta_animal_median": 0.0012258198112249374,
+  "n_B_better": 0,
+  "n_A_better": 16,
+  "n_tie": 0,
+  "mae_animal_A_mean": 0.009435638377908617,
+  "mae_animal_B_mean": 0.010625718568917364
+}

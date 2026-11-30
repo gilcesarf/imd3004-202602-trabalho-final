@@ -85,6 +85,12 @@ def stats_from_features(feats: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return mu, sigma
 
 
+def frechet_from_features(real_f: np.ndarray, fake_f: np.ndarray) -> float:
+    mu_r, sig_r = stats_from_features(real_f)
+    mu_f, sig_f = stats_from_features(fake_f)
+    return frechet_distance(mu_r, sig_r, mu_f, sig_f)
+
+
 def compute_internal_frechet(
     real_uint8: np.ndarray,
     fake_uint8: np.ndarray,
@@ -96,13 +102,39 @@ def compute_internal_frechet(
     extractor = InceptionFeatureExtractor()
     real_f = extractor.extract_from_uint8(real_uint8, device)
     fake_f = extractor.extract_from_uint8(fake_uint8, device)
-    mu_r, sig_r = stats_from_features(real_f)
-    mu_f, sig_f = stats_from_features(fake_f)
-    value = frechet_distance(mu_r, sig_r, mu_f, sig_f)
+    value = frechet_from_features(real_f, fake_f)
     return {
         "frechet_internal": value,
         "n_real": int(len(real_uint8)),
         "n_fake": int(len(fake_uint8)),
         "feature_dim": int(real_f.shape[1]),
         "config": extractor.cfg.__dict__,
+    }
+
+
+def compute_frechet_from_uint8_extractor(
+    real_uint8: np.ndarray,
+    fake_uint8: np.ndarray,
+    extractor,
+    device: str | torch.device | None = None,
+    metric_key: str = "frechet",
+) -> dict:
+    """Frechet generico sobre un extrator con extract_from_uint8."""
+    from genpets.common.device import resolve_device
+
+    device = resolve_device(device)
+    real_f = extractor.extract_from_uint8(real_uint8, device)
+    fake_f = extractor.extract_from_uint8(fake_uint8, device)
+    value = frechet_from_features(real_f, fake_f)
+    cfg = getattr(extractor, "cfg", {})
+    if hasattr(cfg, "__dict__"):
+        cfg = cfg.__dict__
+    return {
+        metric_key: value,
+        "n_real": int(len(real_uint8)),
+        "n_fake": int(len(fake_uint8)),
+        "feature_dim": int(real_f.shape[1]),
+        "real_features": real_f,
+        "fake_features": fake_f,
+        "config": dict(cfg),
     }

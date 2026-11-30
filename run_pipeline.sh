@@ -22,7 +22,34 @@ EPOCHS="${EPOCHS:-100}"
 BLOCKS="${BLOCKS:-5}"
 MIN_AREA="${MIN_AREA:-0.02}"
 DATASET="data/segmentado_${RESOLUTION}_v1"
+FAMILIES="${FAMILIES:-cgan,ae,vae,ddpm,flow}"
 START_AT_RAW="${START_AT:-2}"
+export GENPETS_STOP_FILE="${GENPETS_STOP_FILE:-$ROOT/runs/STOP}"
+
+request_stop_sentinel() {
+  mkdir -p "$(dirname "$GENPETS_STOP_FILE")"
+  if [[ ! -f "$GENPETS_STOP_FILE" ]]; then
+    printf '%s\n' '{"reason":"signal","requested_at":"'"$(date -u +%Y-%m-%dT%H:%M:%SZ)"'"}' >"$GENPETS_STOP_FILE"
+  fi
+  echo "" >&2
+  echo "==> Parada solicitada: $GENPETS_STOP_FILE" >&2
+}
+
+trap 'request_stop_sentinel' INT TERM
+
+run_py() {
+  set +e
+  "$PY" "$@"
+  local rc=$?
+  set -e
+  if [[ "$rc" -eq 2 ]]; then
+    echo "==> Pipeline interrompido (STOP): $GENPETS_STOP_FILE" >&2
+    exit 2
+  fi
+  if [[ "$rc" -ne 0 ]]; then
+    exit "$rc"
+  fi
+}
 
 normalize_start() {
   local v
@@ -50,13 +77,14 @@ should_run() {
 }
 
 echo "==> Device: $($PY -c 'from genpets.common.device import resolve_device; print(resolve_device())')"
-echo "==> Protocolo: resolution=${RESOLUTION} epochs=${EPOCHS} blocks=${BLOCKS}"
+echo "==> Protocolo: resolution=${RESOLUTION} epochs=${EPOCHS} blocks=${BLOCKS} families=${FAMILIES}"
 echo "==> START_AT=${START_AT} (pedido: ${START_AT_RAW})"
+echo "==> STOP file: ${GENPETS_STOP_FILE}"
 
 if should_run 2; then
   echo ""
   echo "=== [2] Segmentacao ${RESOLUTION}px -> ${DATASET} ==="
-  "$PY" scripts/02_segment.py \
+  run_py scripts/02_segment.py \
     --trimap-fallback \
     --min-area "$MIN_AREA" \
     --resolution "$RESOLUTION"
@@ -67,17 +95,17 @@ fi
 
 if should_run 3; then
   echo ""
-  echo "=== [3] Preparar clasificador (val) ==="
-  "$PY" scripts/03_prepare_classifier.py --dataset "$DATASET"
+  echo "=== [3] Preparar classificador (val) ==="
+  run_py scripts/03_prepare_classifier.py --dataset "$DATASET"
 else
   echo ""
-  echo "=== [3] Clasificador — omitido (START_AT=${START_AT}) ==="
+  echo "=== [3] Classificador — omitido (START_AT=${START_AT}) ==="
 fi
 
 if should_run 5; then
   echo ""
   echo "=== [5] Piloto (${EPOCHS} epocas, ${RESOLUTION}px) ==="
-  "$PY" scripts/05_pilot.py --epochs "$EPOCHS" --resolution "$RESOLUTION"
+  run_py scripts/05_pilot.py --epochs "$EPOCHS" --resolution "$RESOLUTION" --families "$FAMILIES"
 else
   echo ""
   echo "=== [5] Piloto — omitido (START_AT=${START_AT}) ==="
@@ -86,10 +114,11 @@ fi
 if should_run 6; then
   echo ""
   echo "=== [6] Congelar protocolo (experiment.yaml) ==="
-  "$PY" scripts/06_freeze_protocol.py \
+  run_py scripts/06_freeze_protocol.py \
     --blocks "$BLOCKS" \
     --epochs "$EPOCHS" \
-    --resolution "$RESOLUTION"
+    --resolution "$RESOLUTION" \
+    --families "$FAMILIES"
 else
   echo ""
   echo "=== [6] Freeze — omitido (START_AT=${START_AT}) ==="
@@ -98,7 +127,7 @@ fi
 if should_run 7; then
   echo ""
   echo "=== [7] Rodada principal (${BLOCKS} blocos) ==="
-  "$PY" scripts/07_main_round.py
+  run_py scripts/07_main_round.py
 else
   echo ""
   echo "=== [7] Main — omitido (START_AT=${START_AT}) ==="
@@ -107,7 +136,7 @@ fi
 if should_run 8; then
   echo ""
   echo "=== [8] Avaliacao final (teste) ==="
-  "$PY" scripts/08_eval_final.py
+  run_py scripts/08_eval_final.py
 else
   echo ""
   echo "=== [8] Eval — omitido (START_AT=${START_AT}) ==="
@@ -116,7 +145,7 @@ fi
 if should_run 9; then
   echo ""
   echo "=== [9] Friedman + Nemenyi ==="
-  "$PY" scripts/09_friedman.py
+  run_py scripts/09_friedman.py
 else
   echo ""
   echo "=== [9] Friedman — omitido (START_AT=${START_AT}) ==="

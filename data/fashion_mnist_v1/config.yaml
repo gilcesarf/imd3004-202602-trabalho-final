@@ -1,0 +1,29 @@
+dataset_id: fashion_mnist
+source: torchvision.datasets.FashionMNIST
+raw_root: /Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/data/fashion_mnist_raw
+class_names:
+- t_shirt_top
+- trouser
+- pullover
+- dress
+- coat
+- sandal
+- shirt
+- sneaker
+- bag
+- ankle_boot
+num_classes: 10
+resolution: 32
+native_resolution: 28
+pad_to: 32
+channels: 3
+channel_mode: replicate_gray
+norm:
+- -1.0
+- 1.0
+segmentation: false
+val_fraction: 0.1
+seed: 2026
+n_train: 54000
+n_val: 6000
+n_test: 10000

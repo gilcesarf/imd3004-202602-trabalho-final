@@ -1,0 +1,4 @@
+date: 2026-11-29T21:22:08-03:00
+git_head: ff08029b209650574def95d0fa83fd7a717ea5eb
+git_status:
+?? investigacoes/

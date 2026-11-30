@@ -63,24 +63,56 @@ def predict_species_and_breeds(
 def adherence_report(
     requested_breed_idx: np.ndarray,
     predicted_breed_idx: np.ndarray,
+    class_names: list[str] | None = None,
 ) -> dict:
+    names = list(class_names) if class_names is not None else list(BREED_NAMES)
     acc = accuracy_score(requested_breed_idx, predicted_breed_idx)
     f1 = f1_score(requested_breed_idx, predicted_breed_idx, average="macro", zero_division=0)
-    cm = confusion_matrix(requested_breed_idx, predicted_breed_idx, labels=list(range(len(BREED_NAMES))))
-    per_breed = {}
-    for i, name in enumerate(BREED_NAMES):
+    cm = confusion_matrix(requested_breed_idx, predicted_breed_idx, labels=list(range(len(names))))
+    per_class = {}
+    for i, name in enumerate(names):
         mask = requested_breed_idx == i
         if mask.sum() == 0:
-            per_breed[name] = None
+            per_class[name] = None
         else:
-            per_breed[name] = float((predicted_breed_idx[mask] == i).mean())
+            per_class[name] = float((predicted_breed_idx[mask] == i).mean())
     return {
         "accuracy": float(acc),
         "f1_macro": float(f1),
-        "per_breed": per_breed,
+        "per_breed": per_class,
+        "per_class": per_class,
         "confusion_matrix": cm.tolist(),
-        "breed_names": BREED_NAMES,
+        "breed_names": names,
+        "class_names": names,
     }
+
+
+@torch.inference_mode()
+def predict_fashion_classes(
+    model,
+    images_uint8: np.ndarray,
+    device: torch.device,
+    batch: int = 64,
+) -> np.ndarray:
+    """Predice clase Fashion con FashionCNN (entrada uint8 RGB -> [-1,1])."""
+    from genpets.models.fashion_classifier import uint8_to_tensor_batch
+
+    model.eval().to(device)
+    preds: list[np.ndarray] = []
+    for i in range(0, len(images_uint8), batch):
+        chunk = images_uint8[i : i + batch]
+        resized = []
+        for im in chunk:
+            if im.shape[0] != 32 or im.shape[1] != 32:
+                pil = Image.fromarray(im.astype(np.uint8), mode="RGB").resize(
+                    (32, 32), Image.Resampling.BILINEAR
+                )
+                resized.append(np.asarray(pil, dtype=np.uint8))
+            else:
+                resized.append(im.astype(np.uint8))
+        x = uint8_to_tensor_batch(np.stack(resized)).to(device)
+        preds.append(model(x).argmax(dim=1).cpu().numpy())
+    return np.concatenate(preds, axis=0)
 
 
 def evaluate_classifier_split(

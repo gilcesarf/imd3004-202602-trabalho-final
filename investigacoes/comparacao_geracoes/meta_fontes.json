@@ -1,0 +1,29 @@
+{
+  "block": "block_00",
+  "resolution": 128,
+  "models": [
+    "ae",
+    "cgan",
+    "vae",
+    "ddpm",
+    "flow"
+  ],
+  "breeds": [
+    "Bengal",
+    "Birman",
+    "Egyptian_Mau",
+    "Ragdoll",
+    "Siamese",
+    "american_bulldog",
+    "basset_hound",
+    "beagle",
+    "boxer",
+    "english_cocker_spaniel"
+  ],
+  "n_samples_per_model_breed_in_grid": 4,
+  "n_generated_in_official_eval": 20,
+  "note_official_grid": "grid oficial = 1 real + 4 primeiras geradas; usamos so as 4 geradas",
+  "lacunas": [],
+  "individual_pngs_salvos_no_eval": false,
+  "artefato_oficial": "runs/eval_final/block_00/{model}/grid_{breed}.png"
+}

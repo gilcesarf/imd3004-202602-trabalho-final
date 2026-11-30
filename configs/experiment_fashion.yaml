@@ -1,0 +1,49 @@
+dataset: data/fashion_mnist_v1
+dataset_id: fashion_mnist
+class_names:
+- t_shirt_top
+- trouser
+- pullover
+- dress
+- coat
+- sandal
+- shirt
+- sneaker
+- bag
+- ankle_boot
+resolution: 32
+device: mps
+families:
+- cgan
+- ae
+- vae
+- ddpm
+- flow
+ebm_included: false
+ebm_note: Pendiente de material de la disciplina; demas familias avanzan.
+epochs: 100
+batch_size: 32
+lr: 0.0002
+n_per_breed_eval: 20
+blocks: 5
+min_complete_blocks: 5
+runs_namespace: fashion_mnist
+failure_policy:
+  resume: true
+  retries: 1
+  incomplete_blocks: exclude_without_imputation
+checkpoint_selection:
+  primary: val_metric_or_frechet_fashion_clf
+  tie_break: adherence_macro
+frechet:
+  implementation: genpets.models.fashion_classifier.FashionFeatureExtractor
+  label: frechet_fashion_clf
+  extractor: FashionCNN.forward_features
+  feature_layer: proj
+  weights: assets/weights/fashion_classifier_frozen.pt
+test_policy:
+  audit_and_prepare_allowed: true
+  performance_metrics_only_after_freeze: true
+  metrics_stage: 8
+pilot_costs: {}
+base_seed: 2026

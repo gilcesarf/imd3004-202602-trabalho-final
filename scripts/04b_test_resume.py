@@ -11,6 +11,7 @@ from pathlib import Path
 import pandas as pd
 
 from genpets.common.paths import data_dir, runs_dir
+from genpets.data.dataset import is_fashion_dataset, load_dataset_config
 from genpets.train.loop import train_family
 
 
@@ -21,10 +22,21 @@ def main() -> None:
     p.add_argument("--batch-size", type=int, default=16)
     p.add_argument("--seed", type=int, default=123)
     p.add_argument("--dataset", default=None)
+    p.add_argument("--resolution", type=int, default=None)
     args = p.parse_args()
 
     dataset = args.dataset or str(data_dir() / "segmentado_128_v1")
-    base = runs_dir() / "resume_test" / args.family
+    if args.resolution is not None:
+        image_size = args.resolution
+    elif is_fashion_dataset(dataset):
+        image_size = int(load_dataset_config(dataset).get("resolution", 32))
+    else:
+        image_size = 128
+
+    if is_fashion_dataset(dataset):
+        base = runs_dir() / "fashion_mnist" / "resume_test" / args.family
+    else:
+        base = runs_dir() / "resume_test" / args.family
     if base.exists():
         shutil.rmtree(base)
     cont = base / "continuous"
@@ -39,7 +51,7 @@ def main() -> None:
         batch_size=args.batch_size,
         seed=args.seed,
         resume=False,
-        image_size=128,
+        image_size=image_size,
     )
     h1 = pd.read_csv(cont / "history.csv")
 
@@ -52,7 +64,7 @@ def main() -> None:
         batch_size=args.batch_size,
         seed=args.seed,
         resume=False,
-        image_size=128,
+        image_size=image_size,
     )
     s2b = train_family(
         args.family,
@@ -62,7 +74,7 @@ def main() -> None:
         batch_size=args.batch_size,
         seed=args.seed,
         resume=True,
-        image_size=128,
+        image_size=image_size,
     )
     h2 = pd.read_csv(part / "history.csv")
 

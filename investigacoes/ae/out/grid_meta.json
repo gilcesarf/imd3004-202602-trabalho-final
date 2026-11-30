@@ -1,0 +1,282 @@
+[
+  {
+    "id": "b6cdc60271ed8d7d",
+    "breed": "Bengal",
+    "split": "train",
+    "seg_status": "ok",
+    "z_norm": 102.1679916381836
+  },
+  {
+    "id": "c7838a54f37952cc",
+    "breed": "Bengal",
+    "split": "train",
+    "seg_status": "ok",
+    "z_norm": 107.90670013427734
+  },
+  {
+    "id": "eed3b9cd72b9791f",
+    "breed": "Birman",
+    "split": "train",
+    "seg_status": "ok",
+    "z_norm": 144.8777313232422
+  },
+  {
+    "id": "aa72c29e6d433a7c",
+    "breed": "Birman",
+    "split": "train",
+    "seg_status": "ok",
+    "z_norm": 99.72218322753906
+  },
+  {
+    "id": "60faeba28c95fd59",
+    "breed": "Egyptian_Mau",
+    "split": "train",
+    "seg_status": "ok",
+    "z_norm": 85.15637969970703
+  },
+  {
+    "id": "001f766c8afbaa41",
+    "breed": "Egyptian_Mau",
+    "split": "train",
+    "seg_status": "ok",
+    "z_norm": 83.94816589355469
+  },
+  {
+    "id": "4053ee4f9a6cd1fc",
+    "breed": "Ragdoll",
+    "split": "train",
+    "seg_status": "ok",
+    "z_norm": 54.371402740478516
+  },
+  {
+    "id": "1b0a3e4cb29ee6b3",
+    "breed": "Ragdoll",
+    "split": "train",
+    "seg_status": "ok",
+    "z_norm": 73.1260986328125
+  },
+  {
+    "id": "fdbcf94eff4ec766",
+    "breed": "Siamese",
+    "split": "train",
+    "seg_status": "ok",
+    "z_norm": 65.01892852783203
+  },
+  {
+    "id": "50bd7d8396286645",
+    "breed": "Siamese",
+    "split": "train",
+    "seg_status": "ok",
+    "z_norm": 112.88187408447266
+  },
+  {
+    "id": "100f8b07fa4e9be8",
+    "breed": "american_bulldog",
+    "split": "train",
+    "seg_status": "ok",
+    "z_norm": 54.19729232788086
+  },
+  {
+    "id": "372e06a94dfa1b2c",
+    "breed": "american_bulldog",
+    "split": "train",
+    "seg_status": "fallback",
+    "z_norm": 55.826297760009766
+  },
+  {
+    "id": "1c12a3305113af81",
+    "breed": "basset_hound",
+    "split": "train",
+    "seg_status": "fallback",
+    "z_norm": 86.86282348632812
+  },
+  {
+    "id": "acef33952f6d1cbc",
+    "breed": "basset_hound",
+    "split": "train",
+    "seg_status": "fallback",
+    "z_norm": 126.8767318725586
+  },
+  {
+    "id": "ff0d6a3781e83c27",
+    "breed": "beagle",
+    "split": "train",
+    "seg_status": "ok",
+    "z_norm": 86.28904724121094
+  },
+  {
+    "id": "ac75408fd895c931",
+    "breed": "beagle",
+    "split": "train",
+    "seg_status": "fallback",
+    "z_norm": 60.51889419555664
+  },
+  {
+    "id": "b0748f92ef7f10ba",
+    "breed": "boxer",
+    "split": "train",
+    "seg_status": "fallback",
+    "z_norm": 83.84304809570312
+  },
+  {
+    "id": "80107885871b86d4",
+    "breed": "boxer",
+    "split": "train",
+    "seg_status": "fallback",
+    "z_norm": 95.92182922363281
+  },
+  {
+    "id": "12564133c8719d47",
+    "breed": "english_cocker_spaniel",
+    "split": "train",
+    "seg_status": "fallback",
+    "z_norm": 104.13359832763672
+  },
+  {
+    "id": "71cc27adeb099ad6",
+    "breed": "english_cocker_spaniel",
+    "split": "train",
+    "seg_status": "fallback",
+    "z_norm": 85.38671875
+  },
+  {
+    "id": "a68ac2d4ffd8baba",
+    "breed": "Bengal",
+    "split": "val",
+    "seg_status": "ok",
+    "z_norm": 112.0997314453125
+  },
+  {
+    "id": "b3f12846818d2c84",
+    "breed": "Bengal",
+    "split": "val",
+    "seg_status": "ok",
+    "z_norm": 116.34808349609375
+  },
+  {
+    "id": "e6500e84f44aedfb",
+    "breed": "Birman",
+    "split": "val",
+    "seg_status": "ok",
+    "z_norm": 71.64027404785156
+  },
+  {
+    "id": "97a433ce8c0ef20b",
+    "breed": "Birman",
+    "split": "val",
+    "seg_status": "ok",
+    "z_norm": 87.6613998413086
+  },
+  {
+    "id": "547121993bf87183",
+    "breed": "Egyptian_Mau",
+    "split": "val",
+    "seg_status": "ok",
+    "z_norm": 62.4099235534668
+  },
+  {
+    "id": "689cecdadad41d2e",
+    "breed": "Egyptian_Mau",
+    "split": "val",
+    "seg_status": "ok",
+    "z_norm": 71.1826400756836
+  },
+  {
+    "id": "54a383891332e455",
+    "breed": "Ragdoll",
+    "split": "val",
+    "seg_status": "ok",
+    "z_norm": 96.48405456542969
+  },
+  {
+    "id": "7bcca50bc7f1e4e9",
+    "breed": "Ragdoll",
+    "split": "val",
+    "seg_status": "ok",
+    "z_norm": 58.41819381713867
+  },
+  {
+    "id": "b5a69b4335e14fc6",
+    "breed": "Siamese",
+    "split": "val",
+    "seg_status": "ok",
+    "z_norm": 65.71401977539062
+  },
+  {
+    "id": "6927fb2b9bf47206",
+    "breed": "Siamese",
+    "split": "val",
+    "seg_status": "ok",
+    "z_norm": 96.61322021484375
+  },
+  {
+    "id": "14a477d5b4db2db3",
+    "breed": "american_bulldog",
+    "split": "val",
+    "seg_status": "fallback",
+    "z_norm": 62.60795593261719
+  },
+  {
+    "id": "79ec62dfa322eb9e",
+    "breed": "american_bulldog",
+    "split": "val",
+    "seg_status": "fallback",
+    "z_norm": 134.5096435546875
+  },
+  {
+    "id": "a214834d2b07cf0b",
+    "breed": "basset_hound",
+    "split": "val",
+    "seg_status": "fallback",
+    "z_norm": 87.5278091430664
+  },
+  {
+    "id": "c2d8213f1cd6f185",
+    "breed": "basset_hound",
+    "split": "val",
+    "seg_status": "fallback",
+    "z_norm": 118.81951141357422
+  },
+  {
+    "id": "fcea75fd666ea9fb",
+    "breed": "beagle",
+    "split": "val",
+    "seg_status": "fallback",
+    "z_norm": 88.72559356689453
+  },
+  {
+    "id": "40459afe2a91c2eb",
+    "breed": "beagle",
+    "split": "val",
+    "seg_status": "fallback",
+    "z_norm": 81.09925079345703
+  },
+  {
+    "id": "cd06eafff661254c",
+    "breed": "boxer",
+    "split": "val",
+    "seg_status": "fallback",
+    "z_norm": 82.97798919677734
+  },
+  {
+    "id": "0adbf250d40c02f6",
+    "breed": "boxer",
+    "split": "val",
+    "seg_status": "fallback",
+    "z_norm": 113.95236206054688
+  },
+  {
+    "id": "19239570b7cafb51",
+    "breed": "english_cocker_spaniel",
+    "split": "val",
+    "seg_status": "fallback",
+    "z_norm": 75.5289306640625
+  },
+  {
+    "id": "62956b773b1f88dd",
+    "breed": "english_cocker_spaniel",
+    "split": "val",
+    "seg_status": "fallback",
+    "z_norm": 67.5442886352539
+  }
+]

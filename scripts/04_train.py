@@ -5,14 +5,20 @@ from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
 
 from genpets.common.paths import data_dir, runs_dir
-from genpets.train.loop import train_family
+from genpets.data.dataset import is_fashion_dataset
+from genpets.train.loop import default_family_extra, train_family
 
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--family", required=True, choices=["cgan", "ae", "vae", "ddpm", "flow"])
+    p.add_argument(
+        "--family",
+        required=True,
+        choices=["cgan", "ae", "vae", "ddpm", "ddpm_unet", "flow", "flow_ms"],
+    )
     p.add_argument("--dataset", default=None)
     p.add_argument("--run-dir", default=None)
     p.add_argument("--epochs", type=int, default=100)
@@ -22,25 +28,50 @@ def main() -> None:
     p.add_argument("--resolution", type=int, default=128)
     p.add_argument("--device", default=None)
     p.add_argument("--no-resume", action="store_true")
-    p.add_argument("--timesteps", type=int, default=50, help="DDPM timesteps")
+    p.add_argument(
+        "--timesteps",
+        type=int,
+        default=None,
+        help="DDPM / ddpm_unet timesteps (default: 40 legado, 1000 ddpm_unet)",
+    )
+    p.add_argument("--base", type=int, default=64, help="Canais base da U-Net (ddpm_unet)")
     args = p.parse_args()
 
-    dataset = args.dataset or str(data_dir() / f"segmentado_{args.resolution}_v1")
-    run_dir = args.run_dir or str(runs_dir() / "train" / args.family / f"seed{args.seed}")
-    extra = {}
-    if args.family == "ddpm":
+    if args.dataset:
+        dataset = args.dataset
+    elif args.resolution == 32:
+        # Heuristica Fashion: resolution 32 sin --dataset apunta a fashion preparado
+        fashion = data_dir() / "fashion_mnist_v1"
+        dataset = str(fashion if fashion.exists() else data_dir() / f"segmentado_{args.resolution}_v1")
+    else:
+        dataset = str(data_dir() / f"segmentado_{args.resolution}_v1")
+
+    if args.run_dir:
+        run_dir = args.run_dir
+    elif is_fashion_dataset(dataset):
+        run_dir = str(runs_dir() / "fashion_mnist" / "train" / args.family / f"seed{args.seed}")
+    else:
+        run_dir = str(runs_dir() / "train" / args.family / f"seed{args.seed}")
+
+    # Fashion preparado ya esta en 32; pets usan resolution CLI
+    image_size = 32 if is_fashion_dataset(dataset) else args.resolution
+
+    extra = default_family_extra(args.family)
+    if args.family in ("ddpm", "ddpm_unet") and args.timesteps is not None:
         extra["timesteps"] = args.timesteps
+    if args.family == "ddpm_unet":
+        extra["base"] = args.base
     summary = train_family(
         args.family,
-        dataset,
-        run_dir,
+        Path(dataset),
+        Path(run_dir),
         epochs=args.epochs,
         batch_size=args.batch_size,
         lr=args.lr,
         seed=args.seed,
         device=args.device,
         resume=not args.no_resume,
-        image_size=args.resolution,
+        image_size=image_size,
         extra=extra,
     )
     print(json.dumps(summary, indent=2))

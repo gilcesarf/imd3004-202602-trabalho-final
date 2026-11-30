@@ -4,48 +4,140 @@ from __future__ import annotations
 
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
+from tqdm import tqdm
 
 from genpets.common.device import resolve_device
-from genpets.data.dataset import SegmentedPetDataset
+from genpets.data.dataset import (
+    build_dataset,
+    is_fashion_dataset,
+    load_dataset_config,
+    resolve_class_names,
+    resolve_dataset_id,
+)
 from genpets.models.ae import ConditionalAE
 from genpets.models.cgan import ConditionalCGAN
 from genpets.models.ddpm import CondDDPM
+from genpets.models.ddpm_unet import CondDDPMUnet
 from genpets.models.flow import CondRealNVP
+from genpets.models.flow_ms import CondRealNVPMS
 from genpets.models.vae import CondVAE, vae_loss
 from genpets.train.checkpoint import load_checkpoint, save_checkpoint
 from genpets.train.history import TrainingHistory
 from genpets.train.seeds import set_seed
+from genpets.train.stopctl import stop_requested, write_pipeline_state
 
 
-def make_loaders(dataset_dir: Path, batch_size: int, num_workers: int = 0):
-    train_ds = SegmentedPetDataset(dataset_dir, "train", eligible_only=True)
-    val_ds = SegmentedPetDataset(dataset_dir, "val", eligible_only=True)
+def make_loaders(dataset_dir: Path, batch_size: int, num_workers: int = 0, image_size: int | None = None):
+    train_ds = build_dataset(dataset_dir, "train", eligible_only=True, image_size=image_size)
+    val_ds = build_dataset(dataset_dir, "val", eligible_only=True, image_size=image_size)
     train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True, num_workers=num_workers)
     val_loader = DataLoader(val_ds, batch_size=batch_size, shuffle=False, num_workers=num_workers)
     return train_loader, val_loader
 
 
-def build_model(family: str, image_size: int = 128, **kwargs):
+def _progress(loader: Iterable, *, desc: str, leave: bool = True) -> Iterable:
+    """Barra tqdm sobre batches (treino/validacao)."""
+    return tqdm(loader, desc=desc, leave=leave, dynamic_ncols=True)
+
+
+def _infer_flow_n_layers(state_dict: dict[str, Any], default: int = 6) -> int:
+    idxs = {int(k.split(".")[1]) for k in state_dict if k.startswith("layers.")}
+    return (max(idxs) + 1) if idxs else default
+
+
+def build_model(family: str, image_size: int = 128, num_breeds: int = 10, **kwargs):
     family = family.lower()
     if family in ("cgan", "gan"):
-        return ConditionalCGAN(image_size=image_size, **{k: v for k, v in kwargs.items() if k in ("z_dim",)})
+        kw = {k: v for k, v in kwargs.items() if k in ("z_dim",)}
+        return ConditionalCGAN(num_breeds=num_breeds, image_size=image_size, **kw)
     if family == "ae":
-        return ConditionalAE(image_size=image_size, **{k: v for k, v in kwargs.items() if k in ("latent_dim",)})
+        kw = {k: v for k, v in kwargs.items() if k in ("latent_dim",)}
+        return ConditionalAE(num_breeds=num_breeds, image_size=image_size, **kw)
     if family == "vae":
-        return CondVAE(image_size=image_size, **{k: v for k, v in kwargs.items() if k in ("latent_dim",)})
+        kw = {k: v for k, v in kwargs.items() if k in ("latent_dim",)}
+        return CondVAE(num_breeds=num_breeds, image_size=image_size, **kw)
     if family == "ddpm":
+        # Legado (CondUNetSmall); piloto Fashion usou T=40 via extra
         return CondDDPM(
+            num_breeds=num_breeds,
             image_size=image_size,
             timesteps=int(kwargs.get("timesteps", 100)),
         )
+    if family in ("ddpm_unet", "ddpm-unet"):
+        # U-Net nivel A + T=1000 por padrao (nao pisa a familia ddpm)
+        kw = {k: v for k, v in kwargs.items() if k in ("timesteps", "base")}
+        kw.setdefault("timesteps", 1000)
+        kw.setdefault("base", 64)
+        return CondDDPMUnet(num_breeds=num_breeds, image_size=image_size, **kw)
     if family in ("flow", "realnvp", "nf"):
-        return CondRealNVP(image_size=image_size, n_layers=int(kwargs.get("n_layers", 4)))
+        return CondRealNVP(
+            num_breeds=num_breeds,
+            image_size=image_size,
+            n_layers=int(kwargs.get("n_layers", 6)),
+        )
+    if family in ("flow_ms", "flow-ms"):
+        kw = {
+            k: v
+            for k, v in kwargs.items()
+            if k in ("embed_dim", "hidden", "n_scales", "couplings_per_scale")
+        }
+        kw.setdefault("embed_dim", 32)
+        kw.setdefault("hidden", 128)
+        kw.setdefault("n_scales", 3)
+        kw.setdefault("couplings_per_scale", 4)
+        return CondRealNVPMS(num_breeds=num_breeds, image_size=image_size, **kw)
     raise ValueError(f"familia desconocida: {family}")
+
+
+def _is_ddpm_family(family: str) -> bool:
+    return family.lower() in ("ddpm", "ddpm_unet", "ddpm-unet")
+
+
+def _is_flow_family(family: str) -> bool:
+    return family.lower().replace("-", "_") in ("flow", "realnvp", "nf", "flow_ms")
+
+
+def default_family_extra(family: str) -> dict[str, Any]:
+    """Extras de treino por familia (piloto/main/04_train)."""
+    fam = family.lower().replace("-", "_")
+    if fam == "ddpm":
+        return {"timesteps": 40}
+    if fam == "ddpm_unet":
+        return {"timesteps": 1000, "base": 64}
+    if fam in ("flow", "realnvp", "nf"):
+        return {"n_layers": 6}
+    if fam == "flow_ms":
+        return {
+            "embed_dim": 32,
+            "hidden": 128,
+            "n_scales": 3,
+            "couplings_per_scale": 4,
+        }
+    return {}
+
+
+def dataset_run_metadata(dataset_dir: Path, image_size: int, seed: int) -> dict[str, Any]:
+    cfg = load_dataset_config(dataset_dir)
+    return {
+        "dataset_id": resolve_dataset_id(dataset_dir),
+        "dataset_dir": str(dataset_dir),
+        "class_names": resolve_class_names(dataset_dir),
+        "num_classes": len(resolve_class_names(dataset_dir)),
+        "channels": int(cfg.get("channels", 3)),
+        "resolution": image_size,
+        "preprocess": {
+            "pad_to": cfg.get("pad_to"),
+            "channel_mode": cfg.get("channel_mode"),
+            "norm": cfg.get("norm", [-1.0, 1.0]),
+        },
+        "seed": seed,
+        "is_fashion": is_fashion_dataset(dataset_dir),
+    }
 
 
 def train_family(
@@ -67,8 +159,26 @@ def train_family(
     device_t = resolve_device(device)
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
-    train_loader, val_loader = make_loaders(dataset_dir, batch_size)
-    model = build_model(family, image_size=image_size, **extra).to(device_t)
+    dataset_dir = Path(dataset_dir)
+    ds_meta = dataset_run_metadata(dataset_dir, image_size=image_size, seed=seed)
+    num_breeds = int(ds_meta["num_classes"])
+    train_loader, val_loader = make_loaders(dataset_dir, batch_size, image_size=None)
+
+    last_path = run_dir / "last.pt"
+    best_path = run_dir / "best.pt"
+    hist_path = run_dir / "history.csv"
+
+    # Retoma de flow antigo: inferir n_layers do checkpoint se nao veio no extra
+    if (
+        resume
+        and last_path.exists()
+        and family.lower() in ("flow", "realnvp", "nf")
+        and "n_layers" not in extra
+    ):
+        peek = load_checkpoint(last_path, map_location="cpu")
+        extra = {**extra, "n_layers": _infer_flow_n_layers(peek.get("model") or {})}
+
+    model = build_model(family, image_size=image_size, num_breeds=num_breeds, **extra).to(device_t)
 
     history = TrainingHistory()
     start_epoch = 0
@@ -83,10 +193,6 @@ def train_family(
     else:
         opt = torch.optim.Adam(model.parameters(), lr=lr)
         optimizers = {"opt": opt}
-
-    last_path = run_dir / "last.pt"
-    best_path = run_dir / "best.pt"
-    hist_path = run_dir / "history.csv"
 
     if resume and last_path.exists():
         ckpt = load_checkpoint(last_path, map_location=device_t)
@@ -107,13 +213,20 @@ def train_family(
             history = TrainingHistory.load_csv(hist_path)
 
     t0 = time.time()
+    stopped = False
+    stopped_after_epoch: int | None = None
+    tqdm.write(
+        f"[train] family={family} device={device_t} epochs={start_epoch}..{epochs - 1} "
+        f"batch_size={batch_size} lr={lr} run_dir={run_dir}"
+    )
     for epoch in range(start_epoch, epochs):
         model.train()
         train_metrics: dict[str, float] = {}
+        train_desc = f"{family} train {epoch + 1}/{epochs}"
         if family in ("cgan", "gan"):
             loss_g_sum = loss_d_sum = 0.0
             n = 0
-            for batch in train_loader:
+            for batch in _progress(train_loader, desc=train_desc):
                 x = batch["image"].to(device_t)
                 b = batch["breed_idx"].to(device_t)
                 bs = x.size(0)
@@ -143,7 +256,7 @@ def train_family(
         elif family == "ae":
             total = 0.0
             n = 0
-            for batch in train_loader:
+            for batch in _progress(train_loader, desc=train_desc):
                 x = batch["image"].to(device_t)
                 b = batch["breed_idx"].to(device_t)
                 opt.zero_grad()
@@ -159,7 +272,7 @@ def train_family(
             tot = recon_s = kl_s = 0.0
             n = 0
             beta = float(extra.get("beta", 1.0))
-            for batch in train_loader:
+            for batch in _progress(train_loader, desc=train_desc):
                 x = batch["image"].to(device_t)
                 b = batch["breed_idx"].to(device_t)
                 opt.zero_grad()
@@ -177,10 +290,10 @@ def train_family(
                 "recon": recon_s / max(n, 1),
                 "kl": kl_s / max(n, 1),
             }
-        elif family == "ddpm":
+        elif _is_ddpm_family(family):
             total = 0.0
             n = 0
-            for batch in train_loader:
+            for batch in _progress(train_loader, desc=train_desc):
                 x = batch["image"].to(device_t)
                 b = batch["breed_idx"].to(device_t)
                 opt.zero_grad()
@@ -191,10 +304,10 @@ def train_family(
                 n += 1
                 global_step += 1
             train_metrics = {"noise_mse": total / max(n, 1)}
-        elif family in ("flow", "realnvp", "nf"):
+        elif _is_flow_family(family):
             total = 0.0
             n = 0
-            for batch in train_loader:
+            for batch in _progress(train_loader, desc=train_desc):
                 x = batch["image"].to(device_t)
                 b = batch["breed_idx"].to(device_t)
                 opt.zero_grad()
@@ -211,10 +324,11 @@ def train_family(
         # validacion
         model.eval()
         val_metrics: dict[str, float] = {}
+        val_desc = f"{family} val {epoch + 1}/{epochs}"
         with torch.no_grad():
             if family == "ae":
                 total = n = 0
-                for batch in val_loader:
+                for batch in _progress(val_loader, desc=val_desc, leave=False):
                     x = batch["image"].to(device_t)
                     b = batch["breed_idx"].to(device_t)
                     recon, _ = model(x, b)
@@ -226,7 +340,7 @@ def train_family(
                 tot = recon_s = kl_s = 0.0
                 n = 0
                 beta = float(extra.get("beta", 1.0))
-                for batch in val_loader:
+                for batch in _progress(val_loader, desc=val_desc, leave=False):
                     x = batch["image"].to(device_t)
                     b = batch["breed_idx"].to(device_t)
                     recon, mu, logvar = model(x, b)
@@ -241,12 +355,12 @@ def train_family(
                     "val_kl": kl_s / max(n, 1),
                 }
                 metric = val_metrics["val_loss_total"]
-            elif family == "ddpm":
+            elif _is_ddpm_family(family):
                 # protocolo fijo de timesteps/ruido en validacion
                 total = n = 0
                 g = torch.Generator(device="cpu")
                 g.manual_seed(1234 + epoch)
-                for batch in val_loader:
+                for batch in _progress(val_loader, desc=val_desc, leave=False):
                     x = batch["image"].to(device_t)
                     b = batch["breed_idx"].to(device_t)
                     bs = x.size(0)
@@ -258,9 +372,9 @@ def train_family(
                     n += 1
                 val_metrics = {"val_noise_mse": total / max(n, 1)}
                 metric = val_metrics["val_noise_mse"]
-            elif family in ("flow", "realnvp", "nf"):
+            elif _is_flow_family(family):
                 total = n = 0
-                for batch in val_loader:
+                for batch in _progress(val_loader, desc=val_desc, leave=False):
                     x = batch["image"].to(device_t)
                     b = batch["breed_idx"].to(device_t)
                     total += float(model.nll(x, b).item())
@@ -271,9 +385,12 @@ def train_family(
                 val_metrics = {"val_loss_g": train_metrics.get("loss_g", 0.0)}
                 metric = val_metrics["val_loss_g"]
 
-        history.log(epoch, {**{f"train_{k}": v for k, v in train_metrics.items()}, **val_metrics})
+        row = {**{f"train_{k}": v for k, v in train_metrics.items()}, **val_metrics}
+        history.log(epoch, row)
         history.save_csv(hist_path)
         history.save_jsonl(run_dir / "history.jsonl")
+        metrics_txt = " ".join(f"{k}={v:.6g}" for k, v in row.items())
+        tqdm.write(f"[epoch {epoch + 1}/{epochs}] {metrics_txt} best={min(best_metric, metric):.6g}")
 
         state = {
             "model": model.state_dict(),
@@ -290,7 +407,9 @@ def train_family(
                 "batch_size": batch_size,
                 "lr": lr,
                 "image_size": image_size,
+                "num_breeds": num_breeds,
                 "extra": extra,
+                **ds_meta,
             },
         }
         save_checkpoint(last_path, state)
@@ -299,12 +418,30 @@ def train_family(
             state["best_metric"] = best_metric
             save_checkpoint(best_path, state)
 
-    # prior empirico AE
-    if family == "ae":
+        # Parada controlada: so apos checkpoint da epoca (retomavel)
+        if stop_requested():
+            stopped = True
+            stopped_after_epoch = int(epoch)
+            write_pipeline_state(
+                run_dir,
+                stage="train_family",
+                family=family,
+                status="stopped",
+                stopped_after_epoch=stopped_after_epoch,
+                next_epoch=epoch + 1,
+                target_epochs=epochs,
+            )
+            break
+
+    # prior empirico AE (tambem apos parada antecipada, se houver pesos)
+    if family == "ae" and (best_path.exists() or last_path.exists()):
         model.fit_empirical_prior(train_loader, device_t)
         ckpt = load_checkpoint(best_path if best_path.exists() else last_path, map_location=device_t)
         ckpt["model"] = model.state_dict()
         ckpt["prior_fitted"] = True
+        if stopped:
+            ckpt["stopped"] = True
+            ckpt["stopped_after_epoch"] = stopped_after_epoch
         save_checkpoint(best_path, ckpt)
         save_checkpoint(last_path, ckpt)
 
@@ -318,6 +455,9 @@ def train_family(
         "seconds": elapsed,
         "device": str(device_t),
         "run_dir": str(run_dir),
+        "stopped": stopped,
+        "stopped_after_epoch": stopped_after_epoch,
+        **ds_meta,
     }
     (run_dir / "summary.json").write_text(
         __import__("json").dumps(summary, indent=2), encoding="utf-8"
@@ -329,11 +469,17 @@ def load_generator_for_eval(family: str, ckpt_path: Path, device: torch.device |
     device = resolve_device(device)
     ckpt = load_checkpoint(ckpt_path, map_location=device)
     extra = {}
+    num_breeds = 10
     cfg = ckpt.get("config") if isinstance(ckpt.get("config"), dict) else {}
     if isinstance(cfg, dict):
         extra = dict(cfg.get("extra") or {})
         image_size = int(cfg.get("image_size", image_size))
-    model = build_model(family, image_size=image_size, **extra)
+        num_breeds = int(cfg.get("num_breeds") or cfg.get("num_classes") or 10)
+    fam = family.lower()
+    # Checkpoints antigos de flow podem nao gravar n_layers no extra
+    if fam in ("flow", "realnvp", "nf") and "n_layers" not in extra:
+        extra["n_layers"] = _infer_flow_n_layers(ckpt.get("model") or {})
+    model = build_model(family, image_size=image_size, num_breeds=num_breeds, **extra)
     model.load_state_dict(ckpt["model"])
     model.to(device)
     model.eval()

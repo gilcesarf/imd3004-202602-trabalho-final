@@ -1,0 +1,13 @@
+dataset_id: fashion_mnist
+source: torchvision.datasets.FashionMNIST
+raw_root: data/fashion_mnist_raw
+prepared: data/fashion_mnist_v1
+resolution: 32
+native_resolution: 28
+pad_to: 32
+channels: 3
+channel_mode: replicate_gray
+norm: [-1.0, 1.0]
+segmentation: false
+val_fraction: 0.1
+seed: 2026

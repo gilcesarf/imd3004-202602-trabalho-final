@@ -54,13 +54,14 @@ class AffineCoupling(nn.Module):
 
 
 class CondRealNVP(ConditionalGenerator):
-    def __init__(self, num_breeds: int = 10, image_size: int = 128, embed_dim: int = 8, n_layers: int = 4):
+    def __init__(self, num_breeds: int = 10, image_size: int = 128, embed_dim: int = 8, n_layers: int = 6):
         super().__init__()
         self.num_breeds = num_breeds
         self.image_size = image_size
+        self.n_layers = int(n_layers)
         self.embed = nn.Embedding(num_breeds, embed_dim)
         self.layers = nn.ModuleList(
-            [AffineCoupling(3, embed_dim, mask_even=(i % 2 == 0)) for i in range(n_layers)]
+            [AffineCoupling(3, embed_dim, mask_even=(i % 2 == 0)) for i in range(self.n_layers)]
         )
 
     def _breed_map(self, breed_idx: torch.Tensor, h: int, w: int) -> torch.Tensor:
