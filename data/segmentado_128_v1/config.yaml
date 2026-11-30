@@ -1,0 +1,12 @@
+resolution: 128
+min_animal_area_fraction: 0.02
+use_trimap_fallback: true
+score_thresh: 0.5
+segmenter: deeplabv3_resnet50_coco
+weights: DeepLabV3_ResNet50_Weights.COCO_WITH_VOC_LABELS_V1
+coco_classes:
+  cat: 8
+  dog: 17
+eligibility: animal_area_fraction before letterbox; no color/brightness
+n_total: 2000
+n_eligible: 1997

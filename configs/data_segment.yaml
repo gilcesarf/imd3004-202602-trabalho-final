@@ -1,0 +1,6 @@
+resolution: 128
+min_animal_area_fraction: 0.02
+use_trimap_fallback: true
+score_thresh: 0.5
+segmenter: deeplabv3_resnet50_coco
+eligibility: animal_area_fraction before letterbox; no color/brightness

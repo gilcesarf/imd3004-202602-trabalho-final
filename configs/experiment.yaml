@@ -1,0 +1,81 @@
+dataset: /Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/data/segmentado_128_v1
+resolution: 128
+device: mps
+families:
+- cgan
+- ae
+- vae
+- ddpm
+- flow
+ebm_included: false
+ebm_note: Pendiente de material de la disciplina; demas familias avanzan.
+epochs: 100
+batch_size: 32
+lr: 0.0002
+n_per_breed_eval: 20
+blocks: 5
+min_complete_blocks: 5
+failure_policy:
+  resume: true
+  retries: 1
+  incomplete_blocks: exclude_without_imputation
+checkpoint_selection:
+  primary: val_metric_or_frechet_internal
+  tie_break: adherence_macro
+frechet:
+  implementation: genpets.eval.fid.InternalFrechetInceptionV3
+  label: variante_interna_frechet
+  extractor: torchvision.inception_v3
+  weights: Inception_V3_Weights.IMAGENET1K_V1
+  feature_layer: avgpool_2048
+test_policy:
+  audit_and_prepare_allowed: true
+  performance_metrics_only_after_freeze: true
+  metrics_stage: 8
+pilot_costs:
+  ae:
+    family: ae
+    epochs: 100
+    seed: 2026006079
+    best_metric: 0.05684628523886204
+    global_step: 4400
+    seconds: 373.5498387813568
+    device: mps
+    run_dir: /Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/pilot/ae
+  ddpm:
+    family: ddpm
+    epochs: 100
+    seed: 2026006081
+    best_metric: 0.30348378121852876
+    global_step: 4400
+    seconds: 630.3912079334259
+    device: mps
+    run_dir: /Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/pilot/ddpm
+  cgan:
+    family: cgan
+    epochs: 100
+    seed: 2026006078
+    best_metric: 2.597795643589713
+    global_step: 4400
+    seconds: 498.93540382385254
+    device: mps
+    run_dir: /Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/pilot/cgan
+  vae:
+    family: vae
+    epochs: 100
+    seed: 2026006080
+    best_metric: 0.1721758559346199
+    global_step: 4400
+    seconds: 321.21025109291077
+    device: mps
+    run_dir: /Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/pilot/vae
+  flow:
+    family: flow
+    epochs: 100
+    seed: 2026006082
+    best_metric: -71663.134765625
+    global_step: 4400
+    seconds: 711.4063317775726
+    device: mps
+    run_dir: /Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/pilot/flow
+base_seed: 2026

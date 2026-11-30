@@ -1,0 +1,13 @@
+frechet:
+  implementation: genpets.eval.fid.InternalFrechetInceptionV3
+  label: variante_interna_frechet
+  extractor: torchvision.inception_v3
+  weights: Inception_V3_Weights.IMAGENET1K_V1
+  feature_layer: avgpool_2048
+prdc:
+  nearest_k: 5
+  features: same_as_frechet
+n_per_breed: 20
+reference_pilot: val
+reference_final: test
+resolution: 128

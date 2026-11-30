@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genpets"
+version = "0.1.0"
+description = "Pipeline de geracao condicional de caes e gatos (IMD3004 trabalho final)"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+authors = [{ name = "IMD3004" }]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+genpets = ["py.typed"]

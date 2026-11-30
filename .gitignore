@@ -221,3 +221,26 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.venv/
+runs/
+assets/weights/*.pth
+assets/weights/*.pt
+!assets/weights/.gitkeep
+!assets/weights/classifier_resnet50_multitask_016.pt
+!assets/weights/classifier_frozen.pt
+!assets/weights/SHA256SUMS
+
+# Imagens (trimaps, dataset, grades/curvas geradas)
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
+*.tif
+*.tiff
+*.PNG
+*.JPG
+*.JPEG
+.DS_Store
