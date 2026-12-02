@@ -17,8 +17,8 @@ Eval no split **val** · 40 fakes por modelo (1 real + 4 geradas por grade).
 
 - **Fréchet ↓** — distância de Fréchet entre as distribuições de features reais e geradas (CNN Fashion); menor é melhor.
 - **adh_acc** — fração de fakes cuja classe pedida o classificador confirma.
-- **Prec.(P)** — improved precision (Kynkäänniemi et al. 2019; PRDC / Naeem et al. 2020, k=5): fração das amostras geradas que caem dentro da hiperesfera do k-ésimo vizinho de algum real (realismo / fidelidade).
-- **Rec.(R)** — improved recall (mesma definição, k=5): fração das amostras reais que caem dentro da hiperesfera do k-ésimo vizinho de algum fake (cobertura / diversidade).
+- **Prec.(P)** — MPR / precisão de variedades (lab 4; Kynkäänniemi et al. 2019 via `prdc`, k=5): fração das fakes que caem na hiperesfera do k-ésimo vizinho de algum real (realismo / fidelidade). Não é Precision÷Recall — MPR é o *par* (P, R).
+- **Rec.(R)** — MPR / revocação de variedades (mesmo cálculo, k=5): fração dos reais cobertos pela hiperesfera do k-ésimo vizinho de alguma fake (cobertura / diversidade).
 
 Documento completo do protocolo: [`../../../RESULTADOS_FASHION.md`](../../../RESULTADOS_FASHION.md).
 
