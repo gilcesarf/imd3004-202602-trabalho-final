@@ -1,27 +1,30 @@
 #!/usr/bin/env bash
 # Pipeline Fashion-MNIST (passos prepare -> Friedman).
-# Nao altera o pipeline de pets (run_pipeline.sh).
+# Não altera o pipeline de pets (run_pipeline.sh).
 #
 # Retomar:
 #   START_AT=5 ./run_pipeline_fashion.sh
 # Valores: 2|prepare  3|classifier  5|pilot  6|freeze  7|main  8|eval  9|friedman
 #
-# Parada controlada (nao mata no meio da epoca):
+# Parada controlada (não mata no meio da época):
 #   .venv/bin/python3 scripts/request_stop.py --path runs/fashion_mnist/STOP
 #   # ou: touch runs/fashion_mnist/STOP
-#   # Ctrl+C neste shell tambem cria a sentinela (o Python atual so obedece
-#   # se ja carregou stopctl; apos retomar com codigo novo, respeita STOP).
+#   # Ctrl+C neste shell também cria a sentinela (o Python atual só obedece
+#   # se já carregou stopctl; após retomar com código novo, respeita STOP).
 # Limpar sentinela antes de retomar:
 #   .venv/bin/python3 scripts/request_stop.py --path runs/fashion_mnist/STOP --clear
 #   # ou piloto/main com --clear-stop
 #
-# Familias (piloto):
+# Famílias (piloto):
 #   FAMILIES=cgan,ae,vae ./run_pipeline_fashion.sh
-# Variante DDPM U-Net (T=1000, nao pisa runs/.../pilot/ddpm):
+# Variante DDPM U-Net (T=1000, não pisa runs/.../pilot/ddpm):
 #   FAMILIES=ddpm_unet START_AT=5 EPOCHS=50 ./run_pipeline_fashion.sh
 #   # ou: .venv/bin/python3 scripts/05_pilot.py --families ddpm_unet --epochs 50 --dataset data/fashion_mnist_v1
-# Variante Flow multi-scale (nao pisa pilot/flow):
+# Variante Flow multi-scale (não pisa pilot/flow):
 #   .venv/bin/python3 scripts/05_pilot.py --families flow_ms --epochs 50 --dataset data/fashion_mnist_v1
+# Ablação máscaras (mesmo modelo; run dir separado; validar antes):
+#   .venv/bin/python3 scripts/validate_flow_ms_masks.py
+#   .venv/bin/python3 scripts/05_pilot.py --families flow_ms_masks --epochs 5 --dataset data/fashion_mnist_v1 --clear-stop
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -38,19 +41,19 @@ EPOCHS="${EPOCHS:-100}"
 BLOCKS="${BLOCKS:-5}"
 DATASET="${DATASET:-data/fashion_mnist_v1}"
 CLF_EPOCHS="${CLF_EPOCHS:-10}"
-FAMILIES="${FAMILIES:-cgan,ae,vae,ddpm,flow}"
+FAMILIES="${FAMILIES:-ae,vae,cgan,ddpm_unet,flow_ms}"
 START_AT_RAW="${START_AT:-2}"
 export GENPETS_STOP_FILE="${GENPETS_STOP_FILE:-$ROOT/runs/fashion_mnist/STOP}"
 
 request_stop_sentinel() {
   mkdir -p "$(dirname "$GENPETS_STOP_FILE")"
-  # Nao sobrescreve razao se ja existir
+  # Não sobrescreve razão se já existir
   if [[ ! -f "$GENPETS_STOP_FILE" ]]; then
     printf '%s\n' '{"reason":"signal","requested_at":"'"$(date -u +%Y-%m-%dT%H:%M:%SZ)"'"}' >"$GENPETS_STOP_FILE"
   fi
   echo "" >&2
   echo "==> Parada solicitada via sentinela: $GENPETS_STOP_FILE" >&2
-  echo "    O treino salva a epoca atual e encerra (codigo novo). Retome com START_AT e --clear-stop." >&2
+  echo "    O treino salva a época atual e encerra (código novo). Retome com START_AT e --clear-stop." >&2
 }
 
 trap 'request_stop_sentinel' INT TERM

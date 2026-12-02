@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ajuste del clasificador en imagenes segmentadas (solo train; seleccion en val)."""
+"""Ajuste do classificador em imagens segmentadas (só train; seleção em val)."""
 
 from __future__ import annotations
 

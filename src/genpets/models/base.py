@@ -9,7 +9,7 @@ import torch.nn as nn
 
 
 class ConditionalGenerator(nn.Module, ABC):
-    """Todos los candidatos implementan generate(breed_idx, n, seed)."""
+    """Todos os candidatos implementam generate(breed_idx, n, seed)."""
 
     num_breeds: int
     image_size: int
@@ -22,4 +22,4 @@ class ConditionalGenerator(nn.Module, ABC):
         seed: int | None = None,
         device: torch.device | None = None,
     ) -> torch.Tensor:
-        """Devuelve tensores CHW en [-1, 1], shape (n, 3, H, W)."""
+        """Devolve tensores CHW em [-1, 1], shape (n, 3, H, W)."""

@@ -1,6 +1,6 @@
 """VAE condicional. Adaptado de labs IMD3004 lab_8 VAEs.
 
-Soporta image_size divisible por 16 (64 o 128).
+Suporta image_size divisível por 16 (64 ou 128).
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ class CondVAE(ConditionalGenerator):
     def __init__(self, num_breeds: int = 10, latent_dim: int = 64, embed_dim: int = 32, image_size: int = 128):
         super().__init__()
         if image_size % 16 != 0:
-            raise ValueError("image_size debe ser divisible por 16")
+            raise ValueError("image_size deve ser divisível por 16")
         self.num_breeds = num_breeds
         self.image_size = image_size
         self.latent_dim = latent_dim

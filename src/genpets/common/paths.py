@@ -1,4 +1,4 @@
-"""Resolucion de rutas relativas a la raiz del repositorio."""
+"""Resolução de caminhos relativos à raiz do repositório."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 def repo_root() -> Path:
-    """Devuelve la raiz del repositorio (padre de src/)."""
+    """Devolve a raiz do repositório (pai de src/)."""
     return Path(__file__).resolve().parents[3]
 
 

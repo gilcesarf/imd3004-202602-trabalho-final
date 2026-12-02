@@ -1,1 +1,1 @@
-"""Evaluacion: FID, PR, adherencia, Friedman."""
+"""Avaliação: FID, PR, aderência, Friedman."""

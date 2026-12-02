@@ -1,4 +1,4 @@
-"""Historial de entrenamiento con deduplicacion por epoca."""
+"""Histórico de treinamento com deduplicação por época."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import pandas as pd
 
 
 class TrainingHistory:
-    """Registra metricas por epoca; al retomar, sobrescribe la epoca repetida."""
+    """Registra métricas por época; ao retomar, sobrescreve a época repetida."""
 
     def __init__(self):
         self.rows: dict[int, dict[str, Any]] = {}

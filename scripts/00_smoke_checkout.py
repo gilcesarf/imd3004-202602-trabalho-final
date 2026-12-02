@@ -21,11 +21,11 @@ def main() -> None:
     root = repo_root()
     scripts = root / "scripts"
 
-    # auditoria si falta
+    # auditoria se faltar
     if not (data_dir() / "audit_v1" / "manifest.csv").exists():
         run([py, str(scripts / "01_audit.py")])
 
-    # segmentacion reducida si falta dataset
+    # segmentação reduzida se faltar dataset
     seg = data_dir() / "segmentado_128_v1"
     if not (seg / "manifest.csv").exists():
         run(
@@ -64,7 +64,7 @@ def main() -> None:
     if not ckpt.exists():
         ckpt = run_dir / "last.pt"
     out = runs_dir() / "smoke" / "eval"
-    # clasificador: si no hay frozen, saltar adherencia creando dummy? exigir convert
+    # classificador: se não houver frozen, pular aderência criando dummy? exigir convert
     clf = root / "assets" / "weights" / "classifier_frozen.pt"
     if not clf.exists() and (root / "assets" / "weights" / "classifier_resnet50_multitask_016.pt").exists():
         run([py, str(scripts / "03_prepare_classifier.py")])

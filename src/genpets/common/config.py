@@ -1,4 +1,4 @@
-"""Carga y guardado de configuraciones YAML."""
+"""Carga e gravação de configurações YAML."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ def load_yaml(path: str | Path) -> dict[str, Any]:
     with path.open("r", encoding="utf-8") as f:
         data = yaml.safe_load(f) or {}
     if not isinstance(data, dict):
-        raise ValueError(f"YAML raiz debe ser un mapeo: {path}")
+        raise ValueError(f"YAML raiz deve ser um mapeamento: {path}")
     return data
 
 

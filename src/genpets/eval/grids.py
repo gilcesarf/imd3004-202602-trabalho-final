@@ -1,4 +1,4 @@
-"""Grillas visuales real x generado."""
+"""Grades visuais real x gerado."""
 
 from __future__ import annotations
 

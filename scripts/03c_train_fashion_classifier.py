@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Entrena y congela el clasificador Fashion-MNIST (val para seleccion)."""
+"""Treina e congela o classificador Fashion-MNIST (val para seleção)."""
 
 from __future__ import annotations
 

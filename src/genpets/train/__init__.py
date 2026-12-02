@@ -1,1 +1,1 @@
-"""Entrenamiento y checkpoints."""
+"""Treinamento e checkpoints."""

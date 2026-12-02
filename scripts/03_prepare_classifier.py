@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Etapa 3: convertir pesos IMD1114, evaluar en val segmentada y congelar.
 
-No calcula metricas de test (reservadas a la etapa 8).
+Não calcula métricas de test (reservadas à etapa 8).
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ from genpets.models.classifier import (
 
 
 def convert_legacy_pickle(src: Path, dst: Path) -> None:
-    """Carga el .pt legado (dict con model_state_dict) y guarda checkpoint local."""
+    """Carrega o .pt legado (dict com model_state_dict) e grava checkpoint local."""
     import __main__
 
     __main__.TransferMultiTaskCNN = TransferMultiTaskCNN
@@ -88,7 +88,7 @@ def main() -> None:
     if not args.skip_convert:
         convert_legacy_pickle(Path(args.legacy_pt), out)
 
-    # Evaluacion solo en validacion
+    # Avaliação só em validação
     report = evaluate_classifier_split(out, Path(args.dataset), split="val")
     decision_dir = runs_dir() / "classifier"
     decision_dir.mkdir(parents=True, exist_ok=True)
@@ -96,7 +96,7 @@ def main() -> None:
         "checkpoint": str(out),
         "decision": "reuse_weights" if report["breed_f1_macro"] >= 0.5 else "needs_finetune",
         "val_metrics": report,
-        "note": "Test metrics deferred to etapa 8. Ajustes solo con train; seleccion en val.",
+        "note": "Test metrics adiadas para etapa 8. Ajustes só com train; seleção em val.",
         "overlap_audit": {
             "imd1114_train": "data/train.csv",
             "imd1114_val": "data/val.csv",

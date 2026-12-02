@@ -1,4 +1,4 @@
-"""DDPM condicional simplificado (U-Net pequena + embedding de raza).
+"""DDPM condicional simplificado (U-Net pequena + embedding de raça).
 
 Inspirado en labs IMD3004 labs 9/10 (scheduler + proceso reverso).
 """

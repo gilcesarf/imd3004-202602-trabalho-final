@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Entrena una familia generativa con retomada por epoca."""
+"""Treina uma família generativa com retomada por época."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from pathlib import Path
 
 from genpets.common.paths import data_dir, runs_dir
 from genpets.data.dataset import is_fashion_dataset
+from genpets.train.fashion_protocol import resolve_fashion_families
 from genpets.train.loop import default_family_extra, train_family
 
 
@@ -17,7 +18,16 @@ def main() -> None:
     p.add_argument(
         "--family",
         required=True,
-        choices=["cgan", "ae", "vae", "ddpm", "ddpm_unet", "flow", "flow_ms"],
+        choices=[
+            "cgan",
+            "ae",
+            "vae",
+            "ddpm",
+            "ddpm_unet",
+            "flow",
+            "flow_ms",
+            "flow_ms_masks",
+        ],
     )
     p.add_argument("--dataset", default=None)
     p.add_argument("--run-dir", default=None)
@@ -40,7 +50,7 @@ def main() -> None:
     if args.dataset:
         dataset = args.dataset
     elif args.resolution == 32:
-        # Heuristica Fashion: resolution 32 sin --dataset apunta a fashion preparado
+        # Heurística Fashion: resolution 32 sem --dataset aponta para fashion preparado
         fashion = data_dir() / "fashion_mnist_v1"
         dataset = str(fashion if fashion.exists() else data_dir() / f"segmentado_{args.resolution}_v1")
     else:
@@ -53,8 +63,11 @@ def main() -> None:
     else:
         run_dir = str(runs_dir() / "train" / args.family / f"seed{args.seed}")
 
-    # Fashion preparado ya esta en 32; pets usan resolution CLI
-    image_size = 32 if is_fashion_dataset(dataset) else args.resolution
+    # Fashion preparado já está em 32; pets usam resolution CLI
+    fashion = is_fashion_dataset(dataset)
+    image_size = 32 if fashion else args.resolution
+    if fashion:
+        resolve_fashion_families([args.family], fashion=True)
 
     extra = default_family_extra(args.family)
     if args.family in ("ddpm", "ddpm_unet") and args.timesteps is not None:

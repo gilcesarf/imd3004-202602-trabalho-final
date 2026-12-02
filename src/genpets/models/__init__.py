@@ -1,1 +1,1 @@
-"""Modelos generativos y clasificador."""
+"""Modelos generativos e classificador."""

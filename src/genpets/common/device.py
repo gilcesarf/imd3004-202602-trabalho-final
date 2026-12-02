@@ -1,4 +1,4 @@
-"""Seleccion por defecto del dispositivo de computo."""
+"""Seleção por padrão do dispositivo de computação."""
 
 from __future__ import annotations
 

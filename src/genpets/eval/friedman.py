@@ -1,4 +1,4 @@
-"""Friedman y post-hoc Nemenyi sobre matriz de metricas (bloques x modelos)."""
+"""Friedman e post-hoc Nemenyi sobre matriz de métricas (blocos x modelos)."""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ def friedman_test(matrix: np.ndarray) -> dict:
 
 
 def nemenyi_critical_difference(n_models: int, n_blocks: int, alpha: float = 0.05) -> float:
-    # q_alpha aproximado para alpha=0.05 (tabla Demsar); fallback formula
+    # q_alpha aproximado para alpha=0.05 (tabela Demsar); fallback formula
     # valores criticos studentized range / sqrt(2)
     q = {
         2: 1.960,
@@ -58,7 +58,7 @@ def nemenyi_pairwise(mean_ranks: np.ndarray, n_blocks: int) -> dict:
 def run_friedman_nemenyi(csv_path: Path, value_col: str = "frechet_internal") -> dict:
     df = pd.read_csv(csv_path)
     pivot = df.pivot(index="block", columns="model", values=value_col).sort_index()
-    # solo bloques completos
+    # só blocos completos
     pivot = pivot.dropna(axis=0, how="any")
     matrix = pivot.to_numpy(dtype=float)
     models = list(pivot.columns)

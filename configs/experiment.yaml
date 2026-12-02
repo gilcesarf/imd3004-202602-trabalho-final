@@ -8,7 +8,7 @@ families:
 - ddpm
 - flow
 ebm_included: false
-ebm_note: Pendiente de material de la disciplina; demas familias avanzan.
+ebm_note: Pendente de material da disciplina; demais famílias avançam.
 epochs: 100
 batch_size: 32
 lr: 0.0002

@@ -2,11 +2,11 @@
 
 Uso:
   touch runs/fashion_mnist/STOP          # pede parada (Fashion)
-  touch runs/STOP                        # default generico
+  touch runs/STOP                        # default genérico
   GENPETS_STOP_FILE=caminho/STOP ...
 
-O loop de treino consulta a sentinela ao fim de cada epoca (apos salvar last.pt).
-O processo em execucao so obedece apos carregar este modulo (nova invocacao).
+O loop de treino consulta a sentinela ao fim de cada época (após salvar last.pt).
+O processo em execução só obedece após carregar este módulo (nova invocação).
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from typing import Any
 
 from genpets.common.paths import runs_dir
 
-# Codigo de saida para pipeline shell (set -e interrompe os proximos passos)
+# Código de saída para pipeline shell (set -e interrompe os próximos passos)
 EXIT_STOPPED = 2
 
 
@@ -64,7 +64,7 @@ def active_stop_path() -> Path | None:
 
 
 def request_stop(stop_path: Path | None = None, reason: str = "manual") -> Path:
-    """Cria a sentinela STOP (nao mata processos)."""
+    """Cria a sentinela STOP (não mata processos)."""
     path = Path(stop_path) if stop_path is not None else default_stop_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
@@ -92,7 +92,7 @@ def clear_stop(stop_path: Path | None = None) -> bool:
 
 
 def write_pipeline_state(state_dir: Path, **fields: Any) -> Path:
-    """Escreve estado legivel para retomar (nao altera checkpoints)."""
+    """Escreve estado legível para retomar (não altera checkpoints)."""
     state_dir = Path(state_dir)
     state_dir.mkdir(parents=True, exist_ok=True)
     out = state_dir / "pipeline_state.json"
@@ -112,7 +112,7 @@ def abort_if_stop_requested(stage: str) -> None:
     path = active_stop_path()
     print(
         f"[{stage}] Parada pedida pela sentinela {path}. "
-        f"Encerrando com codigo {EXIT_STOPPED} (nao executa este passo).",
+        f"Encerrando com código {EXIT_STOPPED} (não executa este passo).",
         flush=True,
     )
     raise SystemExit(EXIT_STOPPED)

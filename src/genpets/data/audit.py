@@ -1,4 +1,4 @@
-"""Auditoria de datos originales (solo lectura)."""
+"""Auditoria de dados originais (somente leitura)."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ def _basename_from_legacy(line: str) -> str:
 
 
 def run_audit(data_root: Path, out_dir: Path) -> dict[str, Any]:
-    """Audita CSVs e imagenes sin modificar originales. Escribe en out_dir."""
+    """Audita CSVs e imagens sem modificar originais. Escreve em out_dir."""
     data_root = Path(data_root)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -125,20 +125,20 @@ def run_audit(data_root: Path, out_dir: Path) -> dict[str, Any]:
     write_csv(manifest.sort_values(["split", "breed", "image_path"]), out_dir / "manifest.csv")
 
     report_lines = [
-        "# Auditoria de datos (solo lectura)",
+        "# Auditoria de dados (somente leitura)",
         "",
-        f"- Filas en manifiesto: {len(manifest)}",
+        f"- Linhas no manifesto: {len(manifest)}",
         f"- Contagens por split: {split_counts}",
         f"- Missing on disk: {len(missing_on_disk)}",
-        f"- Paths en multiples splits: {len(cross_path)}",
+        f"- Paths em múltiplos splits: {len(cross_path)}",
         f"- CSV union: {len(csv_union)}; disco JPG: {len(disk)}",
-        f"- En CSV no disco: {len(in_csv_not_disk)}; en disco no CSV: {len(in_disk_not_csv)}",
+        f"- No CSV e não no disco: {len(in_csv_not_disk)}; no disco e não no CSV: {len(in_disk_not_csv)}",
         f"- Duplicados por SHA256 (grupos): {len(dup_content)}",
         f"- kfold == train∪val: {kfold == tv} (kfold={len(kfold)}, tv={len(tv)})",
-        f"- missing-list.txt: {len(missing_list)} entradas, {ml_present} presentes en images/",
+        f"- missing-list.txt: {len(missing_list)} entradas, {ml_present} presentes em images/",
         f"- missing-bounding-boxes.txt: {len(missing_bbox)} entradas, {mb_present} presentes",
         "",
-        "Los originales en data/images y CSVs no fueron modificados.",
+        "Os originais em data/images e CSVs não foram modificados.",
     ]
     (out_dir / "report.md").write_text("\n".join(report_lines) + "\n", encoding="utf-8")
 

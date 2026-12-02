@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Etapa 1: auditoria de datos originales (solo lectura)."""
+"""Etapa 1: auditoria de dados originais (somente leitura)."""
 
 from __future__ import annotations
 

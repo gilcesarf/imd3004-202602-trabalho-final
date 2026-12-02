@@ -1,4 +1,4 @@
-"""Dataset PyTorch para imagenes preparadas (pets segmentados o Fashion-MNIST)."""
+"""Dataset PyTorch para imagens preparadas (pets segmentados ou Fashion-MNIST)."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ FASHION_CLASS_TO_IDX = {c: i for i, c in enumerate(FASHION_CLASS_NAMES)}
 
 
 def load_dataset_config(dataset_dir: str | Path) -> dict[str, Any]:
-    """Carga config.yaml del directorio preparado; {} si no existe."""
+    """Carrega config.yaml do diretório preparado; {} se não existir."""
     path = Path(dataset_dir) / "config.yaml"
     if not path.exists():
         return {}
@@ -102,7 +102,7 @@ class SegmentedPetDataset(Dataset):
         if self.image_size is not None and img.size != (self.image_size, self.image_size):
             img = img.resize((self.image_size, self.image_size), Image.Resampling.BILINEAR)
         arr = np.asarray(img, dtype=np.float32) / 255.0
-        # normalizacion a [-1, 1]
+        # normalização para [-1, 1]
         tensor = torch.from_numpy(arr).permute(2, 0, 1) * 2.0 - 1.0
         breed_idx = BREED_TO_IDX[row["breed"]]
         return {
@@ -117,7 +117,7 @@ class SegmentedPetDataset(Dataset):
 
 
 class FashionMNISTDataset(Dataset):
-    """Imagenes Fashion-MNIST preparadas (PNG RGB pad 32, norm [-1,1])."""
+    """Imagens Fashion-MNIST preparadas (PNG RGB pad 32, norm [-1,1])."""
 
     def __init__(
         self,
@@ -175,11 +175,25 @@ def build_dataset(
     return SegmentedPetDataset(dataset_dir, split, eligible_only=eligible_only, image_size=image_size)
 
 
-def tensor_to_rgb_uint8(t: torch.Tensor) -> np.ndarray:
-    """Convierte tensor CHW en [-1,1] o [0,1] a HxWx3 uint8."""
+def tensor_to_rgb_uint8(
+    t: torch.Tensor,
+    *,
+    value_range: str = "minus_one_one",
+) -> np.ndarray:
+    """Convierte tensor CHW a HxWx3 uint8.
+
+    value_range:
+      - ``minus_one_one``: entrada en [-1,1] (protocolo Fashion / generadores).
+      - ``zero_one``: entrada ya en [0,1].
+    Não inferir a escala com ``min()`` do tensor.
+    """
     x = t.detach().cpu().float()
-    if x.min() < 0:
+    if value_range == "minus_one_one":
         x = (x + 1.0) / 2.0
+    elif value_range == "zero_one":
+        pass
+    else:
+        raise ValueError(f"value_range desconhecido: {value_range!r}")
     x = x.clamp(0, 1)
     if x.ndim == 3:
         x = x.permute(1, 2, 0)

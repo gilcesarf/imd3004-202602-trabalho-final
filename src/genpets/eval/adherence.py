@@ -1,4 +1,4 @@
-"""Adherencia a raza con clasificador congelado."""
+"""Aderência a raça com classificador congelado."""
 
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def predict_species_and_breeds(
     device: torch.device,
     batch: int = 32,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Predice especie y raza en un solo pase (requerido en MPS: sin autograd)."""
+    """Prediz espécie e raça em um único passe (necessário em MPS: sem autograd)."""
     model.eval().to(device)
     species_preds: list[np.ndarray] = []
     breed_preds: list[np.ndarray] = []
@@ -94,7 +94,7 @@ def predict_fashion_classes(
     device: torch.device,
     batch: int = 64,
 ) -> np.ndarray:
-    """Predice clase Fashion con FashionCNN (entrada uint8 RGB -> [-1,1])."""
+    """Prediz classe Fashion com FashionCNN (entrada uint8 RGB -> [-1,1])."""
     from genpets.models.fashion_classifier import uint8_to_tensor_batch
 
     model.eval().to(device)
@@ -121,7 +121,7 @@ def evaluate_classifier_split(
     split: str,
     device: str | None = None,
 ) -> dict:
-    """Evalua clasificador en imagenes segmentadas elegibles de un split."""
+    """Avalia classificador em imagens segmentadas elegíveis de um split."""
     import pandas as pd
 
     device_t = resolve_device(device)

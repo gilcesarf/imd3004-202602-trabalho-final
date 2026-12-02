@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Ejecuta el pipeline experimental (pasos 2–9): segmentacion 128 -> Friedman.
-# Requisitos: .venv listo (./setup_env.sh) y runs legado ya movidos/renombrados.
+# Executa o pipeline experimental (passos 2–9): segmentação 128 -> Friedman.
+# Requisitos: .venv pronto (./setup_env.sh) e runs legado já movidos/renomeados.
 #
-# Retomar desde un paso:
-#   START_AT=5 ./run_pipeline.sh          # piloto (tambien: pilot|4)
+# Retomar a partir de um passo:
+#   START_AT=5 ./run_pipeline.sh          # piloto (também: pilot|4)
 #   START_AT=7 ./run_pipeline.sh          # main
 # Valores: 2|segment  3|classifier  5|pilot|4  6|freeze  7|main  8|eval  9|friedman
 set -euo pipefail

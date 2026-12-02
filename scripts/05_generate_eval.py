@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera muestras y calcula Frechet, PR y adherencia (pets o Fashion)."""
+"""Gera amostras e calcula Fréchet, PR e aderência (pets ou Fashion)."""
 
 from __future__ import annotations
 
@@ -65,7 +65,7 @@ def save_recon_grids(
     device: torch.device,
     n_per_class: int = 4,
 ) -> None:
-    """Grillas real|recon para AE/VAE."""
+    """Grades real|recon para AE/VAE."""
     from genpets.data.dataset import build_dataset
 
     ds = build_dataset(dataset_dir, "val", eligible_only=True)
@@ -93,8 +93,8 @@ def save_recon_grids(
                     recon = model.decode(mu, b)
                 else:
                     recon, _ = model(x, b)
-                panel.append(tensor_to_rgb_uint8(x[0]))
-                panel.append(tensor_to_rgb_uint8(recon[0]))
+                panel.append(tensor_to_rgb_uint8(x[0], value_range="minus_one_one"))
+                panel.append(tensor_to_rgb_uint8(recon[0], value_range="minus_one_one"))
         save_image_grid(panel, out / f"recon_{name}.png", ncols=2, title=f"recon {name}")
 
 
@@ -142,7 +142,7 @@ def main() -> None:
     for bi, _name in enumerate(class_names):
         gen = model.generate(bi, args.n_per_breed, seed=args.seed + bi, device=device)
         for j in range(gen.size(0)):
-            fakes.append(tensor_to_rgb_uint8(gen[j]))
+            fakes.append(tensor_to_rgb_uint8(gen[j], value_range="minus_one_one"))
             req.append(bi)
     fake_np = np.stack(fakes)
     req_np = np.array(req)

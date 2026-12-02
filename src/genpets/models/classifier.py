@@ -1,4 +1,4 @@
-"""Clasificador multitarea ResNet50 (raza + especie).
+"""Classificador multitarefa ResNet50 (raça + espécie).
 
 Adaptado de imd1114 notebooks/search-modelo.ipynb (TransferMultiTaskCNN).
 """
@@ -22,7 +22,7 @@ def get_activation(name: str) -> nn.Module:
         return nn.GELU()
     if name == "silu":
         return nn.SiLU(inplace=True)
-    raise ValueError(f"activation desconocida: {name}")
+    raise ValueError(f"activation desconhecida: {name}")
 
 
 @dataclass
@@ -101,7 +101,7 @@ class TransferMultiTaskCNN(nn.Module):
 
     def _build_transfer_backbone(self, config: MultiTaskCNNConfig):
         if config.transfer_backbone != "resnet50":
-            raise ValueError("Solo resnet50 soportado en este proyecto")
+            raise ValueError("Só resnet50 suportado neste projeto")
         weights = models.ResNet50_Weights.DEFAULT if config.use_pretrained_weights else None
         model = models.resnet50(weights=weights)
         feature_dim = model.fc.in_features

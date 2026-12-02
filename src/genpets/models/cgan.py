@@ -1,7 +1,7 @@
-"""cGAN convolucional condicionada por embedding de raza.
+"""cGAN convolucional condicionada por embedding de raça.
 
 Adaptado de labs IMD3004 lab_3A Conditional DCGAN (one-hot -> embedding).
-Soporta image_size divisible por 16 (64 o 128).
+Suporta image_size divisível por 16 (64 ou 128).
 """
 
 from __future__ import annotations
@@ -48,11 +48,15 @@ class CGANGenerator(nn.Module):
 
 
 class CGANDiscriminator(nn.Module):
+    """Discriminador condicional com projection (Miyato & Koyama)."""
+
     def __init__(self, num_breeds: int = 10, embed_dim: int = 32, img_size: int = 128):
         super().__init__()
         if img_size % 16 != 0:
             raise ValueError("img_size debe ser divisible por 16")
         spatial = img_size // 16
+        feat_dim = 256 * spatial * spatial
+        self.embed_dim = embed_dim
         self.embed = nn.Embedding(num_breeds, embed_dim)
         self.conv = nn.Sequential(
             nn.Conv2d(3, 32, 4, 2, 1),
@@ -67,13 +71,15 @@ class CGANDiscriminator(nn.Module):
             nn.BatchNorm2d(256),
             nn.LeakyReLU(0.2, True),
         )
-        self.fc = nn.Sequential(nn.Flatten(), nn.Linear(256 * spatial * spatial + embed_dim, 1))
+        self.psi = nn.Linear(feat_dim, 1)
+        self.phi = nn.Linear(feat_dim, embed_dim)
 
     def forward(self, img: torch.Tensor, breed_idx: torch.Tensor) -> torch.Tensor:
         h = self.conv(img)
         h = h.view(h.size(0), -1)
         e = self.embed(breed_idx)
-        return self.fc(torch.cat([h, e], dim=1))
+        # logit = psi(h) + <phi(h), Embed(y)>
+        return self.psi(h) + (self.phi(h) * e).sum(dim=1, keepdim=True)
 
 
 class ConditionalCGAN(ConditionalGenerator):

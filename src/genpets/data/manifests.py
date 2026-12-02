@@ -9,7 +9,7 @@ import pandas as pd
 
 
 def stable_id(relative_path: str) -> str:
-    """ID estable derivado del path relativo normalizado."""
+    """ID estável derivado do path relativo normalizado."""
     norm = relative_path.replace("\\", "/").lstrip("./")
     return hashlib.sha1(norm.encode("utf-8")).hexdigest()[:16]
 

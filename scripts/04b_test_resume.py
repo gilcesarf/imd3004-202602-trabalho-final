@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compara entrenamiento continuo vs interrumpido+retomado (misma config)."""
+"""Compara treinamento contínuo vs interrompido+retomado (mesma config)."""
 
 from __future__ import annotations
 
@@ -78,7 +78,7 @@ def main() -> None:
     )
     h2 = pd.read_csv(part / "history.csv")
 
-    # historial sin epocas duplicadas
+    # histórico sem épocas duplicadas
     dup = h2["epoch"].duplicated().any()
     report = {
         "continuous": s1,

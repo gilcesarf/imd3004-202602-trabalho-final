@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Gera grades + metricas dos checkpoints do piloto Fashion.
+# Gera grades + métricas dos checkpoints do piloto Fashion.
 # Uso:
-#   ./gen_pilot_grids.sh              # familias com best.pt
-#   ./gen_pilot_grids.sh ae cgan ddpm # subset
-#   FAMILIES=ae,vae ./gen_pilot_grids.sh
+#   ./gerar_grades_piloto.sh              # famílias com best.pt
+#   ./gerar_grades_piloto.sh ae cgan ddpm # subset
+#   FAMILIES=ae,vae ./gerar_grades_piloto.sh
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -21,7 +21,7 @@ if [[ $# -gt 0 ]]; then
 elif [[ -n "${FAMILIES:-}" ]]; then
   IFS=',' read -r -a FAMILIES <<< "$FAMILIES"
 else
-  FAMILIES=(cgan ae vae ddpm ddpm_unet flow flow_ms)
+  FAMILIES=(ae vae cgan ddpm_unet flow_ms)
 fi
 
 for fam in "${FAMILIES[@]}"; do

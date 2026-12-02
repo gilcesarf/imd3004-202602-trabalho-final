@@ -1,4 +1,4 @@
-"""Composicion FG sobre fondo blanco y letterbox."""
+"""Composição FG sobre fundo branco e letterbox."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from PIL import Image
 
 
 def compose_on_white(rgb: Image.Image, mask: np.ndarray) -> Image.Image:
-    """Compone el primer plano sobre blanco puro. mask: HxW bool/uint8."""
+    """Compõe o primeiro plano sobre branco puro. mask: HxW bool/uint8."""
     arr = np.asarray(rgb, dtype=np.uint8)
     m = mask.astype(bool)
     if m.ndim != 2:
@@ -20,7 +20,7 @@ def compose_on_white(rgb: Image.Image, mask: np.ndarray) -> Image.Image:
 
 
 def letterbox_white(img: Image.Image, size: int) -> Image.Image:
-    """Redimensiona preservando aspecto y rellena con blanco hasta size x size."""
+    """Redimensiona preservando aspecto e preenche com branco até size x size."""
     w, h = img.size
     scale = size / max(w, h)
     nw = max(1, int(round(w * scale)))
@@ -34,7 +34,7 @@ def letterbox_white(img: Image.Image, size: int) -> Image.Image:
 
 
 def letterbox_mask(mask: np.ndarray, size: int) -> np.ndarray:
-    """Aplica la misma geometria de letterbox a una mascara binaria."""
+    """Aplica a mesma geometria de letterbox a uma máscara binária."""
     h, w = mask.shape
     scale = size / max(w, h)
     nw = max(1, int(round(w * scale)))

@@ -1,7 +1,7 @@
-"""RealNVP condicional simplificado sobre imagen 64x64.
+"""RealNVP condicional simplificado sobre imagem 64x64.
 
-Adaptado de labs IMD3004 lab_11 NFs (acoplamientos afines) con condicion de raza
-e imagenes (dequantizacion uniforme).
+Adaptado de labs IMD3004 lab_11 NFs (acoplamentos afins) com condição de raça
+e imagens (dequantização uniforme).
 """
 
 from __future__ import annotations
@@ -69,7 +69,7 @@ class CondRealNVP(ConditionalGenerator):
         return e.unsqueeze(-1).unsqueeze(-1).expand(-1, -1, h, w)
 
     def forward(self, x: torch.Tensor, breed_idx: torch.Tensor, reverse: bool = False):
-        # x en [-1,1]; dequantizacion solo en forward train
+        # x em [-1,1]; dequantização só no forward train
         bmap = self._breed_map(breed_idx, x.size(2), x.size(3))
         logdet_total = torch.zeros(x.size(0), device=x.device)
         if not reverse:
@@ -83,7 +83,7 @@ class CondRealNVP(ConditionalGenerator):
         return x, logdet_total
 
     def nll(self, x: torch.Tensor, breed_idx: torch.Tensor) -> torch.Tensor:
-        # dequantizacion uniforme en [0,1] mapeado desde [-1,1]
+        # dequantização uniforme em [0,1] mapeado desde [-1,1]
         x01 = (x + 1.0) * 0.5
         noise = torch.rand_like(x01) / 255.0
         x_deq = (x01 + noise).clamp(0, 1) * 2.0 - 1.0

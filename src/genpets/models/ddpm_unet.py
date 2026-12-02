@@ -1,8 +1,8 @@
 """DDPM condicional com U-Net nivel A (skips + FiLM + base maior).
 
-Familia de treino: ``ddpm_unet`` (separada de ``ddpm`` legado / CondUNetSmall).
-Padrao: T=1000, base=64, skips por concatenacao, condicionamento time+classe
-em cada residual (FiLM). Nao altera ``models/ddpm.py``.
+Família de treino: ``ddpm_unet`` (separada de ``ddpm`` legado / CondUNetSmall).
+Padrão: T=1000, base=64, skips por concatenação, condicionamento time+classe
+em cada residual (FiLM). Não altera ``models/ddpm.py``.
 """
 
 from __future__ import annotations
@@ -12,6 +12,7 @@ import math
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from tqdm import tqdm
 
 from genpets.models.base import ConditionalGenerator
 
@@ -173,7 +174,13 @@ class CondDDPMUnet(ConditionalGenerator):
         return loss, t
 
     @torch.no_grad()
-    def p_sample(self, xt: torch.Tensor, t: int, breed_idx: torch.Tensor) -> torch.Tensor:
+    def p_sample(
+        self,
+        xt: torch.Tensor,
+        t: int,
+        breed_idx: torch.Tensor,
+        generator: torch.Generator | None = None,
+    ) -> torch.Tensor:
         b = xt.size(0)
         t_tensor = torch.full((b,), t, device=xt.device, dtype=torch.long)
         pred_noise = self.unet(xt, t_tensor, breed_idx)
@@ -183,7 +190,10 @@ class CondDDPMUnet(ConditionalGenerator):
         mean = (1.0 / torch.sqrt(alpha)) * (xt - (beta / torch.sqrt(1.0 - ab)) * pred_noise)
         if t == 0:
             return mean
-        noise = torch.randn_like(xt)
+        if generator is None:
+            noise = torch.randn_like(xt)
+        else:
+            noise = torch.randn(xt.shape, generator=generator).to(xt.device)
         return mean + torch.sqrt(beta) * noise
 
     def generate(
@@ -205,6 +215,11 @@ class CondDDPMUnet(ConditionalGenerator):
                 b = b.expand(n)
         x = torch.randn(n, 3, self.image_size, self.image_size, generator=g).to(device)
         self.eval()
-        for t in reversed(range(self.timesteps)):
-            x = self.p_sample(x, t, b)
+        for t in tqdm(
+            range(self.timesteps - 1, -1, -1),
+            desc="ddpm_unet sample",
+            leave=False,
+            dynamic_ncols=True,
+        ):
+            x = self.p_sample(x, t, b, generator=g)
         return x.clamp(-1, 1)

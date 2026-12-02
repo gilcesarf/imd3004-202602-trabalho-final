@@ -1,7 +1,7 @@
-"""Clasificador CNN ligero para Fashion-MNIST (32x32 RGB).
+"""Classificador CNN leve para Fashion-MNIST (32x32 RGB).
 
-Adaptado del extrator/clasificador del lab_4 MPR (IMD3004): Conv 32->64->128
-+ AdaptiveAvgPool + cabeza de 10 clases. Entrada alineada al protocolo pad+RGB.
+Adaptado do extrator/classificador do lab_4 MPR (IMD3004): Conv 32->64->128
++ AdaptiveAvgPool + cabeça de 10 classes. Entrada alinhada ao protocolo pad+RGB.
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 from PIL import Image
+from tqdm import tqdm
 
 
 class FashionCNN(nn.Module):
@@ -55,7 +56,7 @@ def uint8_to_tensor_batch(images_nhwc: np.ndarray) -> torch.Tensor:
 
 
 class FashionFeatureExtractor(nn.Module):
-    """Extrator congelable para Frechet/PRDC (label frechet_fashion_clf)."""
+    """Extrator congelável para Fréchet/PRDC (label frechet_fashion_clf)."""
 
     def __init__(self, model: FashionCNN):
         super().__init__()
@@ -77,7 +78,17 @@ class FashionFeatureExtractor(nn.Module):
     ) -> np.ndarray:
         self.model.eval().to(device)
         feats = []
-        for i in range(0, len(images_nhwc), batch):
+        indices = range(0, len(images_nhwc), batch)
+        # tqdm só quando há vários batches (setup val / evals grandes)
+        if len(images_nhwc) > batch:
+            indices = tqdm(
+                indices,
+                desc="fashion features",
+                leave=False,
+                dynamic_ncols=True,
+                total=(len(images_nhwc) + batch - 1) // batch,
+            )
+        for i in indices:
             chunk = images_nhwc[i : i + batch]
             # resize a 32 si hace falta
             resized = []

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Etapa 2: segmentacion, composicion y elegibilidad por fraccion de area."""
+"""Etapa 2: segmentação, composição e elegibilidade por fração de área."""
 
 from __future__ import annotations
 

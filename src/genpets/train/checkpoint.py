@@ -1,4 +1,4 @@
-"""Checkpoints atomicos last/best y retomada por epoca."""
+"""Checkpoints atômicos last/best e retomada por época."""
 
 from __future__ import annotations
 

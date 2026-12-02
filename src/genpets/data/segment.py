@@ -1,4 +1,4 @@
-"""Segmentacion con DeepLabV3 y evaluacion/fallback via trimaps."""
+"""Segmentação com DeepLabV3 e avaliação/fallback via trimaps."""
 
 from __future__ import annotations
 
@@ -26,13 +26,13 @@ COCO_DOG = 17
 
 
 def load_trimap(path: Path) -> np.ndarray:
-    """Trimap Oxford: 1=FG, 2=BG, 3=unclassified. Devuelve mascara FG bool."""
+    """Trimap Oxford: 1=FG, 2=BG, 3=unclassified. Devolve máscara FG bool."""
     arr = np.asarray(Image.open(path))
     return arr == 1
 
 
 def animal_area_fraction(mask: np.ndarray) -> float:
-    """Fraccion de area del animal en resolucion nativa (antes de letterbox)."""
+    """Fração de área do animal em resolução nativa (antes do letterbox)."""
     h, w = mask.shape
     if h * w == 0:
         return 0.0
@@ -52,7 +52,7 @@ def largest_connected_component(mask: np.ndarray) -> np.ndarray:
 
 
 class DeepLabPetSegmenter:
-    """Segmentador DeepLabV3-ResNet50 (COCO) con pesos congelados."""
+    """Segmentador DeepLabV3-ResNet50 (COCO) com pesos congelados."""
 
     def __init__(self, device: str | None = None, score_thresh: float = 0.5):
         self.device = str(resolve_device(device))
@@ -68,7 +68,7 @@ class DeepLabPetSegmenter:
 
     @torch.inference_mode()
     def predict_mask(self, rgb: Image.Image) -> np.ndarray:
-        """Devuelve mascara bool HxW en resolucion de la imagen de entrada."""
+        """Devolve máscara bool HxW na resolução da imagem de entrada."""
         # preprocess de torchvision redimensiona; interpolamos de vuelta
         batch = self.preprocess(rgb).unsqueeze(0).to(self.device)
         out = self.model(batch)["out"][0]  # C x h' x w'
@@ -101,7 +101,7 @@ def build_segmented_dataset(
     device: str | None = None,
     limit: int | None = None,
 ) -> pd.DataFrame:
-    """Genera dataset segmentado versionado. No modifica data/images originales."""
+    """Gera dataset segmentado versionado. Não modifica data/images originais."""
     out_dir = Path(out_dir)
     img_out = out_dir / "images"
     mask_out = out_dir / "masks"
@@ -193,7 +193,7 @@ def build_segmented_dataset(
     df = pd.DataFrame(rows)
     write_csv(df, out_dir / "manifest.csv")
 
-    # calidad por raza/split
+    # qualidade por raça/split
     q = (
         df.groupby(["split", "breed"])
         .agg(
@@ -221,14 +221,14 @@ def build_segmented_dataset(
     save_yaml(out_dir / "config.yaml", cfg)
 
     report = [
-        "# Calidad de segmentacion",
+        "# Qualidade de segmentação",
         "",
-        f"- Total: {len(df)}; elegibles: {int(df['eligible'].sum())}",
+        f"- Total: {len(df)}; elegíveis: {int(df['eligible'].sum())}",
         f"- Limiar min_animal_area_fraction: {min_animal_area_fraction}",
         f"- Fallback trimap: {use_trimap_fallback}",
-        f"- Excluidos: {int((~df['eligible']).sum())}",
+        f"- Excluídos: {int((~df['eligible']).sum())}",
         "",
-        "Elegibilidad basada solo en fraccion de area de mascara (pre-resize).",
+        "Elegibilidade baseada só em fração de área de máscara (pre-resize).",
     ]
     (out_dir / "quality_report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
     return df

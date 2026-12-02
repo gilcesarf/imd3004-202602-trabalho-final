@@ -223,12 +223,27 @@ __marimo__/
 .streamlit/secrets.toml
 
 .venv/
-runs/
+# Ignora runs, exceto artefatos Fashion piloto v2 (sem last.pt)
+runs/**
+!runs/fashion_mnist/
+!runs/fashion_mnist/pilot_v2/
+!runs/fashion_mnist/pilot_v2/*/
+!runs/fashion_mnist/pilot_v2/*/best.pt
+!runs/fashion_mnist/pilot_v2/*/curves.png
+!runs/fashion_mnist/pilot_v2/*/frechet_curve.png
+!runs/fashion_mnist/pilot_v2/*/history.csv
+!runs/fashion_mnist/pilot_v2/*/history.jsonl
+!runs/fashion_mnist/pilot_v2/*/summary.json
+!runs/fashion_mnist/pilot_v2/*/pilot_note.json
+!runs/fashion_mnist/pilot_v2_eval/
+!runs/fashion_mnist/pilot_v2_eval/**
+
 assets/weights/*.pth
 assets/weights/*.pt
 !assets/weights/.gitkeep
 !assets/weights/classifier_resnet50_multitask_016.pt
 !assets/weights/classifier_frozen.pt
+!assets/weights/fashion_classifier_frozen.pt
 !assets/weights/SHA256SUMS
 
 # Imagens (trimaps, dataset, grades/curvas geradas)
@@ -243,4 +258,8 @@ assets/weights/*.pt
 *.PNG
 *.JPG
 *.JPEG
+# Exceções Fashion piloto v2 (após o ignore global de imagens)
+!runs/fashion_mnist/pilot_v2/*/curves.png
+!runs/fashion_mnist/pilot_v2/*/frechet_curve.png
+!runs/fashion_mnist/pilot_v2_eval/**/*.png
 .DS_Store

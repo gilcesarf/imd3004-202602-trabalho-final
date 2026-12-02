@@ -1,7 +1,7 @@
-"""Distancia de Frechet interna con Inception-v3 (torchvision).
+"""Distância de Fréchet interna com Inception-v3 (torchvision).
 
-Si se usan pesos de clasificacion de torchvision, el resultado se reporta como
-variante interna de la distancia de Frechet (no FID canonico de literatura).
+Se forem usados pesos de classificação do torchvision, o resultado reporta-se como
+variante interna da distância de Fréchet (não FID canônico da literatura).
 """
 
 from __future__ import annotations
@@ -25,8 +25,8 @@ class FrechetConfig:
     preprocess: str = "Inception_V3_Weights.IMAGENET1K_V1.transforms()"
     label: str = "variante_interna_frechet"
     notes: str = (
-        "Extraccion con Inception-v3 de clasificacion torchvision; "
-        "no es el FID canonico basado en pesos FID oficiales."
+        "Extração com Inception-v3 de classificação torchvision; "
+        "não é o FID canônico baseado em pesos FID oficiais."
     )
 
 
@@ -119,7 +119,7 @@ def compute_frechet_from_uint8_extractor(
     device: str | torch.device | None = None,
     metric_key: str = "frechet",
 ) -> dict:
-    """Frechet generico sobre un extrator con extract_from_uint8."""
+    """Fréchet genérico sobre um extrator com extract_from_uint8."""
     from genpets.common.device import resolve_device
 
     device = resolve_device(device)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Etapa 9: Friedman + Nemenyi sobre matriz Frechet (pets o Fashion)."""
+"""Etapa 9: Friedman + Nemenyi sobre matriz Fréchet (pets ou Fashion)."""
 
 from __future__ import annotations
 
@@ -21,17 +21,42 @@ def main() -> None:
     p.add_argument(
         "--metrics-csv",
         default=None,
-        help="CSV con columnas block,model y columna de metrica",
+        help="CSV com colunas block,model e coluna de métrica",
     )
     p.add_argument(
         "--value-col",
         default=None,
-        help="Columna metrica (default: frechet_internal o frechet_fashion_clf)",
+        help="Coluna métrica (default: frechet_internal ou frechet_fashion_clf)",
     )
     p.add_argument("--out", default=None, help="Directorio de salida stats")
+    p.add_argument(
+        "--expect-protocol-id",
+        default=None,
+        help="Si se pasa, exige protocol_id compatible en matrix_status.json",
+    )
+    p.add_argument(
+        "--matrix-status",
+        default=None,
+        help="matrix_status.json para checar protocol_id",
+    )
     args = p.parse_args()
 
     abort_if_stop_requested("friedman")
+
+    if args.expect_protocol_id:
+        ms_path = Path(
+            args.matrix_status
+            or runs_dir() / "fashion_mnist" / "main" / "matrix_status.json"
+        )
+        if ms_path.exists():
+            ms = json.loads(ms_path.read_text(encoding="utf-8"))
+            got = ms.get("protocol_id")
+            if got != args.expect_protocol_id:
+                raise SystemExit(
+                    f"protocol_id incompatible: expected {args.expect_protocol_id!r}, got {got!r}"
+                )
+        else:
+            raise SystemExit(f"matrix_status ausente: {ms_path}")
 
     csv_path = Path(args.metrics_csv or runs_dir() / "eval_final" / "metrics_by_block_model.csv")
     out = Path(args.out or runs_dir() / "stats")

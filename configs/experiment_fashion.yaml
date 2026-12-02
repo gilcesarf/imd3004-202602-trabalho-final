@@ -14,27 +14,52 @@ class_names:
 resolution: 32
 device: mps
 families:
-- cgan
 - ae
 - vae
-- ddpm
-- flow
+- cgan
+- ddpm_unet
+- flow_ms
 ebm_included: false
-ebm_note: Pendiente de material de la disciplina; demas familias avanzan.
-epochs: 100
+ebm_note: Pendente de material da disciplina; demais famílias avançam.
+# Valor comum (fallback); N_f efetivo em epochs_per_family
+epochs: 40
+epochs_per_family:
+  ae: 35
+  vae: 50
+  cgan: 40
+  ddpm_unet: 20
+  flow_ms: 10
+# Orçamento de parede aproximado por família/bloco (documentação)
+B_hours_per_family_block: null
 batch_size: 32
 lr: 0.0002
 n_per_breed_eval: 20
 blocks: 5
 min_complete_blocks: 5
 runs_namespace: fashion_mnist
+protocol_id: fashion_main_v1
+# Fallback global (só se a família não estiver em gen_eval_per_family)
+gen_eval:
+  epochs: []
+# Épocas 0-based (= log [epoch k/N] → k-1). Sempre inclui a última via parse.
+gen_eval_per_family:
+  ae:
+    epochs: [0, 5, 10, 15, 20, 25, 30, 34]
+  vae:
+    epochs: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 49]
+  cgan:
+    epochs: [0, 5, 10, 15, 20, 25, 30, 35, 39]
+  ddpm_unet:
+    epochs: [0, 5, 10, 15, 19]
+  flow_ms:
+    epochs: [0, 2, 5, 9]
 failure_policy:
   resume: true
   retries: 1
   incomplete_blocks: exclude_without_imputation
 checkpoint_selection:
-  primary: val_metric_or_frechet_fashion_clf
-  tie_break: adherence_macro
+  primary: frechet_fashion_clf
+  tie_break: adherence_f1_macro_then_oldest_epoch
 frechet:
   implementation: genpets.models.fashion_classifier.FashionFeatureExtractor
   label: frechet_fashion_clf

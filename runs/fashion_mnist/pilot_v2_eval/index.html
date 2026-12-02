@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Piloto Fashion v2 — grades por classe</title>
+<style>
+  :root {
+    --bg:#f6f4ef; --ink:#1a1a1a; --muted:#5c5c5c; --line:#d9d4c8; --card:#fff;
+    --label: 6.75rem;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0;
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    background:var(--bg); color:var(--ink); line-height:1.35;
+  }
+  header {
+    position:sticky; top:0; z-index:20;
+    background:rgba(246,244,239,.96); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    padding:0.85rem 1.25rem 0.55rem;
+  }
+  header h1 { margin:0 0 0.4rem; font-size:1.35rem; font-weight:600; }
+  header p { margin:0 0 0.55rem; color:var(--muted); font-size:0.92rem; }
+  nav { display:flex; flex-wrap:wrap; gap:0.35rem 0.55rem; margin-bottom:0.55rem; }
+  nav a {
+    color:var(--ink); text-decoration:none; font-size:0.82rem;
+    border:1px solid var(--line); background:var(--card); padding:0.2rem 0.5rem;
+  }
+  main { padding:0.75rem 1.25rem 3rem; max-width:1680px; margin:0 auto; }
+
+  table.board {
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0.85rem 0;
+    table-layout:fixed;
+    font-family:ui-sans-serif,system-ui,sans-serif;
+  }
+  table.board col.label { width: var(--label); }
+  table.board col.fam { width: auto; }
+
+  table.board thead th {
+    position:sticky; top:0;
+    z-index:5;
+    background:var(--card);
+    border:1px solid var(--line);
+    padding:0.45rem 0.35rem;
+    text-align:center;
+    font-size:0.92rem;
+    font-weight:700;
+  }
+  table.board thead th.corner {
+    background:transparent; border:none; font-weight:400;
+  }
+
+  tr.metric th, tr.metric td {
+    border:1px solid var(--line);
+    background:var(--card);
+    padding:0.4rem 0.45rem;
+    font-size:0.86rem;
+    vertical-align:middle;
+  }
+  tr.metric th { text-align:left; font-weight:600; white-space:nowrap; }
+  tr.metric td.num { text-align:center; }
+
+  tr.metric-legend td {
+    border:none;
+    background:transparent;
+    padding:0.55rem 0.15rem 0.15rem;
+    color:var(--muted);
+    font-size:0.78rem;
+    font-weight:400;
+    line-height:1.55;
+  }
+  tr.metric-legend ul {
+    margin:0; padding-left:1.1rem;
+  }
+  tr.metric-legend li { margin:0.15rem 0; }
+  tr.class-head th {
+    padding:1.35rem 0 0.55rem;
+    text-align:left;
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:1.15rem;
+    font-weight:600;
+    border:none;
+    background:transparent;
+    border-bottom:1px solid var(--line);
+    scroll-margin-top:7.5rem;
+  }
+
+  tr.grids td, tr.grids th {
+    border:none;
+    background:transparent;
+    padding:0.75rem 0 0;
+    vertical-align:top;
+  }
+  tr.grids th.row-gap { padding:0; }
+
+  .card {
+    margin:0;
+    background:var(--card);
+    border:1px solid var(--line);
+    padding:0.55rem 0.55rem 0.7rem;
+  }
+  .card figcaption {
+    font-size:0.8rem;
+    margin-bottom:0.4rem;
+  }
+  .card .meta {
+    color:var(--muted);
+    font-weight:400;
+    margin-top:0.15rem;
+    font-size:0.72rem;
+    white-space:nowrap;
+  }
+  .card img {
+    width:100%; height:auto; display:block;
+    image-rendering:pixelated; background:#111;
+    cursor:zoom-in;
+  }
+  .lightbox {
+    position:fixed; inset:0; z-index:100;
+    background:rgba(0,0,0,.85);
+    display:none; align-items:center; justify-content:center;
+    cursor:zoom-out; padding:1rem;
+  }
+  .lightbox.open { display:flex; }
+  .lightbox img {
+    max-width:95vw; max-height:95vh;
+    image-rendering:pixelated; background:#111;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Piloto Fashion-MNIST v2 — grades por classe</h1>
+  <p>Eval no split val · 40 fakes por modelo (1 real + 4 geradas por grade).</p>
+  <nav>
+<a href="#resumo">Resumo</a>
+<a href="#cls-t_shirt_top">t_shirt_top</a>
+<a href="#cls-trouser">trouser</a>
+<a href="#cls-pullover">pullover</a>
+<a href="#cls-dress">dress</a>
+<a href="#cls-coat">coat</a>
+<a href="#cls-sandal">sandal</a>
+<a href="#cls-shirt">shirt</a>
+<a href="#cls-sneaker">sneaker</a>
+<a href="#cls-bag">bag</a>
+<a href="#cls-ankle_boot">ankle_boot</a>
+  </nav>
+</header>
+<main>
+  <table class="board">
+    <colgroup>
+      <col class="label"/>
+      <col class="fam"/><col class="fam"/><col class="fam"/><col class="fam"/><col class="fam"/>
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="corner" scope="col"></th>
+        <th scope="col">ae</th><th scope="col">vae</th><th scope="col">cgan</th><th scope="col">ddpm_unet</th><th scope="col">flow_ms</th>
+      </tr>
+    </thead>
+    <tbody>
+<tr class="class-head" id="resumo"><th colspan="6">Resumo do eval</th></tr>
+<tr class="metric"><th scope="row">Fréchet ↓</th><td class="num">12.51</td><td class="num">20.59</td><td class="num">15.42</td><td class="num">9.34</td><td class="num">48.66</td></tr>
+<tr class="metric"><th scope="row">adh_acc</th><td class="num">0.875</td><td class="num">0.825</td><td class="num">1.000</td><td class="num">0.825</td><td class="num">0.575</td></tr>
+<tr class="metric"><th scope="row">Prec.(P)</th><td class="num">0.975</td><td class="num">0.900</td><td class="num">0.900</td><td class="num">0.950</td><td class="num">0.925</td></tr>
+<tr class="metric"><th scope="row">Rec.(R)</th><td class="num">0.960</td><td class="num">0.917</td><td class="num">0.854</td><td class="num">0.998</td><td class="num">0.718</td></tr>
+<tr class="metric-legend"><td colspan="6"><ul>
+<li><strong>Fréchet ↓</strong> — distância de Fréchet entre as distribuições de features reais e geradas (CNN Fashion); menor é melhor.</li>
+<li><strong>adh_acc</strong> — fração de fakes cuja classe pedida o classificador confirma.</li>
+<li><strong>Prec.(P)</strong> — improved precision (Kynkäänniemi et al. 2019; PRDC / Naeem et al. 2020, k=5): fração das amostras geradas que caem dentro da hiperesfera do k-ésimo vizinho de algum real (realismo / fidelidade).</li>
+<li><strong>Rec.(R)</strong> — improved recall (mesma definição, k=5): fração das amostras reais que caem dentro da hiperesfera do k-ésimo vizinho de algum fake (cobertura / diversidade).</li>
+</ul></td></tr>
+<tr class="class-head" id="cls-t_shirt_top"><th colspan="6">t_shirt_top</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">Fréchet 12.5 · adh 0.88 · P=0.97 · R=0.96</div></figcaption><img src="ae/grid_t_shirt_top.png" alt="ae t_shirt_top" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">Fréchet 20.6 · adh 0.82 · P=0.90 · R=0.92</div></figcaption><img src="vae/grid_t_shirt_top.png" alt="vae t_shirt_top" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>cgan</strong><div class="meta">Fréchet 15.4 · adh 1.00 · P=0.90 · R=0.85</div></figcaption><img src="cgan/grid_t_shirt_top.png" alt="cgan t_shirt_top" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 9.3 · adh 0.82 · P=0.95 · R=1.00</div></figcaption><img src="ddpm_unet/grid_t_shirt_top.png" alt="ddpm_unet t_shirt_top" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>flow_ms</strong><div class="meta">Fréchet 48.7 · adh 0.57 · P=0.93 · R=0.72</div></figcaption><img src="flow_ms/grid_t_shirt_top.png" alt="flow_ms t_shirt_top" loading="lazy"/></figure></td></tr>
+<tr class="class-head" id="cls-trouser"><th colspan="6">trouser</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">Fréchet 12.5 · adh 0.88 · P=0.97 · R=0.96</div></figcaption><img src="ae/grid_trouser.png" alt="ae trouser" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">Fréchet 20.6 · adh 0.82 · P=0.90 · R=0.92</div></figcaption><img src="vae/grid_trouser.png" alt="vae trouser" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>cgan</strong><div class="meta">Fréchet 15.4 · adh 1.00 · P=0.90 · R=0.85</div></figcaption><img src="cgan/grid_trouser.png" alt="cgan trouser" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 9.3 · adh 0.82 · P=0.95 · R=1.00</div></figcaption><img src="ddpm_unet/grid_trouser.png" alt="ddpm_unet trouser" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>flow_ms</strong><div class="meta">Fréchet 48.7 · adh 0.57 · P=0.93 · R=0.72</div></figcaption><img src="flow_ms/grid_trouser.png" alt="flow_ms trouser" loading="lazy"/></figure></td></tr>
+<tr class="class-head" id="cls-pullover"><th colspan="6">pullover</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">Fréchet 12.5 · adh 0.88 · P=0.97 · R=0.96</div></figcaption><img src="ae/grid_pullover.png" alt="ae pullover" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">Fréchet 20.6 · adh 0.82 · P=0.90 · R=0.92</div></figcaption><img src="vae/grid_pullover.png" alt="vae pullover" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>cgan</strong><div class="meta">Fréchet 15.4 · adh 1.00 · P=0.90 · R=0.85</div></figcaption><img src="cgan/grid_pullover.png" alt="cgan pullover" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 9.3 · adh 0.82 · P=0.95 · R=1.00</div></figcaption><img src="ddpm_unet/grid_pullover.png" alt="ddpm_unet pullover" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>flow_ms</strong><div class="meta">Fréchet 48.7 · adh 0.57 · P=0.93 · R=0.72</div></figcaption><img src="flow_ms/grid_pullover.png" alt="flow_ms pullover" loading="lazy"/></figure></td></tr>
+<tr class="class-head" id="cls-dress"><th colspan="6">dress</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">Fréchet 12.5 · adh 0.88 · P=0.97 · R=0.96</div></figcaption><img src="ae/grid_dress.png" alt="ae dress" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">Fréchet 20.6 · adh 0.82 · P=0.90 · R=0.92</div></figcaption><img src="vae/grid_dress.png" alt="vae dress" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>cgan</strong><div class="meta">Fréchet 15.4 · adh 1.00 · P=0.90 · R=0.85</div></figcaption><img src="cgan/grid_dress.png" alt="cgan dress" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 9.3 · adh 0.82 · P=0.95 · R=1.00</div></figcaption><img src="ddpm_unet/grid_dress.png" alt="ddpm_unet dress" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>flow_ms</strong><div class="meta">Fréchet 48.7 · adh 0.57 · P=0.93 · R=0.72</div></figcaption><img src="flow_ms/grid_dress.png" alt="flow_ms dress" loading="lazy"/></figure></td></tr>
+<tr class="class-head" id="cls-coat"><th colspan="6">coat</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">Fréchet 12.5 · adh 0.88 · P=0.97 · R=0.96</div></figcaption><img src="ae/grid_coat.png" alt="ae coat" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">Fréchet 20.6 · adh 0.82 · P=0.90 · R=0.92</div></figcaption><img src="vae/grid_coat.png" alt="vae coat" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>cgan</strong><div class="meta">Fréchet 15.4 · adh 1.00 · P=0.90 · R=0.85</div></figcaption><img src="cgan/grid_coat.png" alt="cgan coat" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 9.3 · adh 0.82 · P=0.95 · R=1.00</div></figcaption><img src="ddpm_unet/grid_coat.png" alt="ddpm_unet coat" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>flow_ms</strong><div class="meta">Fréchet 48.7 · adh 0.57 · P=0.93 · R=0.72</div></figcaption><img src="flow_ms/grid_coat.png" alt="flow_ms coat" loading="lazy"/></figure></td></tr>
+<tr class="class-head" id="cls-sandal"><th colspan="6">sandal</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">Fréchet 12.5 · adh 0.88 · P=0.97 · R=0.96</div></figcaption><img src="ae/grid_sandal.png" alt="ae sandal" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">Fréchet 20.6 · adh 0.82 · P=0.90 · R=0.92</div></figcaption><img src="vae/grid_sandal.png" alt="vae sandal" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>cgan</strong><div class="meta">Fréchet 15.4 · adh 1.00 · P=0.90 · R=0.85</div></figcaption><img src="cgan/grid_sandal.png" alt="cgan sandal" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 9.3 · adh 0.82 · P=0.95 · R=1.00</div></figcaption><img src="ddpm_unet/grid_sandal.png" alt="ddpm_unet sandal" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>flow_ms</strong><div class="meta">Fréchet 48.7 · adh 0.57 · P=0.93 · R=0.72</div></figcaption><img src="flow_ms/grid_sandal.png" alt="flow_ms sandal" loading="lazy"/></figure></td></tr>
+<tr class="class-head" id="cls-shirt"><th colspan="6">shirt</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">Fréchet 12.5 · adh 0.88 · P=0.97 · R=0.96</div></figcaption><img src="ae/grid_shirt.png" alt="ae shirt" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">Fréchet 20.6 · adh 0.82 · P=0.90 · R=0.92</div></figcaption><img src="vae/grid_shirt.png" alt="vae shirt" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>cgan</strong><div class="meta">Fréchet 15.4 · adh 1.00 · P=0.90 · R=0.85</div></figcaption><img src="cgan/grid_shirt.png" alt="cgan shirt" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 9.3 · adh 0.82 · P=0.95 · R=1.00</div></figcaption><img src="ddpm_unet/grid_shirt.png" alt="ddpm_unet shirt" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>flow_ms</strong><div class="meta">Fréchet 48.7 · adh 0.57 · P=0.93 · R=0.72</div></figcaption><img src="flow_ms/grid_shirt.png" alt="flow_ms shirt" loading="lazy"/></figure></td></tr>
+<tr class="class-head" id="cls-sneaker"><th colspan="6">sneaker</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">Fréchet 12.5 · adh 0.88 · P=0.97 · R=0.96</div></figcaption><img src="ae/grid_sneaker.png" alt="ae sneaker" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">Fréchet 20.6 · adh 0.82 · P=0.90 · R=0.92</div></figcaption><img src="vae/grid_sneaker.png" alt="vae sneaker" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>cgan</strong><div class="meta">Fréchet 15.4 · adh 1.00 · P=0.90 · R=0.85</div></figcaption><img src="cgan/grid_sneaker.png" alt="cgan sneaker" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 9.3 · adh 0.82 · P=0.95 · R=1.00</div></figcaption><img src="ddpm_unet/grid_sneaker.png" alt="ddpm_unet sneaker" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>flow_ms</strong><div class="meta">Fréchet 48.7 · adh 0.57 · P=0.93 · R=0.72</div></figcaption><img src="flow_ms/grid_sneaker.png" alt="flow_ms sneaker" loading="lazy"/></figure></td></tr>
+<tr class="class-head" id="cls-bag"><th colspan="6">bag</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">Fréchet 12.5 · adh 0.88 · P=0.97 · R=0.96</div></figcaption><img src="ae/grid_bag.png" alt="ae bag" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">Fréchet 20.6 · adh 0.82 · P=0.90 · R=0.92</div></figcaption><img src="vae/grid_bag.png" alt="vae bag" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>cgan</strong><div class="meta">Fréchet 15.4 · adh 1.00 · P=0.90 · R=0.85</div></figcaption><img src="cgan/grid_bag.png" alt="cgan bag" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 9.3 · adh 0.82 · P=0.95 · R=1.00</div></figcaption><img src="ddpm_unet/grid_bag.png" alt="ddpm_unet bag" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>flow_ms</strong><div class="meta">Fréchet 48.7 · adh 0.57 · P=0.93 · R=0.72</div></figcaption><img src="flow_ms/grid_bag.png" alt="flow_ms bag" loading="lazy"/></figure></td></tr>
+<tr class="class-head" id="cls-ankle_boot"><th colspan="6">ankle_boot</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">Fréchet 12.5 · adh 0.88 · P=0.97 · R=0.96</div></figcaption><img src="ae/grid_ankle_boot.png" alt="ae ankle_boot" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">Fréchet 20.6 · adh 0.82 · P=0.90 · R=0.92</div></figcaption><img src="vae/grid_ankle_boot.png" alt="vae ankle_boot" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>cgan</strong><div class="meta">Fréchet 15.4 · adh 1.00 · P=0.90 · R=0.85</div></figcaption><img src="cgan/grid_ankle_boot.png" alt="cgan ankle_boot" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 9.3 · adh 0.82 · P=0.95 · R=1.00</div></figcaption><img src="ddpm_unet/grid_ankle_boot.png" alt="ddpm_unet ankle_boot" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>flow_ms</strong><div class="meta">Fréchet 48.7 · adh 0.57 · P=0.93 · R=0.72</div></figcaption><img src="flow_ms/grid_ankle_boot.png" alt="flow_ms ankle_boot" loading="lazy"/></figure></td></tr>
+    </tbody>
+  </table>
+</main>
+<div class="lightbox" id="lb" hidden><img alt=""/></div>
+<script>
+(function () {
+  const lb = document.getElementById("lb");
+  const lbImg = lb.querySelector("img");
+  function openLb(img) {
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || "";
+    lb.hidden = false;
+    lb.classList.add("open");
+  }
+  function closeLb() {
+    lb.classList.remove("open");
+    lb.hidden = true;
+    lbImg.removeAttribute("src");
+    lbImg.alt = "";
+  }
+  document.querySelectorAll(".card img").forEach(function (img) {
+    img.addEventListener("click", function () { openLb(img); });
+  });
+  lb.addEventListener("click", closeLb);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeLb();
+  });
+})();
+</script>
+</body>
+</html>

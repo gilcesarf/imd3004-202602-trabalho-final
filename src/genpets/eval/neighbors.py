@@ -1,4 +1,4 @@
-"""Vecinos mas cercanos en espacio de features (diagnostico de memorizacion)."""
+"""Vizinhos mais próximos no espaço de features (diagnóstico de memorização)."""
 
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Etapa 8: metricas de test (clasificador + generadores) y curvas."""
+"""Etapa 8: métricas de test (classificador + geradores) e curvas."""
 
 from __future__ import annotations
 
@@ -166,11 +166,11 @@ def main() -> None:
         "note": (
             "Fashion: Frechet/PR via FashionCNN. "
             if fashion
-            else "Interpretar Frechet interno junto con adherencia, precision y recall."
+            else "Interpretar Fréchet interno junto com aderência, precision e recall."
         ),
     }
     (eval_root / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(df.to_string(index=False) if len(df) else "sin filas")
+    print(df.to_string(index=False) if len(df) else "sem linhas")
 
 
 if __name__ == "__main__":

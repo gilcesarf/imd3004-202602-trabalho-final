@@ -1,13 +1,14 @@
-"""Autoencoder convolucional con decoder condicionado + prior empirico por raza.
+"""Autoencoder convolucional com decoder condicionado + prior empírico por raça.
 
-Adaptado de labs IMD3004 lab_7 AEs (ConvAE) con condicionamiento añadido.
-Soporta image_size divisible por 16 (64 o 128).
+Adaptado de labs IMD3004 lab_7 AEs (ConvAE) com condicionamento acrescentado.
+Suporta image_size divisível por 16 (64 ou 128).
 """
 
 from __future__ import annotations
 
 import torch
 import torch.nn as nn
+from tqdm import tqdm
 
 from genpets.models.base import ConditionalGenerator
 
@@ -16,7 +17,7 @@ class ConvEncoder(nn.Module):
     def __init__(self, latent_dim: int = 64, image_size: int = 128):
         super().__init__()
         if image_size % 16 != 0:
-            raise ValueError("image_size debe ser divisible por 16")
+            raise ValueError("image_size deve ser divisível por 16")
         spatial = image_size // 16
         self.net = nn.Sequential(
             nn.Conv2d(3, 32, 4, 2, 1),
@@ -39,7 +40,7 @@ class CondConvDecoder(nn.Module):
     def __init__(self, num_breeds: int, latent_dim: int = 64, embed_dim: int = 32, image_size: int = 128):
         super().__init__()
         if image_size % 16 != 0:
-            raise ValueError("image_size debe ser divisible por 16")
+            raise ValueError("image_size deve ser divisível por 16")
         self.spatial = image_size // 16
         self.embed = nn.Embedding(num_breeds, embed_dim)
         self.fc = nn.Linear(latent_dim + embed_dim, 256 * self.spatial * self.spatial)
@@ -79,26 +80,26 @@ class ConditionalAE(ConditionalGenerator):
 
     @torch.no_grad()
     def fit_empirical_prior(self, loader, device: torch.device) -> None:
+        """Prior empírico por classe (média/std de z) no loader completo, vetorizado."""
         sums = torch.zeros(self.num_breeds, self.latent_dim, device=device)
         sq = torch.zeros_like(sums)
         counts = torch.zeros(self.num_breeds, device=device)
         self.eval()
-        for batch in loader:
+        for batch in tqdm(loader, desc="ae fit_prior", leave=False, dynamic_ncols=True):
             x = batch["image"].to(device)
-            b = batch["breed_idx"].to(device)
+            b = batch["breed_idx"].to(device).long()
             z = self.encoder(x)
-            for i in range(x.size(0)):
-                bi = int(b[i].item())
-                sums[bi] += z[i]
-                sq[bi] += z[i] ** 2
-                counts[bi] += 1
-        for bi in range(self.num_breeds):
-            c = counts[bi].clamp_min(1.0)
-            mean = sums[bi] / c
-            var = (sq[bi] / c) - mean**2
-            std = torch.sqrt(var.clamp_min(1e-4)) + 1e-3
-            self.prior_mean[bi] = mean
-            self.prior_std[bi] = std
+            # scatter_add: mesmo resultado do loop por amostra, sem Python por pixel
+            idx = b.unsqueeze(1).expand_as(z)
+            sums.scatter_add_(0, idx, z)
+            sq.scatter_add_(0, idx, z * z)
+            counts.scatter_add_(0, b, torch.ones_like(b, dtype=counts.dtype))
+        c = counts.clamp_min(1.0).unsqueeze(1)
+        mean = sums / c
+        var = (sq / c) - mean * mean
+        std = torch.sqrt(var.clamp_min(1e-4)) + 1e-3
+        self.prior_mean.copy_(mean)
+        self.prior_std.copy_(std)
         self.prior_fitted = True
 
     def generate(

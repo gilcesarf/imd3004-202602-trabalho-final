@@ -1,7 +1,7 @@
-"""Preparacion reproducible de Fashion-MNIST (sin segmentacion).
+"""Preparação reproduzível de Fashion-MNIST (sem segmentação).
 
-Origen: torchvision.datasets.FashionMNIST (distribucion oficial).
-Preprocess: pad 28->32, replicacion 1->3 canales, PNG uint8 RGB.
+Origem: torchvision.datasets.FashionMNIST (distribuição oficial).
+Preprocess: pad 28->32, replicação 1->3 canais, PNG uint8 RGB.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from genpets.data.dataset import FASHION_CLASS_NAMES
 
 
 def pad_gray_to_rgb32(arr28: np.ndarray) -> np.ndarray:
-    """arr28: HxW uint8 -> 32x32x3 uint8 (pad 2 + replicate canales)."""
+    """arr28: HxW uint8 -> 32x32x3 uint8 (pad 2 + replicar canais)."""
     if arr28.ndim != 2:
         raise ValueError(f"se espera HxW, got {arr28.shape}")
     pad = np.pad(arr28, ((2, 2), (2, 2)), mode="constant", constant_values=0)
@@ -36,7 +36,7 @@ def build_fashion_prepared(
     seed: int = 2026,
     download: bool = True,
 ) -> dict[str, Any]:
-    """Descarga raw, separa val estratificada del train, escribe prepared."""
+    """Baixa raw, separa val estratificada do train, escreve prepared."""
     raw_root = Path(raw_root)
     out_dir = Path(out_dir)
     images_dir = out_dir / "images"
@@ -94,7 +94,7 @@ def build_fashion_prepared(
 
     for i in train_idx:
         img, label = train_full[int(i)]
-        # FashionMNIST sin transform -> PIL Image
+        # FashionMNIST sem transform -> PIL Image
         write_sample("train", int(i), img, int(label), int(i))
     for i in val_idx:
         img, label = train_full[int(i)]
