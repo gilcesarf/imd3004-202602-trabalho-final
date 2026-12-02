@@ -5,9 +5,10 @@ Eixo pets (128×128) permanece em [`RESULTADOS.md`](RESULTADOS.md).
 
 ## Como abrir as grades do piloto
 
-**Página principal (resumo + grades por classe, com zoom ao clicar):**
+**Página principal (resumo + grades por classe):**
 
-→ [`runs/fashion_mnist/pilot_v2_eval/index.html`](runs/fashion_mnist/pilot_v2_eval/index.html)
+- Local (zoom ao clicar): [`runs/fashion_mnist/pilot_v2_eval/index.html`](runs/fashion_mnist/pilot_v2_eval/index.html)
+- GitHub (Markdown): [`runs/fashion_mnist/pilot_v2_eval/README.md`](runs/fashion_mnist/pilot_v2_eval/README.md)
 
 No clone local:
 
@@ -16,7 +17,7 @@ open runs/fashion_mnist/pilot_v2_eval/index.html   # macOS
 # ou abrir o arquivo no navegador a partir da pasta do repo
 ```
 
-Cada grade: **1 real + até 4 geradas** por classe. Legenda no HTML explica Fréchet, `adh_acc`, Prec.(P) e Rec.(R).
+Cada grade: **1 real + até 4 geradas** por classe. Legenda no HTML/README explica Fréchet, `adh_acc`, Prec.(P) e Rec.(R).
 
 ---
 
@@ -162,4 +163,5 @@ Dataset: regenerar com `02b_prepare_fashion.py` (não versionado).
 | Plano / H₀ | [`Plano-Trabalho-Final-IMD3004-202602.md`](Plano-Trabalho-Final-IMD3004-202602.md) |
 | Origem do código | [`docs/REFERENCIAS.md`](docs/REFERENCIAS.md) |
 | Resultados pets | [`RESULTADOS.md`](RESULTADOS.md) |
-| Grades piloto v2 | [`runs/fashion_mnist/pilot_v2_eval/index.html`](runs/fashion_mnist/pilot_v2_eval/index.html) |
+| Grades piloto v2 (local) | [`runs/fashion_mnist/pilot_v2_eval/index.html`](runs/fashion_mnist/pilot_v2_eval/index.html) |
+| Grades piloto v2 (GitHub) | [`runs/fashion_mnist/pilot_v2_eval/README.md`](runs/fashion_mnist/pilot_v2_eval/README.md) |

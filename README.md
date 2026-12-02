@@ -42,7 +42,7 @@ Pipeline en Python 3 (sin Jupyter) para generar imagenes de perros/gatos condici
 ## Fashion-MNIST (segundo dataset)
 
 - Resumo para revisão: [`RESULTADOS_FASHION.md`](RESULTADOS_FASHION.md)
-- Grades do piloto v2: [`runs/fashion_mnist/pilot_v2_eval/index.html`](runs/fashion_mnist/pilot_v2_eval/index.html)
+- Grades do piloto v2: [`index.html`](runs/fashion_mnist/pilot_v2_eval/index.html) (local) · [`README.md`](runs/fashion_mnist/pilot_v2_eval/README.md) (GitHub)
 - Raw: `data/fashion_mnist_raw/` (oficial torchvision, solo lectura tras download)
 - Preparado: `data/fashion_mnist_v1/` (pad 28→32, RGB por replicacion, val estratificada; **sin** segmentacion)
 - Runs: `runs/fashion_mnist/...` (no mezcla artefactos de pets)
