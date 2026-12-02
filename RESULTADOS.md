@@ -1,5 +1,7 @@
 # Resultados — IMD3004 trabalho final (128×128)
 
+> Eixo **Fashion-MNIST** (piloto v2, protocolo e grades): [`RESULTADOS_FASHION.md`](RESULTADOS_FASHION.md) · HTML: [`runs/fashion_mnist/pilot_v2_eval/index.html`](runs/fashion_mnist/pilot_v2_eval/index.html).
+
 Geração condicional de cães/gatos por raça (fundo branco). Protocolo congelado em [`configs/experiment.yaml`](configs/experiment.yaml): **128 px**, **100 épocas**, **5 blocos**, device **MPS**.
 
 ## Resumo
