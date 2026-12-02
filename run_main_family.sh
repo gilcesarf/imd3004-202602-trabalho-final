@@ -38,8 +38,10 @@ if [[ -n "${BLOCKS:-}" ]]; then
 fi
 
 echo "==> main family=${FAM} config=${CONFIG} $*"
-exec "$PY" scripts/07_main_round.py \
-  --config "$CONFIG" \
-  --families "$FAM" \
-  "${EXTRA[@]}" \
-  "$@"
+# Bash 3.2 + set -u: "${EXTRA[@]}" falha se o array estiver vazio
+cmd=("$PY" scripts/07_main_round.py --config "$CONFIG" --families "$FAM")
+if ((${#EXTRA[@]})); then
+  cmd+=("${EXTRA[@]}")
+fi
+cmd+=("$@")
+exec "${cmd[@]}"
