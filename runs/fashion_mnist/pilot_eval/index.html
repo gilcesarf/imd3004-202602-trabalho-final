@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Piloto Fashion — comparação por classe</title>
+<style>
+  :root { --bg:#f6f4ef; --ink:#1a1a1a; --muted:#5c5c5c; --line:#d9d4c8; --card:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; background:var(--bg); color:var(--ink); line-height:1.35; }
+  header { position:sticky; top:0; z-index:10; background:rgba(246,244,239,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:0.85rem 1.25rem 0.7rem; }
+  header h1 { margin:0 0 0.45rem; font-size:1.35rem; font-weight:600; }
+  header p { margin:0 0 0.65rem; color:var(--muted); font-size:0.92rem; }
+  nav { display:flex; flex-wrap:wrap; gap:0.35rem 0.55rem; }
+  nav a { color:var(--ink); text-decoration:none; font-size:0.82rem; border:1px solid var(--line); background:var(--card); padding:0.2rem 0.5rem; }
+  main { padding:1rem 1.25rem 3rem; max-width:1400px; margin:0 auto; }
+  .class-block { margin:1.75rem 0 2.25rem; scroll-margin-top:7rem; }
+  .class-block h2 { margin:0 0 0.75rem; font-size:1.15rem; border-bottom:1px solid var(--line); padding-bottom:0.35rem; }
+  .row { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:0.85rem; }
+  .card { margin:0; background:var(--card); border:1px solid var(--line); padding:0.55rem 0.55rem 0.7rem; }
+  .card figcaption { font-family:ui-sans-serif,system-ui,sans-serif; font-size:0.8rem; margin-bottom:0.4rem; }
+  .card .meta { color:var(--muted); font-weight:400; margin-top:0.15rem; }
+  .card img { width:100%; height:auto; display:block; image-rendering:pixelated; background:#111; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Piloto Fashion-MNIST — grades por classe</h1>
+  <p>Cada seção = uma classe. Colunas = modelos. Métricas do eval com n=40 fakes.</p>
+  <nav>
+<a href="#cls-ankle_boot">ankle_boot</a>
+<a href="#cls-bag">bag</a>
+<a href="#cls-coat">coat</a>
+<a href="#cls-dress">dress</a>
+<a href="#cls-pullover">pullover</a>
+<a href="#cls-sandal">sandal</a>
+<a href="#cls-shirt">shirt</a>
+<a href="#cls-sneaker">sneaker</a>
+<a href="#cls-t_shirt_top">t_shirt_top</a>
+<a href="#cls-trouser">trouser</a>
+  </nav>
+</header>
+<main>
+
+  <section id="cls-ankle_boot" class="class-block">
+    <h2>ankle_boot</h2>
+    <div class="row">
+
+      <figure class="card">
+        <figcaption><strong>ae</strong><div class="meta">Fréchet 15.0 · adh 0.85</div></figcaption>
+        <img src="ae/grid_ankle_boot.png" alt="ae ankle_boot" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>vae</strong><div class="meta">Fréchet 23.7 · adh 0.82</div></figcaption>
+        <img src="vae/grid_ankle_boot.png" alt="vae ankle_boot" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan_last</strong><div class="meta">Fréchet 26.2 · adh 0.40</div></figcaption>
+        <img src="cgan_last/grid_ankle_boot.png" alt="cgan_last ankle_boot" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan</strong><div class="meta">Fréchet 54.5 · adh 0.10</div></figcaption>
+        <img src="cgan/grid_ankle_boot.png" alt="cgan ankle_boot" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 7.4 · adh 0.90</div></figcaption>
+        <img src="ddpm_unet/grid_ankle_boot.png" alt="ddpm_unet ankle_boot" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm</strong><div class="meta">Fréchet 337.5 · adh 0.10</div></figcaption>
+        <img src="ddpm/grid_ankle_boot.png" alt="ddpm ankle_boot" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>flow</strong><div class="meta">Fréchet 375.5 · adh 0.10</div></figcaption>
+        <img src="flow/grid_ankle_boot.png" alt="flow ankle_boot" loading="lazy"/>
+      </figure>
+    </div>
+  </section>
+  <section id="cls-bag" class="class-block">
+    <h2>bag</h2>
+    <div class="row">
+
+      <figure class="card">
+        <figcaption><strong>ae</strong><div class="meta">Fréchet 15.0 · adh 0.85</div></figcaption>
+        <img src="ae/grid_bag.png" alt="ae bag" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>vae</strong><div class="meta">Fréchet 23.7 · adh 0.82</div></figcaption>
+        <img src="vae/grid_bag.png" alt="vae bag" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan_last</strong><div class="meta">Fréchet 26.2 · adh 0.40</div></figcaption>
+        <img src="cgan_last/grid_bag.png" alt="cgan_last bag" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan</strong><div class="meta">Fréchet 54.5 · adh 0.10</div></figcaption>
+        <img src="cgan/grid_bag.png" alt="cgan bag" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 7.4 · adh 0.90</div></figcaption>
+        <img src="ddpm_unet/grid_bag.png" alt="ddpm_unet bag" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm</strong><div class="meta">Fréchet 337.5 · adh 0.10</div></figcaption>
+        <img src="ddpm/grid_bag.png" alt="ddpm bag" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>flow</strong><div class="meta">Fréchet 375.5 · adh 0.10</div></figcaption>
+        <img src="flow/grid_bag.png" alt="flow bag" loading="lazy"/>
+      </figure>
+    </div>
+  </section>
+  <section id="cls-coat" class="class-block">
+    <h2>coat</h2>
+    <div class="row">
+
+      <figure class="card">
+        <figcaption><strong>ae</strong><div class="meta">Fréchet 15.0 · adh 0.85</div></figcaption>
+        <img src="ae/grid_coat.png" alt="ae coat" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>vae</strong><div class="meta">Fréchet 23.7 · adh 0.82</div></figcaption>
+        <img src="vae/grid_coat.png" alt="vae coat" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan_last</strong><div class="meta">Fréchet 26.2 · adh 0.40</div></figcaption>
+        <img src="cgan_last/grid_coat.png" alt="cgan_last coat" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan</strong><div class="meta">Fréchet 54.5 · adh 0.10</div></figcaption>
+        <img src="cgan/grid_coat.png" alt="cgan coat" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 7.4 · adh 0.90</div></figcaption>
+        <img src="ddpm_unet/grid_coat.png" alt="ddpm_unet coat" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm</strong><div class="meta">Fréchet 337.5 · adh 0.10</div></figcaption>
+        <img src="ddpm/grid_coat.png" alt="ddpm coat" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>flow</strong><div class="meta">Fréchet 375.5 · adh 0.10</div></figcaption>
+        <img src="flow/grid_coat.png" alt="flow coat" loading="lazy"/>
+      </figure>
+    </div>
+  </section>
+  <section id="cls-dress" class="class-block">
+    <h2>dress</h2>
+    <div class="row">
+
+      <figure class="card">
+        <figcaption><strong>ae</strong><div class="meta">Fréchet 15.0 · adh 0.85</div></figcaption>
+        <img src="ae/grid_dress.png" alt="ae dress" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>vae</strong><div class="meta">Fréchet 23.7 · adh 0.82</div></figcaption>
+        <img src="vae/grid_dress.png" alt="vae dress" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan_last</strong><div class="meta">Fréchet 26.2 · adh 0.40</div></figcaption>
+        <img src="cgan_last/grid_dress.png" alt="cgan_last dress" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan</strong><div class="meta">Fréchet 54.5 · adh 0.10</div></figcaption>
+        <img src="cgan/grid_dress.png" alt="cgan dress" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 7.4 · adh 0.90</div></figcaption>
+        <img src="ddpm_unet/grid_dress.png" alt="ddpm_unet dress" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm</strong><div class="meta">Fréchet 337.5 · adh 0.10</div></figcaption>
+        <img src="ddpm/grid_dress.png" alt="ddpm dress" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>flow</strong><div class="meta">Fréchet 375.5 · adh 0.10</div></figcaption>
+        <img src="flow/grid_dress.png" alt="flow dress" loading="lazy"/>
+      </figure>
+    </div>
+  </section>
+  <section id="cls-pullover" class="class-block">
+    <h2>pullover</h2>
+    <div class="row">
+
+      <figure class="card">
+        <figcaption><strong>ae</strong><div class="meta">Fréchet 15.0 · adh 0.85</div></figcaption>
+        <img src="ae/grid_pullover.png" alt="ae pullover" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>vae</strong><div class="meta">Fréchet 23.7 · adh 0.82</div></figcaption>
+        <img src="vae/grid_pullover.png" alt="vae pullover" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan_last</strong><div class="meta">Fréchet 26.2 · adh 0.40</div></figcaption>
+        <img src="cgan_last/grid_pullover.png" alt="cgan_last pullover" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan</strong><div class="meta">Fréchet 54.5 · adh 0.10</div></figcaption>
+        <img src="cgan/grid_pullover.png" alt="cgan pullover" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 7.4 · adh 0.90</div></figcaption>
+        <img src="ddpm_unet/grid_pullover.png" alt="ddpm_unet pullover" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm</strong><div class="meta">Fréchet 337.5 · adh 0.10</div></figcaption>
+        <img src="ddpm/grid_pullover.png" alt="ddpm pullover" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>flow</strong><div class="meta">Fréchet 375.5 · adh 0.10</div></figcaption>
+        <img src="flow/grid_pullover.png" alt="flow pullover" loading="lazy"/>
+      </figure>
+    </div>
+  </section>
+  <section id="cls-sandal" class="class-block">
+    <h2>sandal</h2>
+    <div class="row">
+
+      <figure class="card">
+        <figcaption><strong>ae</strong><div class="meta">Fréchet 15.0 · adh 0.85</div></figcaption>
+        <img src="ae/grid_sandal.png" alt="ae sandal" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>vae</strong><div class="meta">Fréchet 23.7 · adh 0.82</div></figcaption>
+        <img src="vae/grid_sandal.png" alt="vae sandal" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan_last</strong><div class="meta">Fréchet 26.2 · adh 0.40</div></figcaption>
+        <img src="cgan_last/grid_sandal.png" alt="cgan_last sandal" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan</strong><div class="meta">Fréchet 54.5 · adh 0.10</div></figcaption>
+        <img src="cgan/grid_sandal.png" alt="cgan sandal" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 7.4 · adh 0.90</div></figcaption>
+        <img src="ddpm_unet/grid_sandal.png" alt="ddpm_unet sandal" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm</strong><div class="meta">Fréchet 337.5 · adh 0.10</div></figcaption>
+        <img src="ddpm/grid_sandal.png" alt="ddpm sandal" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>flow</strong><div class="meta">Fréchet 375.5 · adh 0.10</div></figcaption>
+        <img src="flow/grid_sandal.png" alt="flow sandal" loading="lazy"/>
+      </figure>
+    </div>
+  </section>
+  <section id="cls-shirt" class="class-block">
+    <h2>shirt</h2>
+    <div class="row">
+
+      <figure class="card">
+        <figcaption><strong>ae</strong><div class="meta">Fréchet 15.0 · adh 0.85</div></figcaption>
+        <img src="ae/grid_shirt.png" alt="ae shirt" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>vae</strong><div class="meta">Fréchet 23.7 · adh 0.82</div></figcaption>
+        <img src="vae/grid_shirt.png" alt="vae shirt" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan_last</strong><div class="meta">Fréchet 26.2 · adh 0.40</div></figcaption>
+        <img src="cgan_last/grid_shirt.png" alt="cgan_last shirt" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan</strong><div class="meta">Fréchet 54.5 · adh 0.10</div></figcaption>
+        <img src="cgan/grid_shirt.png" alt="cgan shirt" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 7.4 · adh 0.90</div></figcaption>
+        <img src="ddpm_unet/grid_shirt.png" alt="ddpm_unet shirt" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm</strong><div class="meta">Fréchet 337.5 · adh 0.10</div></figcaption>
+        <img src="ddpm/grid_shirt.png" alt="ddpm shirt" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>flow</strong><div class="meta">Fréchet 375.5 · adh 0.10</div></figcaption>
+        <img src="flow/grid_shirt.png" alt="flow shirt" loading="lazy"/>
+      </figure>
+    </div>
+  </section>
+  <section id="cls-sneaker" class="class-block">
+    <h2>sneaker</h2>
+    <div class="row">
+
+      <figure class="card">
+        <figcaption><strong>ae</strong><div class="meta">Fréchet 15.0 · adh 0.85</div></figcaption>
+        <img src="ae/grid_sneaker.png" alt="ae sneaker" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>vae</strong><div class="meta">Fréchet 23.7 · adh 0.82</div></figcaption>
+        <img src="vae/grid_sneaker.png" alt="vae sneaker" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan_last</strong><div class="meta">Fréchet 26.2 · adh 0.40</div></figcaption>
+        <img src="cgan_last/grid_sneaker.png" alt="cgan_last sneaker" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan</strong><div class="meta">Fréchet 54.5 · adh 0.10</div></figcaption>
+        <img src="cgan/grid_sneaker.png" alt="cgan sneaker" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 7.4 · adh 0.90</div></figcaption>
+        <img src="ddpm_unet/grid_sneaker.png" alt="ddpm_unet sneaker" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm</strong><div class="meta">Fréchet 337.5 · adh 0.10</div></figcaption>
+        <img src="ddpm/grid_sneaker.png" alt="ddpm sneaker" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>flow</strong><div class="meta">Fréchet 375.5 · adh 0.10</div></figcaption>
+        <img src="flow/grid_sneaker.png" alt="flow sneaker" loading="lazy"/>
+      </figure>
+    </div>
+  </section>
+  <section id="cls-t_shirt_top" class="class-block">
+    <h2>t_shirt_top</h2>
+    <div class="row">
+
+      <figure class="card">
+        <figcaption><strong>ae</strong><div class="meta">Fréchet 15.0 · adh 0.85</div></figcaption>
+        <img src="ae/grid_t_shirt_top.png" alt="ae t_shirt_top" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>vae</strong><div class="meta">Fréchet 23.7 · adh 0.82</div></figcaption>
+        <img src="vae/grid_t_shirt_top.png" alt="vae t_shirt_top" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan_last</strong><div class="meta">Fréchet 26.2 · adh 0.40</div></figcaption>
+        <img src="cgan_last/grid_t_shirt_top.png" alt="cgan_last t_shirt_top" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan</strong><div class="meta">Fréchet 54.5 · adh 0.10</div></figcaption>
+        <img src="cgan/grid_t_shirt_top.png" alt="cgan t_shirt_top" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 7.4 · adh 0.90</div></figcaption>
+        <img src="ddpm_unet/grid_t_shirt_top.png" alt="ddpm_unet t_shirt_top" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm</strong><div class="meta">Fréchet 337.5 · adh 0.10</div></figcaption>
+        <img src="ddpm/grid_t_shirt_top.png" alt="ddpm t_shirt_top" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>flow</strong><div class="meta">Fréchet 375.5 · adh 0.10</div></figcaption>
+        <img src="flow/grid_t_shirt_top.png" alt="flow t_shirt_top" loading="lazy"/>
+      </figure>
+    </div>
+  </section>
+  <section id="cls-trouser" class="class-block">
+    <h2>trouser</h2>
+    <div class="row">
+
+      <figure class="card">
+        <figcaption><strong>ae</strong><div class="meta">Fréchet 15.0 · adh 0.85</div></figcaption>
+        <img src="ae/grid_trouser.png" alt="ae trouser" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>vae</strong><div class="meta">Fréchet 23.7 · adh 0.82</div></figcaption>
+        <img src="vae/grid_trouser.png" alt="vae trouser" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan_last</strong><div class="meta">Fréchet 26.2 · adh 0.40</div></figcaption>
+        <img src="cgan_last/grid_trouser.png" alt="cgan_last trouser" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>cgan</strong><div class="meta">Fréchet 54.5 · adh 0.10</div></figcaption>
+        <img src="cgan/grid_trouser.png" alt="cgan trouser" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm_unet</strong><div class="meta">Fréchet 7.4 · adh 0.90</div></figcaption>
+        <img src="ddpm_unet/grid_trouser.png" alt="ddpm_unet trouser" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>ddpm</strong><div class="meta">Fréchet 337.5 · adh 0.10</div></figcaption>
+        <img src="ddpm/grid_trouser.png" alt="ddpm trouser" loading="lazy"/>
+      </figure>
+      <figure class="card">
+        <figcaption><strong>flow</strong><div class="meta">Fréchet 375.5 · adh 0.10</div></figcaption>
+        <img src="flow/grid_trouser.png" alt="flow trouser" loading="lazy"/>
+      </figure>
+    </div>
+  </section>
+</main>
+</body>
+</html>

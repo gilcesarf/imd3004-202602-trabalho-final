@@ -1,0 +1,41 @@
+{
+  "family": "cgan",
+  "epochs": 40,
+  "seed": 923510797,
+  "best_metric": 20.40860147197202,
+  "best_epoch": 10,
+  "best_adh_f1": 0.7333333333333333,
+  "protocol_id": "fashion_main_v1",
+  "global_step": 67520,
+  "seconds": 4670.959491968155,
+  "device": "mps",
+  "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_02/cgan",
+  "stopped": false,
+  "stopped_after_epoch": null,
+  "dataset_id": "fashion_mnist",
+  "dataset_dir": "data/fashion_mnist_v1",
+  "class_names": [
+    "t_shirt_top",
+    "trouser",
+    "pullover",
+    "dress",
+    "coat",
+    "sandal",
+    "shirt",
+    "sneaker",
+    "bag",
+    "ankle_boot"
+  ],
+  "num_classes": 10,
+  "channels": 3,
+  "resolution": 32,
+  "preprocess": {
+    "pad_to": 32,
+    "channel_mode": "replicate_gray",
+    "norm": [
+      -1.0,
+      1.0
+    ]
+  },
+  "is_fashion": true
+}

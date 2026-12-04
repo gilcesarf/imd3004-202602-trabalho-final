@@ -1,0 +1,94 @@
+{
+  "coverage": {
+    "image_numel": 3072,
+    "uncovered_factor_outs": [],
+    "uncovered_final": 0,
+    "ok": true,
+    "parity": [
+      {
+        "label": "fullres",
+        "kinds": [
+          "cb",
+          "ch",
+          "cb",
+          "ch"
+        ],
+        "cb_even_sum": [
+          true,
+          false
+        ],
+        "ch_mask_even": [
+          true,
+          false
+        ],
+        "cb_alternates": true,
+        "ch_alternates": true
+      },
+      {
+        "label": "scale0",
+        "kinds": [
+          "ch",
+          "cb",
+          "ch",
+          "cb"
+        ],
+        "cb_even_sum": [
+          true,
+          false
+        ],
+        "ch_mask_even": [
+          true,
+          false
+        ],
+        "cb_alternates": true,
+        "ch_alternates": true
+      },
+      {
+        "label": "scale1",
+        "kinds": [
+          "ch",
+          "cb",
+          "ch",
+          "cb"
+        ],
+        "cb_even_sum": [
+          true,
+          false
+        ],
+        "ch_mask_even": [
+          true,
+          false
+        ],
+        "cb_alternates": true,
+        "ch_alternates": true
+      },
+      {
+        "label": "scale2",
+        "kinds": [
+          "cb",
+          "ch",
+          "cb",
+          "ch"
+        ],
+        "cb_even_sum": [
+          true,
+          false
+        ],
+        "ch_mask_even": [
+          true,
+          false
+        ],
+        "cb_alternates": true,
+        "ch_alternates": true
+      }
+    ],
+    "approx_covered_before_exit": 3072
+  },
+  "invertibility": {
+    "max_abs_recon_err": 2.1457672119140625e-06,
+    "max_abs_logdet_sum": 0.0,
+    "tol": 0.0001,
+    "ok": true
+  },
+  "ok": true
+}

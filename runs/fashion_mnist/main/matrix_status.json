@@ -1,0 +1,1173 @@
+{
+  "protocol_id": "fashion_main_v1",
+  "families_last_run": [
+    "flow_ms"
+  ],
+  "protocol_families": [
+    "ae",
+    "vae",
+    "cgan",
+    "ddpm_unet",
+    "flow_ms"
+  ],
+  "blocks_last_run": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "protocol_blocks": 5,
+  "entries": [
+    {
+      "block": 0,
+      "model": "ae",
+      "status": "ok",
+      "summary": {
+        "family": "ae",
+        "epochs": 35,
+        "seed": 921510789,
+        "best_metric": 12.986574895530225,
+        "best_epoch": 5,
+        "best_adh_f1": 0.8711399711399711,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 59080,
+        "seconds": 5927.3864641189575,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_00/ae",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 0,
+      "model": "cgan",
+      "status": "ok",
+      "summary": {
+        "family": "cgan",
+        "epochs": 40,
+        "seed": 921510791,
+        "best_metric": 18.50970346503675,
+        "best_epoch": 30,
+        "best_adh_f1": 0.55,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 67520,
+        "seconds": 4401.611522197723,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_00/cgan",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 0,
+      "model": "ddpm_unet",
+      "status": "ok",
+      "summary": {
+        "family": "ddpm_unet",
+        "epochs": 20,
+        "seed": 921510792,
+        "best_metric": 11.146286293261596,
+        "best_epoch": 15,
+        "best_adh_f1": 0.7777777777777779,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 33760,
+        "seconds": 4871.083031177521,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_00/ddpm_unet",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 0,
+      "model": "flow_ms",
+      "status": "ok",
+      "summary": {
+        "family": "flow_ms",
+        "epochs": 10,
+        "seed": 921510793,
+        "best_metric": 35.74171039632273,
+        "best_epoch": 5,
+        "best_adh_f1": 0.6093506493506493,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 16880,
+        "seconds": 5624.9062378406525,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_00/flow_ms",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 0,
+      "model": "vae",
+      "status": "ok",
+      "summary": {
+        "family": "vae",
+        "epochs": 50,
+        "seed": 921510790,
+        "best_metric": 23.08653575681717,
+        "best_epoch": 45,
+        "best_adh_f1": 0.7933333333333332,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 84400,
+        "seconds": 6506.3994140625,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_00/vae",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 1,
+      "model": "ae",
+      "status": "ok",
+      "summary": {
+        "family": "ae",
+        "epochs": 35,
+        "seed": 922510792,
+        "best_metric": 14.58528065014383,
+        "best_epoch": 10,
+        "best_adh_f1": 0.8968253968253969,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 59080,
+        "seconds": 5978.308695077896,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_01/ae",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 1,
+      "model": "cgan",
+      "status": "ok",
+      "summary": {
+        "family": "cgan",
+        "epochs": 40,
+        "seed": 922510794,
+        "best_metric": 22.329149433675013,
+        "best_epoch": 30,
+        "best_adh_f1": 0.71010101010101,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 67520,
+        "seconds": 4380.661060810089,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_01/cgan",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 1,
+      "model": "ddpm_unet",
+      "status": "ok",
+      "summary": {
+        "family": "ddpm_unet",
+        "epochs": 20,
+        "seed": 922510795,
+        "best_metric": 4.774156769192928,
+        "best_epoch": 15,
+        "best_adh_f1": 0.8139682539682539,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 33760,
+        "seconds": 5078.016530036926,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_01/ddpm_unet",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 1,
+      "model": "flow_ms",
+      "status": "ok",
+      "summary": {
+        "family": "flow_ms",
+        "epochs": 10,
+        "seed": 922510796,
+        "best_metric": 35.81616650594191,
+        "best_epoch": 5,
+        "best_adh_f1": 0.5353968253968253,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 16880,
+        "seconds": 5613.440074920654,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_01/flow_ms",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 1,
+      "model": "vae",
+      "status": "ok",
+      "summary": {
+        "family": "vae",
+        "epochs": 50,
+        "seed": 922510793,
+        "best_metric": 24.82631510034207,
+        "best_epoch": 45,
+        "best_adh_f1": 0.7343434343434343,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 84400,
+        "seconds": 5854.84508895874,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_01/vae",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 2,
+      "model": "ae",
+      "status": "ok",
+      "summary": {
+        "family": "ae",
+        "epochs": 35,
+        "seed": 923510795,
+        "best_metric": 12.350257462496188,
+        "best_epoch": 5,
+        "best_adh_f1": 0.7984126984126982,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 59080,
+        "seconds": 6023.7980279922485,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_02/ae",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 2,
+      "model": "cgan",
+      "status": "ok",
+      "summary": {
+        "family": "cgan",
+        "epochs": 40,
+        "seed": 923510797,
+        "best_metric": 20.40860147197202,
+        "best_epoch": 10,
+        "best_adh_f1": 0.7333333333333333,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 67520,
+        "seconds": 4670.959491968155,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_02/cgan",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 2,
+      "model": "ddpm_unet",
+      "status": "ok",
+      "summary": {
+        "family": "ddpm_unet",
+        "epochs": 20,
+        "seed": 923510798,
+        "best_metric": 8.791700957380215,
+        "best_epoch": 15,
+        "best_adh_f1": 0.7257936507936507,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 33760,
+        "seconds": 5028.184049844742,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_02/ddpm_unet",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 2,
+      "model": "flow_ms",
+      "status": "ok",
+      "summary": {
+        "family": "flow_ms",
+        "epochs": 10,
+        "seed": 923510799,
+        "best_metric": 22.530590591426915,
+        "best_epoch": 5,
+        "best_adh_f1": 0.6574114774114774,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 16880,
+        "seconds": 5605.929386138916,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_02/flow_ms",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 2,
+      "model": "vae",
+      "status": "ok",
+      "summary": {
+        "family": "vae",
+        "epochs": 50,
+        "seed": 923510796,
+        "best_metric": 20.030902314903358,
+        "best_epoch": 49,
+        "best_adh_f1": 0.7955555555555556,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 84400,
+        "seconds": 5006.575277090073,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_02/vae",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 3,
+      "model": "ae",
+      "status": "ok",
+      "summary": {
+        "family": "ae",
+        "epochs": 35,
+        "seed": 924510798,
+        "best_metric": 14.928991734556178,
+        "best_epoch": 5,
+        "best_adh_f1": 0.7067821067821066,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 59080,
+        "seconds": 5699.808606863022,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_03/ae",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 3,
+      "model": "cgan",
+      "status": "ok",
+      "summary": {
+        "family": "cgan",
+        "epochs": 40,
+        "seed": 924510800,
+        "best_metric": 17.10477797146399,
+        "best_epoch": 20,
+        "best_adh_f1": 0.4333333333333333,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 67520,
+        "seconds": 3248.309723854065,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_03/cgan",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 3,
+      "model": "ddpm_unet",
+      "status": "ok",
+      "summary": {
+        "family": "ddpm_unet",
+        "epochs": 20,
+        "seed": 924510801,
+        "best_metric": 4.891715415987278,
+        "best_epoch": 19,
+        "best_adh_f1": 0.8393650793650794,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 33760,
+        "seconds": 5286.595352172852,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_03/ddpm_unet",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 3,
+      "model": "flow_ms",
+      "status": "ok",
+      "summary": {
+        "family": "flow_ms",
+        "epochs": 10,
+        "seed": 924510802,
+        "best_metric": 29.14558115734718,
+        "best_epoch": 9,
+        "best_adh_f1": 0.6388095238095237,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 16880,
+        "seconds": 5626.20889878273,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_03/flow_ms",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 3,
+      "model": "vae",
+      "status": "ok",
+      "summary": {
+        "family": "vae",
+        "epochs": 50,
+        "seed": 924510799,
+        "best_metric": 29.379704813052285,
+        "best_epoch": 45,
+        "best_adh_f1": 0.7048212898212898,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 84400,
+        "seconds": 4918.377857923508,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_03/vae",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 4,
+      "model": "ae",
+      "status": "ok",
+      "summary": {
+        "family": "ae",
+        "epochs": 35,
+        "seed": 925510801,
+        "best_metric": 16.357744319036442,
+        "best_epoch": 5,
+        "best_adh_f1": 0.8746031746031745,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 59080,
+        "seconds": 5039.108675003052,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_04/ae",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 4,
+      "model": "cgan",
+      "status": "ok",
+      "summary": {
+        "family": "cgan",
+        "epochs": 40,
+        "seed": 925510803,
+        "best_metric": 23.407876808944707,
+        "best_epoch": 35,
+        "best_adh_f1": 0.6,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 67520,
+        "seconds": 4973.116550207138,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_04/cgan",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 4,
+      "model": "ddpm_unet",
+      "status": "ok",
+      "summary": {
+        "family": "ddpm_unet",
+        "epochs": 20,
+        "seed": 925510804,
+        "best_metric": 6.829478654169179,
+        "best_epoch": 19,
+        "best_adh_f1": 0.8334920634920635,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 33760,
+        "seconds": 5659.295038938522,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_04/ddpm_unet",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 4,
+      "model": "flow_ms",
+      "status": "ok",
+      "summary": {
+        "family": "flow_ms",
+        "epochs": 10,
+        "seed": 925510805,
+        "best_metric": 33.10426456209308,
+        "best_epoch": 9,
+        "best_adh_f1": 0.6212121212121211,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 16880,
+        "seconds": 5621.239170074463,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_04/flow_ms",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    },
+    {
+      "block": 4,
+      "model": "vae",
+      "status": "ok",
+      "summary": {
+        "family": "vae",
+        "epochs": 50,
+        "seed": 925510802,
+        "best_metric": 26.19875796062786,
+        "best_epoch": 49,
+        "best_adh_f1": 0.7984415584415585,
+        "protocol_id": "fashion_main_v1",
+        "global_step": 84400,
+        "seconds": 4697.964010715485,
+        "device": "mps",
+        "run_dir": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/main/block_04/vae",
+        "stopped": false,
+        "stopped_after_epoch": null,
+        "dataset_id": "fashion_mnist",
+        "dataset_dir": "data/fashion_mnist_v1",
+        "class_names": [
+          "t_shirt_top",
+          "trouser",
+          "pullover",
+          "dress",
+          "coat",
+          "sandal",
+          "shirt",
+          "sneaker",
+          "bag",
+          "ankle_boot"
+        ],
+        "num_classes": 10,
+        "channels": 3,
+        "resolution": 32,
+        "preprocess": {
+          "pad_to": 32,
+          "channel_mode": "replicate_gray",
+          "norm": [
+            -1.0,
+            1.0
+          ]
+        },
+        "is_fashion": true
+      }
+    }
+  ]
+}

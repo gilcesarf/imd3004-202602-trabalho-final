@@ -1,0 +1,10 @@
+{
+  "updated_at": "2026-12-03T10:29:08.782279+00:00",
+  "stop_file": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/STOP",
+  "stage": "train_family",
+  "family": "cgan",
+  "status": "stopped",
+  "stopped_after_epoch": 19,
+  "next_epoch": 20,
+  "target_epochs": 40
+}

@@ -1,0 +1,10 @@
+{
+  "updated_at": "2026-12-03T21:05:21.076978+00:00",
+  "stop_file": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/STOP",
+  "stage": "train_family",
+  "family": "ddpm_unet",
+  "status": "stopped",
+  "stopped_after_epoch": 0,
+  "next_epoch": 1,
+  "target_epochs": 20
+}

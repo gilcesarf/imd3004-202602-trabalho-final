@@ -1,0 +1,231 @@
+{
+  "ae": {
+    "family": "ae",
+    "epochs": 30,
+    "seed": 2026006078,
+    "best_metric": 13.004367954985923,
+    "best_epoch": 5,
+    "best_adh_f1": 0.9014285714285715,
+    "protocol_id": "fashion_pilot_v2",
+    "global_step": 50640,
+    "seconds": 4260.001071929932,
+    "device": "mps",
+    "run_dir": "runs/fashion_mnist/pilot_v2/ae",
+    "stopped": false,
+    "stopped_after_epoch": null,
+    "dataset_id": "fashion_mnist",
+    "dataset_dir": "data/fashion_mnist_v1",
+    "class_names": [
+      "t_shirt_top",
+      "trouser",
+      "pullover",
+      "dress",
+      "coat",
+      "sandal",
+      "shirt",
+      "sneaker",
+      "bag",
+      "ankle_boot"
+    ],
+    "num_classes": 10,
+    "channels": 3,
+    "resolution": 32,
+    "preprocess": {
+      "pad_to": 32,
+      "channel_mode": "replicate_gray",
+      "norm": [
+        -1.0,
+        1.0
+      ]
+    },
+    "is_fashion": true,
+    "go": true,
+    "duplicate_epochs_in_history": false,
+    "curves_ok": true,
+    "target_epochs": 30
+  },
+  "vae": {
+    "family": "vae",
+    "epochs": 30,
+    "seed": 2026006079,
+    "best_metric": 24.151027354613802,
+    "best_epoch": 29,
+    "best_adh_f1": 0.753997113997114,
+    "protocol_id": "fashion_pilot_v2",
+    "global_step": 50640,
+    "seconds": 3090.5562238693237,
+    "device": "mps",
+    "run_dir": "runs/fashion_mnist/pilot_v2/vae",
+    "stopped": false,
+    "stopped_after_epoch": null,
+    "dataset_id": "fashion_mnist",
+    "dataset_dir": "data/fashion_mnist_v1",
+    "class_names": [
+      "t_shirt_top",
+      "trouser",
+      "pullover",
+      "dress",
+      "coat",
+      "sandal",
+      "shirt",
+      "sneaker",
+      "bag",
+      "ankle_boot"
+    ],
+    "num_classes": 10,
+    "channels": 3,
+    "resolution": 32,
+    "preprocess": {
+      "pad_to": 32,
+      "channel_mode": "replicate_gray",
+      "norm": [
+        -1.0,
+        1.0
+      ]
+    },
+    "is_fashion": true,
+    "go": true,
+    "duplicate_epochs_in_history": false,
+    "curves_ok": true,
+    "target_epochs": 30
+  },
+  "cgan": {
+    "family": "cgan",
+    "epochs": 20,
+    "seed": 2026006080,
+    "best_metric": 15.418813383500606,
+    "best_epoch": 19,
+    "best_adh_f1": 1.0,
+    "protocol_id": "fashion_pilot_v2",
+    "global_step": 33760,
+    "seconds": 2510.594561100006,
+    "device": "mps",
+    "run_dir": "runs/fashion_mnist/pilot_v2/cgan",
+    "stopped": false,
+    "stopped_after_epoch": null,
+    "dataset_id": "fashion_mnist",
+    "dataset_dir": "data/fashion_mnist_v1",
+    "class_names": [
+      "t_shirt_top",
+      "trouser",
+      "pullover",
+      "dress",
+      "coat",
+      "sandal",
+      "shirt",
+      "sneaker",
+      "bag",
+      "ankle_boot"
+    ],
+    "num_classes": 10,
+    "channels": 3,
+    "resolution": 32,
+    "preprocess": {
+      "pad_to": 32,
+      "channel_mode": "replicate_gray",
+      "norm": [
+        -1.0,
+        1.0
+      ]
+    },
+    "is_fashion": true,
+    "go": true,
+    "duplicate_epochs_in_history": false,
+    "curves_ok": true,
+    "target_epochs": 20
+  },
+  "ddpm_unet": {
+    "family": "ddpm_unet",
+    "epochs": 10,
+    "seed": 2026006081,
+    "best_metric": 7.887573496572259,
+    "best_epoch": 9,
+    "best_adh_f1": 0.8972222222222221,
+    "protocol_id": "fashion_pilot_v2",
+    "global_step": 16880,
+    "seconds": 2626.165721178055,
+    "device": "mps",
+    "run_dir": "runs/fashion_mnist/pilot_v2/ddpm_unet",
+    "stopped": false,
+    "stopped_after_epoch": null,
+    "dataset_id": "fashion_mnist",
+    "dataset_dir": "data/fashion_mnist_v1",
+    "class_names": [
+      "t_shirt_top",
+      "trouser",
+      "pullover",
+      "dress",
+      "coat",
+      "sandal",
+      "shirt",
+      "sneaker",
+      "bag",
+      "ankle_boot"
+    ],
+    "num_classes": 10,
+    "channels": 3,
+    "resolution": 32,
+    "preprocess": {
+      "pad_to": 32,
+      "channel_mode": "replicate_gray",
+      "norm": [
+        -1.0,
+        1.0
+      ]
+    },
+    "is_fashion": true,
+    "go": true,
+    "duplicate_epochs_in_history": false,
+    "curves_ok": true,
+    "target_epochs": 10
+  },
+  "flow_ms": {
+    "family": "flow_ms",
+    "epochs": 15,
+    "seed": 2026006082,
+    "best_metric": 43.45640528728984,
+    "best_epoch": 14,
+    "best_adh_f1": 0.5688400488400489,
+    "protocol_id": "fashion_pilot_v2",
+    "global_step": 25320,
+    "seconds": 8527.941085100174,
+    "device": "mps",
+    "run_dir": "runs/fashion_mnist/pilot_v2/flow_ms",
+    "stopped": false,
+    "stopped_after_epoch": null,
+    "dataset_id": "fashion_mnist",
+    "dataset_dir": "data/fashion_mnist_v1",
+    "class_names": [
+      "t_shirt_top",
+      "trouser",
+      "pullover",
+      "dress",
+      "coat",
+      "sandal",
+      "shirt",
+      "sneaker",
+      "bag",
+      "ankle_boot"
+    ],
+    "num_classes": 10,
+    "channels": 3,
+    "resolution": 32,
+    "preprocess": {
+      "pad_to": 32,
+      "channel_mode": "replicate_gray",
+      "norm": [
+        -1.0,
+        1.0
+      ]
+    },
+    "is_fashion": true,
+    "go": true,
+    "duplicate_epochs_in_history": false,
+    "curves_ok": true,
+    "target_epochs": 15
+  },
+  "ebm": {
+    "go": false,
+    "reason": "Material da disciplina pendente; stub reservado."
+  }
+}

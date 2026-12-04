@@ -1,0 +1,21 @@
+{
+  "block": 4,
+  "complete": true,
+  "families_ok": [
+    "ae",
+    "cgan",
+    "ddpm_unet",
+    "flow_ms",
+    "vae"
+  ],
+  "protocol_families": [
+    "ae",
+    "vae",
+    "cgan",
+    "ddpm_unet",
+    "flow_ms"
+  ],
+  "ran_this_invocation": [
+    "flow_ms"
+  ]
+}

@@ -1,0 +1,40 @@
+{"epoch": 0, "train_loss_g": 5.587212100095376, "train_loss_d": 0.5741139485200611, "val_loss_g": 5.587212100095376, "val_frechet_fashion_clf": 50.258705405246644, "val_adh_acc": 0.7, "val_adh_f1": 0.6333333333333333}
+{"epoch": 1, "train_loss_g": 4.967612849274801, "train_loss_d": 0.5340647727551194, "val_loss_g": 4.967612849274801}
+{"epoch": 2, "train_loss_g": 4.762089305791244, "train_loss_d": 0.49528421779158766, "val_loss_g": 4.762089305791244}
+{"epoch": 3, "train_loss_g": 4.7565060953887714, "train_loss_d": 0.47480854559005614, "val_loss_g": 4.7565060953887714}
+{"epoch": 4, "train_loss_g": 4.893035463670984, "train_loss_d": 0.44100319453342973, "val_loss_g": 4.893035463670984}
+{"epoch": 5, "train_loss_g": 4.978650511864802, "train_loss_d": 0.40647176957647296, "val_loss_g": 4.978650511864802, "val_frechet_fashion_clf": 34.7794746070191, "val_adh_acc": 0.825, "val_adh_f1": 0.7793939393939394}
+{"epoch": 6, "train_loss_g": 5.1446715517772885, "train_loss_d": 0.3699469284807725, "val_loss_g": 5.1446715517772885}
+{"epoch": 7, "train_loss_g": 5.200043947210809, "train_loss_d": 0.3549275344692312, "val_loss_g": 5.200043947210809}
+{"epoch": 8, "train_loss_g": 5.515880959858826, "train_loss_d": 0.32236031272561155, "val_loss_g": 5.515880959858826}
+{"epoch": 9, "train_loss_g": 5.656792623666226, "train_loss_d": 0.30190886537157113, "val_loss_g": 5.656792623666226}
+{"epoch": 10, "train_loss_g": 5.713842114354197, "train_loss_d": 0.2765249360385307, "val_loss_g": 5.713842114354197, "val_frechet_fashion_clf": 27.932170256595555, "val_adh_acc": 0.8, "val_adh_f1": 0.7333333333333333}
+{"epoch": 11, "train_loss_g": 6.183913409215579, "train_loss_d": 0.2617289505893987, "val_loss_g": 6.183913409215579}
+{"epoch": 12, "train_loss_g": 6.049636188770922, "train_loss_d": 0.25634098205421896, "val_loss_g": 6.049636188770922}
+{"epoch": 13, "train_loss_g": 6.306677354738046, "train_loss_d": 0.21528055328849297, "val_loss_g": 6.306677354738046}
+{"epoch": 14, "train_loss_g": 6.633792166178825, "train_loss_d": 0.223694836521313, "val_loss_g": 6.633792166178825}
+{"epoch": 15, "train_loss_g": 6.9247975450415185, "train_loss_d": 0.19786211415503288, "val_loss_g": 6.9247975450415185, "val_frechet_fashion_clf": 19.644126514628738, "val_adh_acc": 1.0, "val_adh_f1": 1.0}
+{"epoch": 16, "train_loss_g": 6.986478723903403, "train_loss_d": 0.2042087121630675, "val_loss_g": 6.986478723903403}
+{"epoch": 17, "train_loss_g": 7.0118786609285815, "train_loss_d": 0.17633573393500465, "val_loss_g": 7.0118786609285815}
+{"epoch": 18, "train_loss_g": 7.2898503214262105, "train_loss_d": 0.18284476996756432, "val_loss_g": 7.2898503214262105}
+{"epoch": 19, "train_loss_g": 7.013899058315427, "train_loss_d": 0.16646160535027005, "val_loss_g": 7.013899058315427}
+{"epoch": 20, "train_loss_g": 7.641049375678126, "train_loss_d": 0.1891547850051616, "val_loss_g": 7.641049375678126, "val_frechet_fashion_clf": 22.947674295663603, "val_adh_acc": 1.0, "val_adh_f1": 1.0}
+{"epoch": 21, "train_loss_g": 7.54015068434426, "train_loss_d": 0.17001029314730756, "val_loss_g": 7.54015068434426}
+{"epoch": 22, "train_loss_g": 7.600256606088996, "train_loss_d": 0.15422179781619144, "val_loss_g": 7.600256606088996}
+{"epoch": 23, "train_loss_g": 7.817246003314782, "train_loss_d": 0.15079389243680208, "val_loss_g": 7.817246003314782}
+{"epoch": 24, "train_loss_g": 7.906588332136096, "train_loss_d": 0.14648375572460928, "val_loss_g": 7.906588332136096}
+{"epoch": 25, "train_loss_g": 8.071795617517138, "train_loss_d": 0.15301719908661243, "val_loss_g": 8.071795617517138, "val_frechet_fashion_clf": 32.45342426933178, "val_adh_acc": 0.7, "val_adh_f1": 0.6166666666666666}
+{"epoch": 26, "train_loss_g": 7.808535544651945, "train_loss_d": 0.1337317705551631, "val_loss_g": 7.808535544651945}
+{"epoch": 27, "train_loss_g": 8.220586249790204, "train_loss_d": 0.1250635603057617, "val_loss_g": 8.220586249790204}
+{"epoch": 28, "train_loss_g": 8.51305151345888, "train_loss_d": 0.13089088398504897, "val_loss_g": 8.51305151345888}
+{"epoch": 29, "train_loss_g": 8.551061759521893, "train_loss_d": 0.13713040314202354, "val_loss_g": 8.551061759521893}
+{"epoch": 30, "train_loss_g": 8.537553948107488, "train_loss_d": 0.10571290879891537, "val_loss_g": 8.537553948107488, "val_frechet_fashion_clf": 18.50970346503675, "val_adh_acc": 0.6, "val_adh_f1": 0.55}
+{"epoch": 31, "train_loss_g": 8.794637168188231, "train_loss_d": 0.12288480717571557, "val_loss_g": 8.794637168188231}
+{"epoch": 32, "train_loss_g": 8.654332935315738, "train_loss_d": 0.11980667843609459, "val_loss_g": 8.654332935315738}
+{"epoch": 33, "train_loss_g": 9.244670274415853, "train_loss_d": 0.11859142985335096, "val_loss_g": 9.244670274415853}
+{"epoch": 34, "train_loss_g": 9.051279029504382, "train_loss_d": 0.09442888965505652, "val_loss_g": 9.051279029504382}
+{"epoch": 35, "train_loss_g": 9.276243014640718, "train_loss_d": 0.10225895182927303, "val_loss_g": 9.276243014640718, "val_frechet_fashion_clf": 26.732233826390598, "val_adh_acc": 0.6, "val_adh_f1": 0.5}
+{"epoch": 36, "train_loss_g": 9.28109952962794, "train_loss_d": 0.10613323270359762, "val_loss_g": 9.28109952962794}
+{"epoch": 37, "train_loss_g": 9.885370090533208, "train_loss_d": 0.12846056960776642, "val_loss_g": 9.885370090533208}
+{"epoch": 38, "train_loss_g": 8.94059247421145, "train_loss_d": 0.13852509828518847, "val_loss_g": 8.94059247421145}
+{"epoch": 39, "train_loss_g": 9.133983543840065, "train_loss_d": 0.1136197232554103, "val_loss_g": 9.133983543840065, "val_frechet_fashion_clf": 19.220407066913424, "val_adh_acc": 0.6, "val_adh_f1": 0.5333333333333333}

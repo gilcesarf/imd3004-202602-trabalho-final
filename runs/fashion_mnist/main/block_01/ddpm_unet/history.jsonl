@@ -1,0 +1,20 @@
+{"epoch": 0, "train_noise_mse": 0.0450289009999091, "val_noise_mse": 0.022800896371259018, "val_frechet_fashion_clf": 43.2962226680155, "val_adh_acc": 0.425, "val_adh_f1": 0.40095238095238084}
+{"epoch": 1, "train_noise_mse": 0.02071388128684763, "val_noise_mse": 0.01897790556912251}
+{"epoch": 2, "train_noise_mse": 0.01818755506405439, "val_noise_mse": 0.01737657680542783}
+{"epoch": 3, "train_noise_mse": 0.017287664022462186, "val_noise_mse": 0.017813354059360288}
+{"epoch": 4, "train_noise_mse": 0.016482920415414788, "val_noise_mse": 0.018390258395192313}
+{"epoch": 5, "train_noise_mse": 0.015831472034901557, "val_noise_mse": 0.01595301767365333, "val_frechet_fashion_clf": 12.77854540260006, "val_adh_acc": 0.825, "val_adh_f1": 0.824126984126984}
+{"epoch": 6, "train_noise_mse": 0.01543008374525852, "val_noise_mse": 0.01563581178073791}
+{"epoch": 7, "train_noise_mse": 0.015415742133757302, "val_noise_mse": 0.01652381488151769}
+{"epoch": 8, "train_noise_mse": 0.015139461998161264, "val_noise_mse": 0.015099565312761734}
+{"epoch": 9, "train_noise_mse": 0.015058760794974263, "val_noise_mse": 0.014885990714475989}
+{"epoch": 10, "train_noise_mse": 0.014500226033189427, "val_noise_mse": 0.015475338973857939, "val_frechet_fashion_clf": 9.292320024600087, "val_adh_acc": 0.85, "val_adh_f1": 0.847967032967033}
+{"epoch": 11, "train_noise_mse": 0.014691481315718425, "val_noise_mse": 0.015392139259270056}
+{"epoch": 12, "train_noise_mse": 0.014561534425303323, "val_noise_mse": 0.014672901404605426}
+{"epoch": 13, "train_noise_mse": 0.014212079558458612, "val_noise_mse": 0.014331876342382996}
+{"epoch": 14, "train_noise_mse": 0.014368607920828447, "val_noise_mse": 0.014291700213513475}
+{"epoch": 15, "train_noise_mse": 0.014075296806415402, "val_noise_mse": 0.014211864495511227, "val_frechet_fashion_clf": 4.774156769192928, "val_adh_acc": 0.825, "val_adh_f1": 0.8139682539682539}
+{"epoch": 16, "train_noise_mse": 0.014237163924271134, "val_noise_mse": 0.014863568690030816}
+{"epoch": 17, "train_noise_mse": 0.01431400740962758, "val_noise_mse": 0.014574607794589184}
+{"epoch": 18, "train_noise_mse": 0.014185479906541008, "val_noise_mse": 0.014121862259653813}
+{"epoch": 19, "train_noise_mse": 0.013897427500079947, "val_noise_mse": 0.014029737418279686, "val_frechet_fashion_clf": 8.996379070654541, "val_adh_acc": 0.9, "val_adh_f1": 0.9048701298701299}

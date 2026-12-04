@@ -1,0 +1,8 @@
+{
+  "updated_at": "2026-12-04T07:18:08.884295+00:00",
+  "stop_file": "/Users/gilcesarf/git/repositories/imd/imd3004-202602-trabalho-final/runs/fashion_mnist/STOP",
+  "stage": "main",
+  "status": "running",
+  "block": 4,
+  "family": "flow_ms"
+}
