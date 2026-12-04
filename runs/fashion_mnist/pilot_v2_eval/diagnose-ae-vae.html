@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Piloto Fashion v2 — diagnóstico AE/VAE (recon)</title>
+<style>
+  :root {
+    --bg:#f6f4ef; --ink:#1a1a1a; --muted:#5c5c5c; --line:#d9d4c8; --card:#fff;
+    --label: 6.75rem;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0;
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    background:var(--bg); color:var(--ink); line-height:1.35;
+  }
+  header {
+    position:sticky; top:0; z-index:20;
+    background:rgba(246,244,239,.96); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    padding:0.85rem 1.25rem 0.55rem;
+  }
+  header h1 { margin:0 0 0.4rem; font-size:1.35rem; font-weight:600; }
+  header p { margin:0 0 0.55rem; color:var(--muted); font-size:0.92rem; }
+  nav { display:flex; flex-wrap:wrap; gap:0.35rem 0.55rem; margin-bottom:0.55rem; }
+  nav a {
+    color:var(--ink); text-decoration:none; font-size:0.82rem;
+    border:1px solid var(--line); background:var(--card); padding:0.2rem 0.5rem;
+  }
+  main { padding:0.75rem 1.25rem 3rem; max-width:1100px; margin:0 auto; }
+
+  table.board {
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0.85rem 0;
+    table-layout:fixed;
+    font-family:ui-sans-serif,system-ui,sans-serif;
+  }
+  table.board col.label { width: var(--label); }
+  table.board col.fam { width: auto; }
+
+  table.board thead th {
+    position:sticky; top:0;
+    z-index:5;
+    background:var(--card);
+    border:1px solid var(--line);
+    padding:0.45rem 0.35rem;
+    text-align:center;
+    font-size:0.92rem;
+    font-weight:700;
+  }
+  table.board thead th.corner {
+    background:transparent; border:none; font-weight:400;
+  }
+
+  tr.metric-legend td {
+    border:none;
+    background:transparent;
+    padding:0.55rem 0.15rem 0.15rem;
+    color:var(--muted);
+    font-size:0.78rem;
+    font-weight:400;
+    line-height:1.55;
+  }
+  tr.metric-legend ul {
+    margin:0; padding-left:1.1rem;
+  }
+  tr.metric-legend li { margin:0.15rem 0; }
+  tr.class-head th {
+    padding:1.35rem 0 0.55rem;
+    text-align:left;
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:1.15rem;
+    font-weight:600;
+    border:none;
+    background:transparent;
+    border-bottom:1px solid var(--line);
+    scroll-margin-top:7.5rem;
+  }
+
+  tr.grids td, tr.grids th {
+    border:none;
+    background:transparent;
+    padding:0.75rem 0 0;
+    vertical-align:top;
+  }
+  tr.grids th.row-gap { padding:0; }
+
+  .card {
+    margin:0;
+    background:var(--card);
+    border:1px solid var(--line);
+    padding:0.55rem 0.55rem 0.7rem;
+  }
+  .card figcaption {
+    font-size:0.8rem;
+    margin-bottom:0.4rem;
+  }
+  .card .meta {
+    color:var(--muted);
+    font-weight:400;
+    margin-top:0.15rem;
+    font-size:0.72rem;
+  }
+  .card img {
+    width:100%; height:auto; display:block;
+    image-rendering:pixelated; background:#111;
+    cursor:zoom-in;
+  }
+  .lightbox {
+    position:fixed; inset:0; z-index:100;
+    background:rgba(0,0,0,.85);
+    display:none; align-items:center; justify-content:center;
+    cursor:zoom-out; padding:1rem;
+  }
+  .lightbox.open { display:flex; }
+  .lightbox img {
+    max-width:95vw; max-height:95vh;
+    image-rendering:pixelated; background:#111;
+  }
+</style>
+</head><body>
+<header>
+  <h1>Piloto Fashion-MNIST v2 — diagnóstico AE/VAE</h1>
+  <p>Reconstruções <code>recon_*.png</code> · pares real|recon · split val no eval do piloto.</p>
+  <nav>
+<a href="index.html">← grades (index)</a>
+<a href="#cls-t_shirt_top">t_shirt_top</a>
+<a href="#cls-trouser">trouser</a>
+<a href="#cls-pullover">pullover</a>
+<a href="#cls-dress">dress</a>
+<a href="#cls-coat">coat</a>
+<a href="#cls-sandal">sandal</a>
+<a href="#cls-shirt">shirt</a>
+<a href="#cls-sneaker">sneaker</a>
+<a href="#cls-bag">bag</a>
+<a href="#cls-ankle_boot">ankle_boot</a>
+  </nav>
+</header>
+<main>
+  <table class="board">
+    <colgroup><col class="label"/><col class="fam"/><col class="fam"/></colgroup>
+    <thead><tr><th class="corner" scope="col"></th><th scope="col">ae</th><th scope="col">vae</th></tr></thead>
+    <tbody>
+<tr class="class-head" id="sobre"><th colspan="3">Sobre</th></tr>
+<tr class="metric-legend"><td colspan="3"><ul>
+<li><strong>recon_*.png</strong> — diagnóstico AE/VAE: pares <em>real | reconstrução</em> (encode→decode), até 4 pares por classe (<code>ncols=2</code>). Não são amostras do prior.</li>
+<li>Só <strong>ae</strong> e <strong>vae</strong> geram essas grades; cGAN / DDPM / flow não entram aqui.</li>
+<li>Grades de geração (1 real + 4 fakes): ver <a href="index.html">index.html</a>.</li>
+</ul></td></tr>
+<tr class="class-head" id="cls-t_shirt_top"><th colspan="3">t_shirt_top</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">real | recon</div></figcaption><img src="ae/recon_t_shirt_top.png" alt="ae recon t_shirt_top" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">real | recon</div></figcaption><img src="vae/recon_t_shirt_top.png" alt="vae recon t_shirt_top" loading="lazy"/></figure></td></tr>
+<tr class="class-head" id="cls-trouser"><th colspan="3">trouser</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">real | recon</div></figcaption><img src="ae/recon_trouser.png" alt="ae recon trouser" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">real | recon</div></figcaption><img src="vae/recon_trouser.png" alt="vae recon trouser" loading="lazy"/></figure></td></tr>
+<tr class="class-head" id="cls-pullover"><th colspan="3">pullover</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">real | recon</div></figcaption><img src="ae/recon_pullover.png" alt="ae recon pullover" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">real | recon</div></figcaption><img src="vae/recon_pullover.png" alt="vae recon pullover" loading="lazy"/></figure></td></tr>
+<tr class="class-head" id="cls-dress"><th colspan="3">dress</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">real | recon</div></figcaption><img src="ae/recon_dress.png" alt="ae recon dress" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">real | recon</div></figcaption><img src="vae/recon_dress.png" alt="vae recon dress" loading="lazy"/></figure></td></tr>
+<tr class="class-head" id="cls-coat"><th colspan="3">coat</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">real | recon</div></figcaption><img src="ae/recon_coat.png" alt="ae recon coat" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">real | recon</div></figcaption><img src="vae/recon_coat.png" alt="vae recon coat" loading="lazy"/></figure></td></tr>
+<tr class="class-head" id="cls-sandal"><th colspan="3">sandal</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">real | recon</div></figcaption><img src="ae/recon_sandal.png" alt="ae recon sandal" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">real | recon</div></figcaption><img src="vae/recon_sandal.png" alt="vae recon sandal" loading="lazy"/></figure></td></tr>
+<tr class="class-head" id="cls-shirt"><th colspan="3">shirt</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">real | recon</div></figcaption><img src="ae/recon_shirt.png" alt="ae recon shirt" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">real | recon</div></figcaption><img src="vae/recon_shirt.png" alt="vae recon shirt" loading="lazy"/></figure></td></tr>
+<tr class="class-head" id="cls-sneaker"><th colspan="3">sneaker</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">real | recon</div></figcaption><img src="ae/recon_sneaker.png" alt="ae recon sneaker" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">real | recon</div></figcaption><img src="vae/recon_sneaker.png" alt="vae recon sneaker" loading="lazy"/></figure></td></tr>
+<tr class="class-head" id="cls-bag"><th colspan="3">bag</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">real | recon</div></figcaption><img src="ae/recon_bag.png" alt="ae recon bag" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">real | recon</div></figcaption><img src="vae/recon_bag.png" alt="vae recon bag" loading="lazy"/></figure></td></tr>
+<tr class="class-head" id="cls-ankle_boot"><th colspan="3">ankle_boot</th></tr>
+<tr class="grids"><th class="row-gap" aria-hidden="true"></th><td class="img-cell"><figure class="card"><figcaption><strong>ae</strong><div class="meta">real | recon</div></figcaption><img src="ae/recon_ankle_boot.png" alt="ae recon ankle_boot" loading="lazy"/></figure></td><td class="img-cell"><figure class="card"><figcaption><strong>vae</strong><div class="meta">real | recon</div></figcaption><img src="vae/recon_ankle_boot.png" alt="vae recon ankle_boot" loading="lazy"/></figure></td></tr>
+    </tbody></table></main>
+<div class="lightbox" id="lb" hidden><img alt=""/></div>
+<script>
+(function () {
+  const lb = document.getElementById("lb");
+  const lbImg = lb.querySelector("img");
+  function openLb(img) {
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || "";
+    lb.hidden = false;
+    lb.classList.add("open");
+  }
+  function closeLb() {
+    lb.classList.remove("open");
+    lb.hidden = true;
+    lbImg.removeAttribute("src");
+    lbImg.alt = "";
+  }
+  document.querySelectorAll(".card img").forEach(function (img) {
+    img.addEventListener("click", function () { openLb(img); });
+  });
+  lb.addEventListener("click", closeLb);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeLb();
+  });
+})();
+</script>
+</body></html>

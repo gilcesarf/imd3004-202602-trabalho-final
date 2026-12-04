@@ -1,0 +1,236 @@
+{
+  "family": "ddpm_unet",
+  "dataset_id": "fashion_mnist",
+  "dataset": "data/fashion_mnist_v1",
+  "class_names": [
+    "t_shirt_top",
+    "trouser",
+    "pullover",
+    "dress",
+    "coat",
+    "sandal",
+    "shirt",
+    "sneaker",
+    "bag",
+    "ankle_boot"
+  ],
+  "split_ref": "test",
+  "n_real": 10000,
+  "n_fake": 200,
+  "n_per_breed": 20,
+  "frechet": {
+    "frechet_fashion_clf": 4.636280330412944,
+    "n_real": 10000,
+    "n_fake": 200,
+    "feature_dim": 128,
+    "config": {
+      "implementation": "genpets.models.fashion_classifier.FashionFeatureExtractor",
+      "extractor": "FashionCNN.forward_features",
+      "feature_layer": "proj",
+      "feature_dim": 128,
+      "label": "frechet_fashion_clf",
+      "preprocess": "uint8_rgb_to_[-1,1]_nchw"
+    }
+  },
+  "prdc": {
+    "precision_fashion_clf": 0.965,
+    "recall_fashion_clf": 0.9137,
+    "density_fashion_clf": 0.9800000000000001,
+    "coverage_fashion_clf": 0.0896,
+    "nearest_k": 5,
+    "extractor": {
+      "implementation": "genpets.models.fashion_classifier.FashionFeatureExtractor",
+      "extractor": "FashionCNN.forward_features",
+      "feature_layer": "proj",
+      "feature_dim": 128,
+      "label": "frechet_fashion_clf",
+      "preprocess": "uint8_rgb_to_[-1,1]_nchw"
+    }
+  },
+  "adherence": {
+    "accuracy": 0.77,
+    "f1_macro": 0.7602606008006705,
+    "per_breed": {
+      "t_shirt_top": 0.75,
+      "trouser": 0.95,
+      "pullover": 0.65,
+      "dress": 0.75,
+      "coat": 0.6,
+      "sandal": 0.95,
+      "shirt": 0.15,
+      "sneaker": 0.95,
+      "bag": 1.0,
+      "ankle_boot": 0.95
+    },
+    "per_class": {
+      "t_shirt_top": 0.75,
+      "trouser": 0.95,
+      "pullover": 0.65,
+      "dress": 0.75,
+      "coat": 0.6,
+      "sandal": 0.95,
+      "shirt": 0.15,
+      "sneaker": 0.95,
+      "bag": 1.0,
+      "ankle_boot": 0.95
+    },
+    "confusion_matrix": [
+      [
+        15,
+        0,
+        1,
+        2,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        19,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        13,
+        2,
+        3,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        15,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        3,
+        12,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        19,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        4,
+        0,
+        10,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        19,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        19
+      ]
+    ],
+    "breed_names": [
+      "t_shirt_top",
+      "trouser",
+      "pullover",
+      "dress",
+      "coat",
+      "sandal",
+      "shirt",
+      "sneaker",
+      "bag",
+      "ankle_boot"
+    ],
+    "class_names": [
+      "t_shirt_top",
+      "trouser",
+      "pullover",
+      "dress",
+      "coat",
+      "sandal",
+      "shirt",
+      "sneaker",
+      "bag",
+      "ankle_boot"
+    ],
+    "classifier_meta": {
+      "dataset": "data/fashion_mnist_v1",
+      "seed": 2026,
+      "epochs": 10,
+      "val_acc": 0.8755,
+      "feature_layer": "proj",
+      "feature_dim": 128,
+      "preprocess": "pad32_rgb_replicate_norm_[-1,1]",
+      "selection": "best_val_acc",
+      "test_reserved": true
+    }
+  },
+  "limitation_note": "Fashion: Frechet/PRDC via FashionCNN congelado (frechet_fashion_clf). "
+}

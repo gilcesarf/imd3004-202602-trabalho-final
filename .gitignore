@@ -254,6 +254,11 @@ runs/fashion_mnist/pilot_eval/**/*.pt
 !runs/fashion_mnist/pilot_v2/*/pilot_note.json
 !runs/fashion_mnist/pilot_v2_eval/
 !runs/fashion_mnist/pilot_v2_eval/**
+# Etapa 8 (eval final) e 9 (Friedman/Nemenyi)
+!runs/fashion_mnist/eval_final/
+!runs/fashion_mnist/eval_final/**
+!runs/fashion_mnist/stats/
+!runs/fashion_mnist/stats/**
 !runs/fashion_mnist/main/
 !runs/fashion_mnist/main/matrix_status.json
 !runs/fashion_mnist/main/block_*/
@@ -294,6 +299,8 @@ assets/weights/*.pt
 !runs/fashion_mnist/pilot_v2/*/curves.png
 !runs/fashion_mnist/pilot_v2/*/frechet_curve.png
 !runs/fashion_mnist/pilot_v2_eval/**/*.png
+!runs/fashion_mnist/eval_final/**/*.png
+!runs/fashion_mnist/stats/**/*.png
 !runs/fashion_mnist/main/block_*/*/curves.png
 !runs/fashion_mnist/main/block_*/*/frechet_curve.png
 .DS_Store

@@ -1,0 +1,17 @@
+{
+  "split": "test",
+  "n": 10000,
+  "accuracy": 0.8749,
+  "f1_macro": 0.8735466640164896,
+  "classifier_meta": {
+    "dataset": "data/fashion_mnist_v1",
+    "seed": 2026,
+    "epochs": 10,
+    "val_acc": 0.8755,
+    "feature_layer": "proj",
+    "feature_dim": 128,
+    "preprocess": "pad32_rgb_replicate_norm_[-1,1]",
+    "selection": "best_val_acc",
+    "test_reserved": true
+  }
+}

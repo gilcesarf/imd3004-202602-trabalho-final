@@ -17,17 +17,17 @@ open runs/fashion_mnist/pilot_v2_eval/index.html   # macOS
 # ou abrir o arquivo no navegador a partir da pasta do repo
 ```
 
-Cada grade: **1 real + até 4 geradas** por classe. Legenda no HTML/README explica Fréchet, `adh_acc`, Prec.(P) e Rec.(R).
+Cada grade: **1 real + até 4 geradas** por classe. Legenda no HTML/README explica Fréchet, `adh_acc`, precisão de variedades (P) e revocação de variedades (R).
 
 ---
 
 ## Pergunta experimental e hipótese
 
-**Pergunta.** Sob o mesmo protocolo de dados e avaliação no Fashion-MNIST (32×32, 10 classes), como as famílias generativas condicionadas a classe diferem em fidelidade (Fréchet / precision), cobertura (recall), aderência à classe pedida e custo de treino/amostragem?
+**Pergunta.** Sob o mesmo protocolo de dados e avaliação no Fashion-MNIST (32×32, 10 classes), como as famílias generativas condicionadas a classe diferem em fidelidade (Fréchet / precisão de variedades), cobertura (revocação de variedades), aderência à classe pedida e custo de treino/amostragem?
 
 **Hipótese nula (rodada principal, após congelar).** Nos postos da métrica principal (`frechet_fashion_clf`, ↓) ao longo dos blocos, **não há diferença sistemática entre as famílias** (Friedman, α = 0,05). Se rejeitar H₀ → pós-teste de Nemenyi entre pares.
 
-Métricas secundárias (descritivas no protocolo principal): `adh_acc` / F1 de aderência, improved precision/recall (PRDC, k=5; Kynkäänniemi et al. 2019 / Naeem et al. 2020) nas mesmas features do FashionCNN.
+Métricas secundárias (descritivas no protocolo principal): `adh_acc` / F1 de aderência e **MPR** — precisão e revocação de variedades (*manifold precision and recall*; aula 06 / lab 4; k=5; Kynkäänniemi et al. 2019 via pacote `prdc`) nas mesmas features do FashionCNN.
 
 Desenho estatístico alinhado a [`Plano-Trabalho-Final-IMD3004-202602.md`](Plano-Trabalho-Final-IMD3004-202602.md) §6.
 
@@ -55,7 +55,8 @@ Preparação: `scripts/02b_prepare_fashion.py`.
 | Checkpoint | [`assets/weights/fashion_classifier_frozen.pt`](assets/weights/fashion_classifier_frozen.pt) |
 | Features | `FashionCNN.forward_features` (`proj`, dim 128) |
 | Fréchet ↓ | `frechet_fashion_clf` |
-| Prec. / Rec. | PRDC `nearest_k=5` nas mesmas features |
+| Precisão de variedades ↑ (P) | MPR / fidelidade; `precision_fashion_clf`, `nearest_k=5` |
+| Revocação de variedades ↑ (R) | MPR / cobertura; `recall_fashion_clf`, mesmo k e extrator |
 | Aderência | classe pedida vs predita pelo FashionCNN nas fakes |
 
 ### Famílias na comparação Fashion
@@ -109,7 +110,7 @@ Objetivo: validar correções (flow_ms, DDPM val, prior AE, cGAN projection), or
 
 Números de [`pilot_v2_eval/*/metrics.json`](runs/fashion_mnist/pilot_v2_eval/) (mesma fonte do HTML):
 
-| Família | Fréchet ↓ | adh_acc | Prec.(P) | Rec.(R) |
+| Família | Fréchet ↓ | adh_acc | Precisão de variedades (P) | Revocação de variedades (R) |
 |---|---:|---:|---:|---:|
 | **ddpm_unet** | **9.34** | 0.825 | 0.950 | **0.998** |
 | ae | 12.51 | 0.875 | **0.975** | 0.960 |
@@ -121,11 +122,11 @@ Ordem aproximada (só Frechet): **ddpm_unet ≺ ae ≺ cgan ≺ vae ≪ flow_ms*
 
 Leitura rápida para o revisor:
 
-- **ddpm_unet** — melhor Frechet e recall quase saturado neste eval pequeno.
-- **ae** — forte precision/adh; best cedo (época 5) no piloto.
-- **cgan** — aderência perfeita neste n; recall menor (possível baixa diversidade / modo).
+- **ddpm_unet** — melhor Frechet e revocação de variedades quase saturada neste eval pequeno.
+- **ae** — forte precisão de variedades / adh; best cedo (época 5) no piloto.
+- **cgan** — aderência perfeita neste n; revocação de variedades menor (possível baixa diversidade / modo).
 - **flow_ms** — ainda o pior Frechet/adh após correções de máscara; amostragem cara.
-- Eval com **n_fake=40** vs **6000** reais de val: Fréchet/PRDC são **comparativos internos**, não estimativas estáveis para paper.
+- Eval com **n_fake=40** vs **6000** reais de val: Fréchet e MPR são **comparativos internos**, não estimativas estáveis para paper.
 
 **Artefato visual:** [`runs/fashion_mnist/pilot_v2_eval/index.html`](runs/fashion_mnist/pilot_v2_eval/index.html)
 
