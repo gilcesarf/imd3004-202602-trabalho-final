@@ -1,1 +1,1 @@
-"""Utilidades compartidas."""
+"""Utilidades compartilhadas."""

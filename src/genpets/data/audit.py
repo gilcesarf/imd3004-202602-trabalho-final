@@ -66,7 +66,7 @@ def run_audit(data_root: Path, out_dir: Path) -> dict[str, Any]:
 
     manifest = pd.DataFrame(rows)
 
-    # Duplicados por contenido
+    # Duplicados por conteúdo
     hash_groups = (
         manifest[manifest["sha256"] != ""]
         .groupby("sha256")

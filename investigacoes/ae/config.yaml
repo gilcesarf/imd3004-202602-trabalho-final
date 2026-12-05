@@ -1,4 +1,4 @@
-# Diagnostico AE + prior por raza (solo lectura del resto del repo).
+# Diagnóstico AE + prior por raça (somente leitura do restante do repositório).
 repo_root: ../..
 checkpoint: ../../runs/main/block_00/ae/best.pt
 dataset_dir: ../../data/segmentado_128_v1

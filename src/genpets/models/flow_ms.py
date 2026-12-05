@@ -147,7 +147,7 @@ class ChannelCoupling(nn.Module):
         """Devolve (xa identidade, xb a transformar)."""
         if self.mask_even or self.c_a != self.c_b:
             return x[:, : self.c_a], x[:, self.c_a :]
-        # C par y mask_even=False: transformar la primera mitad
+        # C par e mask_even=False: transformar a primeira metade
         return x[:, self.c_a :], x[:, : self.c_a]
 
     def _merge(self, xa: torch.Tensor, yb: torch.Tensor) -> torch.Tensor:

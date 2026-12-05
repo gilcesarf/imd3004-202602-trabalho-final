@@ -11,9 +11,9 @@ def compose_on_white(rgb: Image.Image, mask: np.ndarray) -> Image.Image:
     arr = np.asarray(rgb, dtype=np.uint8)
     m = mask.astype(bool)
     if m.ndim != 2:
-        raise ValueError("mask debe ser 2D")
+        raise ValueError("mask deve ser 2D")
     if m.shape != arr.shape[:2]:
-        raise ValueError(f"mask {m.shape} != imagen {arr.shape[:2]}")
+        raise ValueError(f"mask {m.shape} != imagem {arr.shape[:2]}")
     out = np.full_like(arr, 255)
     out[m] = arr[m]
     return Image.fromarray(out, mode="RGB")

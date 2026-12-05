@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Genera diagramas de arquitectura con torchview.
+"""Gera diagramas de arquitetura com torchview.
 
-Usa las clases ya existentes (ae, cgan, ddpm_unet, flow_ms, vae).
-No modifica los módulos del paquete. Hiperparámetros = protocolo Fashion 32×32.
+Usa as classes já existentes (ae, cgan, ddpm_unet, flow_ms, vae).
+Não modifica os módulos do pacote. Hiperparâmetros = protocolo Fashion 32×32.
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ from genpets.train.loop import build_model, default_family_extra  # noqa: E402
 FAMILIAS = ("ae", "vae", "cgan", "ddpm_unet", "flow_ms")
 
 
-class TrazaAE(nn.Module):
+class TracoAE(nn.Module):
     def __init__(self, model: ConditionalAE):
         super().__init__()
         self.model = model
@@ -37,7 +37,7 @@ class TrazaAE(nn.Module):
         return recon
 
 
-class TrazaVAE(nn.Module):
+class TracoVAE(nn.Module):
     def __init__(self, model: CondVAE):
         super().__init__()
         self.model = model
@@ -47,7 +47,7 @@ class TrazaVAE(nn.Module):
         return recon
 
 
-class TrazaCGANGenerador(nn.Module):
+class TracoCGANGerador(nn.Module):
     def __init__(self, model: ConditionalCGAN):
         super().__init__()
         self.G = model.G
@@ -56,7 +56,7 @@ class TrazaCGANGenerador(nn.Module):
         return self.G(z, breed_idx)
 
 
-class TrazaCGANDiscriminador(nn.Module):
+class TracoCGANDiscriminador(nn.Module):
     def __init__(self, model: ConditionalCGAN):
         super().__init__()
         self.D = model.D
@@ -65,7 +65,7 @@ class TrazaCGANDiscriminador(nn.Module):
         return self.D(img, breed_idx)
 
 
-class TrazaDDPMUnet(nn.Module):
+class TracoDDPMUnet(nn.Module):
     def __init__(self, model: CondDDPMUnet):
         super().__init__()
         self.unet = model.unet
@@ -76,7 +76,7 @@ class TrazaDDPMUnet(nn.Module):
         return self.unet(x, t, breed_idx)
 
 
-class TrazaFlowMS(nn.Module):
+class TracoFlowMS(nn.Module):
     def __init__(self, model: CondRealNVPMS):
         super().__init__()
         self.model = model
@@ -95,7 +95,7 @@ def _instanciar(familia: str, image_size: int, num_classes: int) -> nn.Module:
     return build_model(familia, image_size=image_size, num_breeds=num_classes, **extra)
 
 
-def _guardar_grafo(
+def _salvar_grafo(
     modelo: nn.Module,
     input_data,
     out_dir: Path,
@@ -132,7 +132,7 @@ def _guardar_grafo(
     return escritos
 
 
-def generar(
+def gerar(
     out_dir: Path,
     image_size: int = 32,
     num_classes: int = 10,
@@ -148,36 +148,36 @@ def generar(
 
     if "ae" in familias:
         model = _instanciar("ae", image_size, num_classes)
-        escritos += _guardar_grafo(
-            TrazaAE(model), (x, breed), out_dir, "ae", depth
+        escritos += _salvar_grafo(
+            TracoAE(model), (x, breed), out_dir, "ae", depth
         )
-        escritos += _guardar_grafo(
-            TrazaAE(model), (x, breed), out_dir, "ae_visao", overview_depth
+        escritos += _salvar_grafo(
+            TracoAE(model), (x, breed), out_dir, "ae_visao", overview_depth
         )
 
     if "vae" in familias:
         model = _instanciar("vae", image_size, num_classes)
-        escritos += _guardar_grafo(
-            TrazaVAE(model), (x, breed), out_dir, "vae", depth
+        escritos += _salvar_grafo(
+            TracoVAE(model), (x, breed), out_dir, "vae", depth
         )
-        escritos += _guardar_grafo(
-            TrazaVAE(model), (x, breed), out_dir, "vae_visao", overview_depth
+        escritos += _salvar_grafo(
+            TracoVAE(model), (x, breed), out_dir, "vae_visao", overview_depth
         )
 
     if "cgan" in familias:
         model = _instanciar("cgan", image_size, num_classes)
         z = torch.zeros(batch, model.z_dim)
-        escritos += _guardar_grafo(
-            TrazaCGANGenerador(model), (z, breed), out_dir, "cgan_gerador", depth
+        escritos += _salvar_grafo(
+            TracoCGANGerador(model), (z, breed), out_dir, "cgan_gerador", depth
         )
-        escritos += _guardar_grafo(
-            TrazaCGANGenerador(model), (z, breed), out_dir, "cgan_gerador_visao", overview_depth
+        escritos += _salvar_grafo(
+            TracoCGANGerador(model), (z, breed), out_dir, "cgan_gerador_visao", overview_depth
         )
-        escritos += _guardar_grafo(
-            TrazaCGANDiscriminador(model), (x, breed), out_dir, "cgan_discriminador", depth
+        escritos += _salvar_grafo(
+            TracoCGANDiscriminador(model), (x, breed), out_dir, "cgan_discriminador", depth
         )
-        escritos += _guardar_grafo(
-            TrazaCGANDiscriminador(model),
+        escritos += _salvar_grafo(
+            TracoCGANDiscriminador(model),
             (x, breed),
             out_dir,
             "cgan_discriminador_visao",
@@ -187,11 +187,11 @@ def generar(
     if "ddpm_unet" in familias:
         model = _instanciar("ddpm_unet", image_size, num_classes)
         t = torch.zeros(batch, dtype=torch.long)
-        escritos += _guardar_grafo(
-            TrazaDDPMUnet(model), (x, t, breed), out_dir, "ddpm_unet", depth
+        escritos += _salvar_grafo(
+            TracoDDPMUnet(model), (x, t, breed), out_dir, "ddpm_unet", depth
         )
-        escritos += _guardar_grafo(
-            TrazaDDPMUnet(model), (x, t, breed), out_dir, "ddpm_unet_visao", overview_depth
+        escritos += _salvar_grafo(
+            TracoDDPMUnet(model), (x, t, breed), out_dir, "ddpm_unet_visao", overview_depth
         )
 
     if "flow_ms" in familias:
@@ -201,11 +201,11 @@ def generar(
             x_logit, _ = images_to_logit(x, alpha=model.logit_alpha, dequantize=False)
             model._forward_flow(x_logit, breed)
         model.eval()
-        escritos += _guardar_grafo(
-            TrazaFlowMS(model), (x, breed), out_dir, "flow_ms", depth
+        escritos += _salvar_grafo(
+            TracoFlowMS(model), (x, breed), out_dir, "flow_ms", depth
         )
-        escritos += _guardar_grafo(
-            TrazaFlowMS(model), (x, breed), out_dir, "flow_ms_visao", overview_depth
+        escritos += _salvar_grafo(
+            TracoFlowMS(model), (x, breed), out_dir, "flow_ms_visao", overview_depth
         )
 
     return escritos
@@ -213,12 +213,12 @@ def generar(
 
 def main() -> None:
     p = argparse.ArgumentParser(
-        description="Diagramas torchview de ae, vae, cgan, ddpm_unet y flow_ms"
+        description="Diagramas torchview de ae, vae, cgan, ddpm_unet e flow_ms"
     )
     p.add_argument(
         "--out",
         default=str(REPO / "diagramas" / "arquiteturas"),
-        help="Directorio de salida (por defecto: diagramas/arquiteturas)",
+        help="Diretório de saída (padrão: diagramas/arquiteturas)",
     )
     p.add_argument("--image-size", type=int, default=32)
     p.add_argument("--num-classes", type=int, default=10)
@@ -226,13 +226,13 @@ def main() -> None:
         "--depth",
         type=int,
         default=4,
-        help="Profundidad máxima del grafo detallado",
+        help="Profundidade máxima do grafo detalhado",
     )
     p.add_argument(
         "--overview-depth",
         type=int,
         default=2,
-        help="Profundidad del diagrama de visión general (*_visao)",
+        help="Profundidade do diagrama de visão geral (*_visao)",
     )
     p.add_argument(
         "--families",
@@ -241,11 +241,11 @@ def main() -> None:
     )
     args = p.parse_args()
     familias = tuple(f.strip() for f in args.families.split(",") if f.strip())
-    desconocidas = [f for f in familias if f not in FAMILIAS]
-    if desconocidas:
-        raise SystemExit(f"familias no soportadas: {desconocidas}")
+    desconhecidas = [f for f in familias if f not in FAMILIAS]
+    if desconhecidas:
+        raise SystemExit(f"famílias não suportadas: {desconhecidas}")
 
-    escritos = generar(
+    escritos = gerar(
         Path(args.out),
         image_size=args.image_size,
         num_classes=args.num_classes,
@@ -254,7 +254,7 @@ def main() -> None:
         familias=familias,
     )
     for path in escritos:
-        print(f"guardado {path}")
+        print(f"salvo {path}")
 
 
 if __name__ == "__main__":

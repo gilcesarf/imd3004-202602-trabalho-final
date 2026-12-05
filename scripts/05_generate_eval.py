@@ -69,7 +69,7 @@ def save_recon_grids(
     from genpets.data.dataset import build_dataset
 
     ds = build_dataset(dataset_dir, "val", eligible_only=True)
-    # Agrupar indices por clase
+    # Agrupar índices por classe
     by_class: dict[int, list[int]] = {i: [] for i in range(len(class_names))}
     for i in range(len(ds)):
         item = ds[i]

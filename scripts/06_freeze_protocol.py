@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Etapa 6: congela experiment.yaml (pets) o experiment_fashion.yaml."""
+"""Etapa 6: congela experiment.yaml (pets) ou experiment_fashion.yaml."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--pilot-dir", default=None)
     p.add_argument("--dataset", default=None)
-    p.add_argument("--out", default=None, help="Ruta YAML de salida")
+    p.add_argument("--out", default=None, help="Caminho YAML de saída")
     p.add_argument("--blocks", type=int, default=5)
     p.add_argument("--min-complete-blocks", type=int, default=5)
     p.add_argument("--n-per-breed", type=int, default=20)
@@ -149,10 +149,10 @@ def main() -> None:
     if not fashion:
         note = configs_dir() / "TEST_RESERVED.md"
         note.write_text(
-            "# Reserva do conjunto de test\n\n"
-            "La auditoria y preparacion de archivos de test estan permitidas.\n"
-            "As métricas de desempenho em test (classificador e geradores) só se\n"
-            "calculam na etapa 8, após congelar este protocolo e os modelos.\n",
+            "# Reserva do conjunto de teste\n\n"
+            "A auditoria e a preparação dos arquivos de teste estão permitidas.\n"
+            "As métricas de desempenho em teste (classificador e geradores) só são\n"
+            "calculadas na etapa 8, depois de congelar este protocolo e os modelos.\n",
             encoding="utf-8",
         )
     else:

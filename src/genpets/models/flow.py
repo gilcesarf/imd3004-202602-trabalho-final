@@ -37,7 +37,7 @@ class AffineCoupling(nn.Module):
         self.mask_even = mask_even
         c_a = (channels + 1) // 2 if mask_even else channels // 2
         c_b = channels - c_a
-        # transformamos la segunda mitad condicionada por la primera
+        # transformamos a segunda metade condicionada pela primeira
         self.cond = Conditioner(c_a, c_b, breed_dim)
         self.c_a = c_a
 

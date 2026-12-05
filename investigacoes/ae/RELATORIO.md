@@ -26,7 +26,7 @@ Configuração: [`config.yaml`](config.yaml) · seleção: [`selection_ids.json`
 | Device do treino | MPS | confirmado (`summary.json`) |
 | Dataset | `data/segmentado_128_v1` | confirmado |
 | Raças | `BREED_NAMES` em `genpets.data.dataset` (10) | confirmado |
-| Entrada | RGB/`255` → **[-1, 1]**; resize bilineal só se ≠128 | confirmado (`SegmentedPetDataset`) |
+| Entrada | RGB/`255` → **[-1, 1]**; resize bilinear só se ≠128 | confirmado (`SegmentedPetDataset`) |
 | Saída do decoder | `Tanh` → [-1, 1]; display `(x+1)/2` clamp (sem min–max por imagem) | confirmado |
 | Prior | buffers `prior_mean` / `prior_std` por raça; `prior_fitted: true` | confirmado |
 | Stats do prior | ‖mean‖̄≈3,30 · std̄≈9,97 (min≈6,57 max≈15,07) | confirmado |

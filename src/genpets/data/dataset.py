@@ -55,7 +55,7 @@ def resolve_dataset_id(dataset_dir: str | Path) -> str:
     cfg = load_dataset_config(dataset_dir)
     if cfg.get("dataset_id"):
         return str(cfg["dataset_id"])
-    # Heuristica: pets segmentados no declaran dataset_id
+        # Heurística: pets segmentados não declaram dataset_id
     return "pets"
 
 
@@ -131,7 +131,7 @@ class FashionMNISTDataset(Dataset):
         self.class_names = resolve_class_names(self.dataset_dir)
         self.class_to_idx = {c: i for i, c in enumerate(self.class_names)}
         man = pd.read_csv(self.dataset_dir / "manifest.csv")
-        # Columna de clase: "breed" (compat) o "class"
+        # Coluna de classe: "breed" (compat) ou "class"
         class_col = "breed" if "breed" in man.columns else "class"
         man = man[man["split"] == split].copy()
         if eligible_only and "eligible" in man.columns:
@@ -180,11 +180,11 @@ def tensor_to_rgb_uint8(
     *,
     value_range: str = "minus_one_one",
 ) -> np.ndarray:
-    """Convierte tensor CHW a HxWx3 uint8.
+    """Converte tensor CHW para HxWx3 uint8.
 
     value_range:
-      - ``minus_one_one``: entrada en [-1,1] (protocolo Fashion / generadores).
-      - ``zero_one``: entrada ya en [0,1].
+      - ``minus_one_one``: entrada em [-1,1] (protocolo Fashion / geradores).
+      - ``zero_one``: entrada já em [0,1].
     Não inferir a escala com ``min()`` do tensor.
     """
     x = t.detach().cpu().float()

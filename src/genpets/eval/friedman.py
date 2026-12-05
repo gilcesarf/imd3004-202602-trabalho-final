@@ -10,7 +10,7 @@ from scipy.stats import friedmanchisquare, rankdata
 
 
 def friedman_test(matrix: np.ndarray) -> dict:
-    """matrix: shape (n_blocks, n_models), menor es mejor (FID)."""
+    """matrix: shape (n_blocks, n_models), menor é melhor (FID)."""
     cols = [matrix[:, j] for j in range(matrix.shape[1])]
     stat, p = friedmanchisquare(*cols)
     # ranks within each block (average ties); lower FID -> better -> rank 1

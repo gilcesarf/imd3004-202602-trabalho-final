@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Exporta ae, vae, cgan, ddpm_unet y flow_ms a ONNX para abrirlos en Netron.
+"""Exporta ae, vae, cgan, ddpm_unet e flow_ms para ONNX, para abrir no Netron.
 
-Usa las clases existentes. No modifica los módulos del paquete.
-Hiperparámetros = protocolo Fashion 32×32. Pesos aleatorios: el grafo no depende
-del checkpoint.
+Usa as classes existentes. Não modifica os módulos do pacote.
+Hiperparâmetros = protocolo Fashion 32×32. Pesos aleatórios: o grafo não depende
+do checkpoint.
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ class ExportVAE(nn.Module):
         return self.model(x, breed_idx)
 
 
-class ExportCGANGenerador(nn.Module):
+class ExportCGANGerador(nn.Module):
     def __init__(self, model: ConditionalCGAN):
         super().__init__()
         self.G = model.G
@@ -142,8 +142,8 @@ def exportar(
                 model,
                 (x, breed),
                 out_dir / "ae.onnx",
-                ["imagen", "clase"],
-                ["reconstruccion", "z"],
+                ["imagem", "classe"],
+                ["reconstrucao", "z"],
                 opset,
             )
         )
@@ -155,8 +155,8 @@ def exportar(
                 model,
                 (x, breed),
                 out_dir / "vae.onnx",
-                ["imagen", "clase"],
-                ["reconstruccion", "mu", "logvar"],
+                ["imagem", "classe"],
+                ["reconstrucao", "mu", "logvar"],
                 opset,
             )
         )
@@ -166,11 +166,11 @@ def exportar(
         z = torch.zeros(batch, cgan.z_dim)
         escritos.append(
             _exportar(
-                ExportCGANGenerador(cgan),
+                ExportCGANGerador(cgan),
                 (z, breed),
                 out_dir / "cgan_gerador.onnx",
-                ["z", "clase"],
-                ["imagen"],
+                ["z", "classe"],
+                ["imagem"],
                 opset,
             )
         )
@@ -179,7 +179,7 @@ def exportar(
                 ExportCGANDiscriminador(cgan),
                 (x, breed),
                 out_dir / "cgan_discriminador.onnx",
-                ["imagen", "clase"],
+                ["imagem", "classe"],
                 ["logit"],
                 opset,
             )
@@ -193,8 +193,8 @@ def exportar(
                 model,
                 (x, t, breed),
                 out_dir / "ddpm_unet.onnx",
-                ["imagen_ruidosa", "timestep", "clase"],
-                ["ruido_predicho"],
+                ["imagem_ruidosa", "timestep", "classe"],
+                ["ruido_predito"],
                 opset,
             )
         )
@@ -211,8 +211,8 @@ def exportar(
                 ExportFlowMS(flow),
                 (x, breed),
                 out_dir / "flow_ms.onnx",
-                ["imagen", "clase"],
-                ["z", "logdet_flujo", "logdet_logit"],
+                ["imagem", "classe"],
+                ["z", "logdet_fluxo", "logdet_logit"],
                 opset,
             )
         )
@@ -222,12 +222,12 @@ def exportar(
 
 def main() -> None:
     p = argparse.ArgumentParser(
-        description="Exporta ae, vae, cgan, ddpm_unet y flow_ms a ONNX (Netron)"
+        description="Exporta ae, vae, cgan, ddpm_unet e flow_ms para ONNX (Netron)"
     )
     p.add_argument(
         "--out",
         default=str(REPO / "diagramas" / "onnx"),
-        help="Directorio de salida (por defecto: diagramas/onnx)",
+        help="Diretório de saída (padrão: diagramas/onnx)",
     )
     p.add_argument("--image-size", type=int, default=32)
     p.add_argument("--num-classes", type=int, default=10)
@@ -239,9 +239,9 @@ def main() -> None:
     )
     args = p.parse_args()
     familias = tuple(f.strip() for f in args.families.split(",") if f.strip())
-    desconocidas = [f for f in familias if f not in FAMILIAS]
-    if desconocidas:
-        raise SystemExit(f"familias no soportadas: {desconocidas}")
+    desconhecidas = [f for f in familias if f not in FAMILIAS]
+    if desconhecidas:
+        raise SystemExit(f"famílias não suportadas: {desconhecidas}")
 
     escritos = exportar(
         Path(args.out),
@@ -251,7 +251,7 @@ def main() -> None:
         familias=familias,
     )
     for path in escritos:
-        print(f"guardado {path}")
+        print(f"salvo {path}")
 
 
 if __name__ == "__main__":

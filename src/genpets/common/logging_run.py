@@ -1,4 +1,4 @@
-"""Manifesto de ejecucion y utilidades de logging."""
+"""Manifesto de execução e utilidades de logging."""
 
 from __future__ import annotations
 

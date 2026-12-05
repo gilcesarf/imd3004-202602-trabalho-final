@@ -16,7 +16,7 @@ class CGANGenerator(nn.Module):
     def __init__(self, num_breeds: int = 10, z_dim: int = 64, embed_dim: int = 32, img_size: int = 128):
         super().__init__()
         if img_size % 16 != 0:
-            raise ValueError("img_size debe ser divisible por 16")
+            raise ValueError("img_size deve ser divisível por 16")
         self.z_dim = z_dim
         self.spatial = img_size // 16
         self.embed = nn.Embedding(num_breeds, embed_dim)
@@ -53,7 +53,7 @@ class CGANDiscriminator(nn.Module):
     def __init__(self, num_breeds: int = 10, embed_dim: int = 32, img_size: int = 128):
         super().__init__()
         if img_size % 16 != 0:
-            raise ValueError("img_size debe ser divisible por 16")
+            raise ValueError("img_size deve ser divisível por 16")
         spatial = img_size // 16
         feat_dim = 256 * spatial * spatial
         self.embed_dim = embed_dim

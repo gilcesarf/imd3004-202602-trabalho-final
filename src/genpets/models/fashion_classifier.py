@@ -17,7 +17,7 @@ from tqdm import tqdm
 
 
 class FashionCNN(nn.Module):
-    """CNN 32x32x3 -> logits 10; features = vector previo al head."""
+    """CNN 32x32x3 -> logits 10; features = vetor anterior à cabeça."""
 
     def __init__(self, num_classes: int = 10, feature_dim: int = 128):
         super().__init__()
@@ -49,7 +49,7 @@ class FashionCNN(nn.Module):
 
 
 def uint8_to_tensor_batch(images_nhwc: np.ndarray) -> torch.Tensor:
-    """NHWC uint8 RGB -> NCHW float [-1,1] (mismo preprocess que el dataset)."""
+    """NHWC uint8 RGB -> NCHW float [-1,1] (mesmo preprocessamento do dataset)."""
     x = torch.from_numpy(images_nhwc.astype(np.float32) / 255.0)
     x = x.permute(0, 3, 1, 2) * 2.0 - 1.0
     return x
@@ -90,7 +90,7 @@ class FashionFeatureExtractor(nn.Module):
             )
         for i in indices:
             chunk = images_nhwc[i : i + batch]
-            # resize a 32 si hace falta
+            # redimensiona para 32 se necessário
             resized = []
             for im in chunk:
                 if im.shape[0] != 32 or im.shape[1] != 32:

@@ -49,7 +49,7 @@ def make_loaders(dataset_dir: Path, batch_size: int, num_workers: int = 0, image
 
 
 def _progress(loader: Iterable, *, desc: str, leave: bool = True) -> Iterable:
-    """Barra tqdm sobre batches (treino/validacao)."""
+    """Barra tqdm sobre batches (treino/validação)."""
     return tqdm(loader, desc=desc, leave=leave, dynamic_ncols=True)
 
 

@@ -1,5 +1,5 @@
-# Ablacion: fondo original (A) vs fondo blanco (B), memorizacion 16 imagenes.
-# Solo escribe dentro de investigacoes/ae/ablacao_segmentacao_16/
+# Ablação: fundo original (A) vs fundo branco (B), memorização 16 imagens.
+# Só escreve em investigacoes/ae/ablacao_segmentacao_16/
 
 repo_root: ../../..
 dataset_dir: ../../../data/segmentado_128_v1

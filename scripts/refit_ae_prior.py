@@ -68,7 +68,7 @@ def main() -> None:
     )
     if identical:
         print(
-            "aviso: best.pt y last.pt son identicos (probable overwrite previo); "
+            "aviso: best.pt e last.pt são idênticos (provável sobrescrita anterior); "
             "só se reajusta o prior sobre esses pesos."
         )
 

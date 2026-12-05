@@ -31,7 +31,7 @@ def main() -> None:
         limit=args.limit,
         device=args.device,
     )
-    print(f"elegibles={int(df['eligible'].sum())}/{len(df)} -> {out}")
+    print(f"elegiveis={int(df['eligible'].sum())}/{len(df)} -> {out}")
 
 
 if __name__ == "__main__":

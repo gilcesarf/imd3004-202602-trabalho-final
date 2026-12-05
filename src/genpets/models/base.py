@@ -1,4 +1,4 @@
-"""Interfaz comun de generadores condicionales."""
+"""Interface comum dos geradores condicionais."""
 
 from __future__ import annotations
 

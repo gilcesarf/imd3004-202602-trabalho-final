@@ -1,4 +1,4 @@
-"""Fijacion de semillas."""
+"""Fixação de sementes."""
 
 from __future__ import annotations
 

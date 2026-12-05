@@ -1,4 +1,4 @@
-"""Utilidades de imagen RGB (orientacion EXIF, conversion)."""
+"""Utilidades de imagem RGB (orientação EXIF, conversão)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from PIL import Image, ImageOps
 
 
 def load_rgb(path: str | Path) -> Image.Image:
-    """Carga una imagen, corrige orientacion EXIF y convierte a RGB."""
+    """Carrega uma imagem, corrige a orientação EXIF e converte para RGB."""
     img = Image.open(path)
     img = ImageOps.exif_transpose(img)
     return img.convert("RGB")

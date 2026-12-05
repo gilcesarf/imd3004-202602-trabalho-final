@@ -37,7 +37,7 @@ N_SAMPLES = 4  # primeiros indices gerados da grid oficial
 
 
 def extract_cells(grid_path: Path, n_expected: int = 5) -> list[np.ndarray | None]:
-    """Recorta celulas de uma grid matplotlib (1 fila, n_expected cols)."""
+    """Recorta células de uma grid matplotlib (1 linha, n_expected colunas)."""
     if not grid_path.exists():
         return [None] * n_expected
     im = np.asarray(Image.open(grid_path).convert("RGB"))
@@ -48,14 +48,14 @@ def extract_cells(grid_path: Path, n_expected: int = 5) -> list[np.ndarray | Non
     cs = np.where(col_has)[0]
     if len(rs) == 0 or len(cs) == 0:
         return [None] * n_expected
-    # descartar franja superior del titulo (primeros ~18% del contenido vertical)
+    # descartar a faixa superior do título (primeiros ~18% do conteúdo vertical)
     y0, y1 = rs[0], rs[-1] + 1
     x0, x1 = cs[0], cs[-1] + 1
     content = im[y0:y1, x0:x1]
-    # si hay banda blanca bajo el titulo, recortar filas casi blancas al inicio
+    # se houver faixa branca sob o título, recortar linhas quase brancas no início
     crow = content.mean(axis=(1, 2))
-    # filas con contenido de imagen (no solo titulo/blanco)
-    # heuristica: saltar filas muy claras al inicio
+    # linhas com conteúdo de imagem (não só título/branco)
+    # heurística: pular linhas muito claras no início
     start = 0
     for i, v in enumerate(crow):
         if v < 245:
@@ -67,7 +67,7 @@ def extract_cells(grid_path: Path, n_expected: int = 5) -> list[np.ndarray | Non
     cells = []
     for i in range(n_expected):
         cell = content[:, i * cw : (i + 1) * cw]
-        # recorte interno leve de padding blanco
+        # recorte interno leve do padding branco
         g = cell.mean(axis=2)
         rr = np.where((g < 252).any(axis=1))[0]
         cc = np.where((g < 252).any(axis=0))[0]
@@ -98,7 +98,7 @@ def main() -> None:
         for mi, model in enumerate(MODELS):
             src = EVAL / BLOCK / model / f"grid_{breed}.png"
             cells = extract_cells(src)
-            # indices 1..4 = primeras 4 generadas (indice 0 = real de referencia)
+            # índices 1..4 = primeiras 4 geradas (índice 0 = real de referência)
             gens = cells[1 : 1 + N_SAMPLES]
             while len(gens) < N_SAMPLES:
                 gens.append(None)

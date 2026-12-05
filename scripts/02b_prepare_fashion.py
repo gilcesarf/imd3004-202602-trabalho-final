@@ -12,8 +12,8 @@ from genpets.data.fashion import build_fashion_prepared
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--raw-root", default=None, help="Raiz raw (default: data/fashion_mnist_raw)")
-    p.add_argument("--out", default=None, help="Salida preparada (default: data/fashion_mnist_v1)")
+    p.add_argument("--raw-root", default=None, help="Raiz bruta (padrão: data/fashion_mnist_raw)")
+    p.add_argument("--out", default=None, help="Saída preparada (padrão: data/fashion_mnist_v1)")
     p.add_argument("--val-fraction", type=float, default=0.1)
     p.add_argument("--seed", type=int, default=2026)
     p.add_argument("--no-download", action="store_true")

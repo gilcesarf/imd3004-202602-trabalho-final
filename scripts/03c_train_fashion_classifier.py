@@ -45,7 +45,7 @@ def main() -> None:
 
     dataset = Path(args.dataset or data_dir() / "fashion_mnist_v1")
     if not is_fashion_dataset(dataset):
-        raise SystemExit(f"dataset no es fashion_mnist: {dataset}")
+        raise SystemExit(f"dataset não é fashion_mnist: {dataset}")
 
     set_seed(args.seed)
     device = resolve_device(args.device)

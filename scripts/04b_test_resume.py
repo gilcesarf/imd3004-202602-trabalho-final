@@ -42,7 +42,7 @@ def main() -> None:
     cont = base / "continuous"
     part = base / "interrupted"
 
-    # continuo
+        # contínuo
     s1 = train_family(
         args.family,
         dataset,
@@ -55,7 +55,7 @@ def main() -> None:
     )
     h1 = pd.read_csv(cont / "history.csv")
 
-    # parcial: epochs-1 luego resume al total
+        # parcial: epochs-1 e depois retoma até o total
     s2a = train_family(
         args.family,
         dataset,

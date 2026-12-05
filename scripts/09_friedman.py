@@ -28,11 +28,11 @@ def main() -> None:
         default=None,
         help="Coluna métrica (default: frechet_internal ou frechet_fashion_clf)",
     )
-    p.add_argument("--out", default=None, help="Directorio de salida stats")
+    p.add_argument("--out", default=None, help="Diretório de saída das estatísticas")
     p.add_argument(
         "--expect-protocol-id",
         default=None,
-        help="Si se pasa, exige protocol_id compatible en matrix_status.json",
+        help="Se informado, exige protocol_id compatível em matrix_status.json",
     )
     p.add_argument(
         "--matrix-status",

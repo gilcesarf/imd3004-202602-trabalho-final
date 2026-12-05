@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Ablacion A (fondo original) vs B (fondo blanco) — memorizacion 16 IDs.
+"""Ablação A (fundo original) vs B (fundo branco) — memorização 16 IDs.
 
-Escribe solo en investigacoes/ae/ablacao_segmentacao_16/.
+Escreve só em investigacoes/ae/ablacao_segmentacao_16/.
 """
 
 from __future__ import annotations
@@ -75,7 +75,7 @@ def select_ids_with_pairs(
     min_frac: float,
     min_lb_frac: float,
 ) -> tuple[pd.DataFrame, dict]:
-    """Selecciona 16 IDs con mascara preservada (fraccion letterbox >= min_lb_frac)."""
+    """Seleciona 16 IDs com máscara preservada (fração letterbox >= min_lb_frac)."""
     rng = np.random.default_rng(seed)
     pool = candidate_pool(man, min_frac)
     picked_rows: list[pd.Series] = []
@@ -88,7 +88,7 @@ def select_ids_with_pairs(
         p = build_pair(row, originals_root, dataset_dir, image_size)
         if p["animal_frac"] < min_lb_frac:
             return False
-        # huecos grandes en FG: muchas blancas dentro de bbox de mascara en B
+        # buracos grandes no FG: muitos pixels brancos dentro da bbox da máscara em B
         b = np.asarray(p["arm_b"])
         m = p["mask"]
         if m.any():
@@ -100,10 +100,10 @@ def select_ids_with_pairs(
         used.add(row["id"])
         return True
 
-    # 1) una por raza
+    # 1) uma por raça
     for breed in BREED_NAMES:
         sub = pool[pool["breed"] == breed]
-        # alternar ok primero, luego fallback
+        # alternar ok primeiro, depois fallback
         ordered = pd.concat(
             [
                 sub[sub["seg_status"] == "ok"],
@@ -114,7 +114,7 @@ def select_ids_with_pairs(
             if try_add(row):
                 break
 
-    # 2) completar a 16: preferir fallback si faltan, luego balance especie
+    # 2) completar até 16: preferir fallback se faltarem, depois equilibrar espécie
     def need() -> int:
         return 16 - len(picked_rows)
 
@@ -146,12 +146,12 @@ def select_ids_with_pairs(
         try_add(row)
 
     if len(picked_rows) < 16:
-        raise RuntimeError(f"Solo {len(picked_rows)} IDs con mascara preservada")
+        raise RuntimeError(f"Só {len(picked_rows)} IDs com máscara preservada")
 
     df = pd.DataFrame(picked_rows).head(16)
-    # orden fijo determinista
+    # ordem fixa determinística
     df = df.sort_values(["breed", "id"]).reset_index(drop=True)
-    # reordenar pairs dict keys order follows df
+    # reordenar as chaves de pairs na ordem do df
     pairs = {i: pairs[i] for i in df["id"].tolist()}
     _ = rng
     return df, pairs
@@ -164,14 +164,14 @@ def build_pair(
     dataset_dir: Path,
     image_size: int,
 ) -> dict:
-    """Construye A, B y mascara con la misma geometria letterbox."""
+    """Constrói A, B e máscara com a mesma geometria letterbox."""
     from genpets.data.segment import load_trimap
     from genpets.common.paths import assets_dir
 
     rgb = Image.open(originals_root / row["image_path"]).convert("RGB")
     stem = Path(row["image_path"]).stem
 
-    # mascara nativa: preferir la que corresponde a mask_source
+    # máscara nativa: preferir a que corresponde a mask_source
     mask_native = None
     if row["mask_source"] == "trimap_fallback":
         tp = assets_dir() / "trimaps" / f"{stem}.png"
@@ -186,8 +186,8 @@ def build_pair(
                     )
                     > 127
                 )
-    # si deeplab o trimap no disponible: usar mascara letterbox del dataset
-    # y construir B desde el compuesto guardado; A via letterbox del original.
+    # se deeplab ou trimap não estiver disponível: usar máscara letterbox do dataset
+    # e construir B a partir do composto salvo; A via letterbox do original.
     composed_disk = Image.open(dataset_dir / row["out_image"]).convert("RGB")
     mask_disk = np.asarray(Image.open(dataset_dir / row["out_mask"]).convert("L")) > 127
 
@@ -197,17 +197,17 @@ def build_pair(
         mask_lb = letterbox_mask(mask_native, image_size)
         rebuild = "native_mask+letterbox"
     else:
-        # deeplab: no re-ejecutamos segmentador; usamos letterbox del original + compuesto disco
+        # deeplab: não reexecutamos o segmentador; usamos letterbox do original + composto em disco
         arm_a = letterbox_white(rgb, image_size)
         arm_b = composed_disk.resize((image_size, image_size), Image.Resampling.BILINEAR) if composed_disk.size != (image_size, image_size) else composed_disk
-        # compuesto ya es letterbox 128
+        # o composto já é letterbox 128
         arm_b = composed_disk if composed_disk.size == (image_size, image_size) else arm_b
         mask_lb = mask_disk
         rebuild = "letterbox_original + composed_disk"
 
     a_np = np.asarray(arm_a, dtype=np.uint8)
     b_np = np.asarray(arm_b, dtype=np.uint8)
-    # correspondencia FG
+    # correspondência FG
     if mask_lb.any():
         fg_mae = float(np.abs(a_np[mask_lb].astype(np.float32) - b_np[mask_lb].astype(np.float32)).mean() / 255.0)
     else:
@@ -232,9 +232,9 @@ def save_pretrain_grid(ids_df: pd.DataFrame, pairs: dict, out_path: Path) -> Non
     fig, axes = plt.subplots(n, 3, figsize=(9, 2.1 * n))
     if n == 1:
         axes = np.expand_dims(axes, 0)
-    axes[0, 0].set_title("A fondo original")
-    axes[0, 1].set_title("B fondo blanco")
-    axes[0, 2].set_title("A + mascara")
+    axes[0, 0].set_title("A fundo original")
+    axes[0, 1].set_title("B fundo branco")
+    axes[0, 2].set_title("A + máscara")
     for i, row in ids_df.iterrows():
         p = pairs[row["id"]]
         a = np.asarray(p["arm_a"])
@@ -252,7 +252,7 @@ def save_pretrain_grid(ids_df: pd.DataFrame, pairs: dict, out_path: Path) -> Non
             labelpad=32,
             va="center",
         )
-    fig.suptitle("Pre-entrenamiento: 16 duplas A/B (mismo encuadre)")
+    fig.suptitle("Pré-treino: 16 duplas A/B (mesmo enquadramento)")
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=120)
@@ -319,7 +319,7 @@ def save_recon_grid(
             axes[i, j].axis("off")
         rid = ids_df.iloc[i]["id"]
         axes[i, 0].set_ylabel(rid[:8], fontsize=7, rotation=0, labelpad=28, va="center")
-    fig.suptitle(f"Paso {step}: A (fondo original) vs B (fondo blanco)")
+    fig.suptitle(f"Passo {step}: A (fundo original) vs B (fundo branco)")
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=130)
@@ -380,7 +380,7 @@ def main() -> None:
     assert set(ids_df["species"]) >= {"cat", "dog"}
     assert set(ids_df["seg_status"]) >= {"ok", "fallback"}
 
-    # limpiar y guardar pares
+    # limpar e salvar pares
     for d in (data_dir / "A", data_dir / "B", data_dir / "masks"):
         for f in d.glob("*.png"):
             f.unlink()
@@ -409,13 +409,13 @@ def main() -> None:
             }
         )
         assert p["animal_pixels"] > 0
-        # misma posicion/conteo: mascara unica para A y B
+        # mesma posição/contagem: máscara única para A e B
         assert p["animal_pixels"] == int(p["mask"].sum())
 
     ids_csv = HERE / "ids_seleccionados.csv"
     pd.DataFrame(meta_rows).to_csv(ids_csv, index=False)
     ids_df.to_csv(HERE / "ids_raw_manifest.csv", index=False)
-    log(f"IDs guardados en {ids_csv}")
+    log(f"IDs salvos em {ids_csv}")
     log("animal_pixels=" + str(pd.DataFrame(meta_rows)["animal_pixels"].tolist()))
     log(
         "animal_frac_lb min="
@@ -428,7 +428,7 @@ def main() -> None:
 
     save_pretrain_grid(ids_df, pairs, out / "grids" / "pretrain_pares_AB.png")
 
-    # --- entrenamiento pareado ---
+    # --- treino pareado ---
     set_seed(train_seed)
     base = ConditionalAE(num_breeds=10, latent_dim=latent_dim, image_size=image_size)
     init_state = copy.deepcopy(base.state_dict())
@@ -440,7 +440,7 @@ def main() -> None:
         m = ConditionalAE(num_breeds=10, latent_dim=latent_dim, image_size=image_size)
         m.load_state_dict(copy.deepcopy(init_state))
         m.to(device)
-        opt = torch.optim.Adam(m.parameters(), lr=lr)  # igual que loop.py AE
+        opt = torch.optim.Adam(m.parameters(), lr=lr)  # igual ao loop.py AE
         models[arm] = m
         opts[arm] = opt
 
@@ -505,7 +505,7 @@ def main() -> None:
 
     run_eval(0)
 
-    # training loop: cada step = 1 batch de 16 (orden fijo)
+    # laço de treino: cada step = 1 batch de 16 (ordem fixa)
     loss_log = []
     for step in range(1, total_steps + 1):
         for arm, x in (("A", x_a), ("B", x_b)):
@@ -531,7 +531,7 @@ def main() -> None:
     per_df.to_csv(out / "metrics_per_image_step.csv", index=False)
     pd.DataFrame(loss_log).to_csv(out / "train_loss.csv", index=False)
 
-    # resumen final 4400
+    # resumo final 4400
     final = per_df[per_df["step"] == total_steps].copy()
     summary = {
         "n": int(len(final)),
@@ -550,11 +550,11 @@ def main() -> None:
 
     # curvas
     fig, ax = plt.subplots(figsize=(7, 4))
-    ax.plot(metrics_df["step"], metrics_df["mae_animal_A"], "o-", label="A fondo original")
-    ax.plot(metrics_df["step"], metrics_df["mae_animal_B"], "s-", label="B fondo blanco")
-    ax.set_xlabel("Paso (updates)")
+    ax.plot(metrics_df["step"], metrics_df["mae_animal_A"], "o-", label="A fundo original")
+    ax.plot(metrics_df["step"], metrics_df["mae_animal_B"], "s-", label="B fundo branco")
+    ax.set_xlabel("Passo (updates)")
     ax.set_ylabel("MAE animal (RGB [0,1])")
-    ax.set_title("Memorizacion 16 imgs: MAE no animal")
+    ax.set_title("Memorização 16 imgs: MAE no animal")
     ax.legend()
     ax.grid(True, alpha=0.3)
     fig.tight_layout()
@@ -564,9 +564,9 @@ def main() -> None:
     fig, ax = plt.subplots(figsize=(7, 4))
     ax.plot(metrics_df["step"], metrics_df["delta_animal_mean"], "D-", color="C2")
     ax.axhline(0, color="k", ls="--", lw=1)
-    ax.set_xlabel("Paso")
+    ax.set_xlabel("Passo")
     ax.set_ylabel("delta_animal = MAE_B - MAE_A")
-    ax.set_title("Negativo favorece segmentacion (B)")
+    ax.set_title("Negativo favorece a segmentação (B)")
     ax.grid(True, alpha=0.3)
     fig.tight_layout()
     fig.savefig(out / "curves" / "delta_animal_por_paso.png", dpi=130)

@@ -1,5 +1,5 @@
-# Reserva del conjunto de test
+# Reserva do conjunto de teste
 
-La auditoria y preparacion de archivos de test estan permitidas.
-Las metricas de desempeno en test (clasificador y generadores) solo se
-calculan en la etapa 8, tras congelar este protocolo y los modelos.
+A auditoria e a preparação dos arquivos de teste estão permitidas.
+As métricas de desempenho em teste (classificador e geradores) só são
+calculadas na etapa 8, depois de congelar este protocolo e os modelos.

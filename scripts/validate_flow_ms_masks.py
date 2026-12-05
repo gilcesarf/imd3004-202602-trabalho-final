@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Valida mascaras de acoplamento do CondRealNVPMS.
+"""Valida máscaras de acoplamento do CondRealNVPMS.
 
-Comprueba:
-1) paridad correcta en CouplingStack (cb y ch alternan mitades);
+Verifica:
+1) paridade correta em CouplingStack (cb e ch alternam as metades);
 2) cobertura: nenhuma coordenada vai ao latente sem passar por algum acoplamento s/t;
-3) invertibilidad: reverse(forward(x)) ~ x en logit y logdet se cancelan.
+3) invertibilidade: reverse(forward(x)) ~ x no espaço logit e os logdets se cancelam.
 """
 
 from __future__ import annotations
@@ -79,7 +79,7 @@ def assert_stack_parity(stack: CouplingStack, label: str) -> dict:
         "ch_alternates": ok_ch,
     }
     if not (ok_cb and ok_ch):
-        raise AssertionError(f"paridad fallida en {label}: {info}")
+        raise AssertionError(f"paridade falhou em {label}: {info}")
     return info
 
 
@@ -157,7 +157,7 @@ def check_invertibility(
         "ok": err < tol and ld_sum < tol * 10,
     }
     if not report["ok"]:
-        raise AssertionError(f"invertibilidad fallida: {report}")
+        raise AssertionError(f"invertibilidade falhou: {report}")
     return report
 
 
@@ -165,7 +165,7 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--image-size", type=int, default=32)
     p.add_argument("--device", default="cpu")
-    p.add_argument("--out", default=None, help="JSON de informe (opcional)")
+    p.add_argument("--out", default=None, help="JSON de relatório (opcional)")
     args = p.parse_args()
 
     model = CondRealNVPMS(num_breeds=10, image_size=args.image_size)

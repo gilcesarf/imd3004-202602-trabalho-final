@@ -23,7 +23,7 @@ from genpets.data.dataset import FASHION_CLASS_NAMES
 def pad_gray_to_rgb32(arr28: np.ndarray) -> np.ndarray:
     """arr28: HxW uint8 -> 32x32x3 uint8 (pad 2 + replicar canais)."""
     if arr28.ndim != 2:
-        raise ValueError(f"se espera HxW, got {arr28.shape}")
+        raise ValueError(f"espera-se HxW, recebido {arr28.shape}")
     pad = np.pad(arr28, ((2, 2), (2, 2)), mode="constant", constant_values=0)
     return np.stack([pad, pad, pad], axis=-1)
 

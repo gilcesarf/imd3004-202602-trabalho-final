@@ -116,7 +116,7 @@ def main() -> None:
         "decision": "finetuned_segmented",
         "val_metrics": report,
         "history": hist,
-        "note": "Test metrics deferred to etapa 8.",
+        "note": "Métricas de teste adiadas para a etapa 8.",
     }
     ddir = runs_dir() / "classifier"
     ddir.mkdir(parents=True, exist_ok=True)

@@ -1,7 +1,7 @@
-"""Stub de modelo basado en energia (EBM).
+"""Stub de modelo baseado em energia (EBM).
 
-La definicion de energia, objetivo y muestreo se fijara tras el material de la
-disciplina. Enquanto isso só se reserva a interface generate().
+A definição de energia, objetivo e amostragem será fixada após o material da
+disciplina. Enquanto isso, só se reserva a interface generate().
 """
 
 from __future__ import annotations

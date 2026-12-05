@@ -29,7 +29,7 @@ def test_cli_maps() -> None:
     resolve_fashion_families(fams, fashion=True)
     try:
         resolve_fashion_families(["ddpm"], fashion=True)
-        raise AssertionError("debia rechazar ddpm")
+        raise AssertionError("deveria rejeitar ddpm")
     except ValueError as e:
         assert "ddpm_unet" in str(e)
     print("ok cli maps")
@@ -97,7 +97,7 @@ def test_ddpm_seed() -> None:
     m.eval()
     a = m.generate(0, 2, seed=123, device=torch.device("cpu"))
     b = m.generate(0, 2, seed=123, device=torch.device("cpu"))
-    assert torch.allclose(a, b), "generate no determinista"
+    assert torch.allclose(a, b), "generate não determinístico"
     c = m.generate(0, 2, seed=124, device=torch.device("cpu"))
     assert not torch.allclose(a, c)
     print("ok ddpm seed")

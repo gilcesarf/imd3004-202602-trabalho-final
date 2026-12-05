@@ -35,7 +35,7 @@ def main() -> None:
 
     if args.metric:
         if args.metric not in df.columns:
-            raise SystemExit(f"columna ausente: {args.metric}")
+            raise SystemExit(f"coluna ausente: {args.metric}")
         sub = df[["epoch", args.metric]].dropna(subset=[args.metric])
         fig, ax = plt.subplots(figsize=(8, 4))
         if sub.empty:

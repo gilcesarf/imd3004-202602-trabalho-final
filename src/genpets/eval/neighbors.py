@@ -10,7 +10,7 @@ from PIL import Image
 
 
 def nearest_neighbors(query_feats: np.ndarray, gallery_feats: np.ndarray, k: int = 5):
-    # distancias euclideas
+    # distâncias euclidianas
     # query: Q x D, gallery: G x D
     q2 = (query_feats**2).sum(axis=1, keepdims=True)
     g2 = (gallery_feats**2).sum(axis=1, keepdims=True).T

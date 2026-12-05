@@ -79,7 +79,7 @@ class TransferMultiTaskCNN(nn.Module):
         super().__init__()
         self.config = config
         if config.transfer_backbone is None:
-            raise ValueError("transfer_backbone requerido")
+            raise ValueError("transfer_backbone obrigatório")
         backbone, feature_dim = self._build_transfer_backbone(config)
         self.backbone = backbone
         self.feature_dim = feature_dim
@@ -176,9 +176,9 @@ def load_classifier_checkpoint(path: Path, map_location: str | torch.device = "c
         return payload
     if isinstance(payload, dict) and "state_dict" in payload:
         cfg = MultiTaskCNNConfig(**payload.get("config", asdict(FINAL_CONFIG)))
-        # no descargar pesos ImageNet al cargar checkpoint propio
+        # não baixar pesos ImageNet ao carregar checkpoint próprio
         cfg.use_pretrained_weights = False
         model = TransferMultiTaskCNN(num_breeds=int(payload.get("num_breeds", 10)), config=cfg)
         model.load_state_dict(payload["state_dict"])
         return model
-    raise ValueError(f"Formato de checkpoint no soportado: {type(payload)}")
+    raise ValueError(f"Formato de checkpoint não suportado: {type(payload)}")

@@ -1,6 +1,6 @@
 """DDPM condicional simplificado (U-Net pequena + embedding de raça).
 
-Inspirado en labs IMD3004 labs 9/10 (scheduler + proceso reverso).
+Inspirado nos labs IMD3004 9/10 (scheduler + processo reverso).
 """
 
 from __future__ import annotations

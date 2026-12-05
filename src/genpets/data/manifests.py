@@ -1,4 +1,4 @@
-"""Helpers de manifiestos CSV."""
+"""Helpers de manifestos CSV."""
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def read_split_csv(path: Path) -> pd.DataFrame:
     df = pd.read_csv(path)
     expected = {"image_path", "breed", "species"}
     if set(df.columns) != expected and not expected.issubset(set(df.columns)):
-        raise ValueError(f"Columnas inesperadas en {path}: {list(df.columns)}")
+        raise ValueError(f"Colunas inesperadas em {path}: {list(df.columns)}")
     return df[list(expected)].copy()
 
 

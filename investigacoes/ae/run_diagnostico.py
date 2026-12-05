@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Diagnostico aislado AE + prior por raza (checkpoint bloque 0, 128px).
+"""Diagnóstico isolado AE + prior por raça (checkpoint bloco 0, 128px).
 
-Escribe solo dentro de investigacoes/ae/. El resto del repositorio es solo lectura.
+Escreve só em investigacoes/ae/. O restante do repositório é somente leitura.
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ def load_config() -> dict:
     cfg_path = HERE / "config.yaml"
     with cfg_path.open(encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
-    # rutas relativas a investigacoes/ae/
+    # caminhos relativos a investigacoes/ae/
     for key in ("checkpoint", "dataset_dir", "originals_root", "out_dir"):
         p = Path(cfg[key])
         if not p.is_absolute():
@@ -40,7 +40,7 @@ def load_config() -> dict:
 
 
 def tensor_from_composed(path: Path, image_size: int) -> torch.Tensor:
-    """Misma transformacion que SegmentedPetDataset.__getitem__."""
+    """Mesma transformação de SegmentedPetDataset.__getitem__."""
     img = Image.open(path).convert("RGB")
     if img.size != (image_size, image_size):
         img = img.resize((image_size, image_size), Image.Resampling.BILINEAR)
@@ -49,7 +49,7 @@ def tensor_from_composed(path: Path, image_size: int) -> torch.Tensor:
 
 
 def load_mask_aligned(path: Path, image_size: int) -> np.ndarray:
-    """Mascara binaria alineada a la entrada (mismo resize bilineal + umbral)."""
+    """Máscara binária alinhada à entrada (mesmo resize bilinear + limiar)."""
     m = Image.open(path)
     if m.mode not in ("L", "1"):
         m = m.convert("L")
@@ -68,7 +68,7 @@ def load_original_rgb(path: Path, display_size: int = 128) -> np.ndarray:
 
 
 def select_ids(manifest: pd.DataFrame, seed: int, n_per: int) -> pd.DataFrame:
-    """2 por raza y split (train/val), priorizando mezcla ok+fallback."""
+    """2 por raça e split (train/val), priorizando mistura ok+fallback."""
     rng = np.random.default_rng(seed)
     rows = []
     for split in ("train", "val"):
@@ -109,7 +109,7 @@ def save_comparison_grid(
     fig, axes = plt.subplots(n, 4, figsize=(10, 2.4 * n))
     if n == 1:
         axes = np.expand_dims(axes, 0)
-    cols = ["Original", "Entrada AE (denorm)", "Reconstruccion", "Generacion prior (indep.)"]
+    cols = ["Original", "Entrada AE (denorm)", "Reconstrução", "Geração prior (indep.)"]
     for j, c in enumerate(cols):
         axes[0, j].set_title(c, fontsize=10)
     for i, r in enumerate(rows):
@@ -135,9 +135,9 @@ def save_aux_mask_panel(row: dict, composed: np.ndarray, mask: np.ndarray, out_p
     axes[0].imshow(row["original"])
     axes[0].set_title("Original")
     axes[1].imshow(composed)
-    axes[1].set_title("Compuesto en disco")
+    axes[1].set_title("Composto em disco")
     axes[2].imshow(mask, cmap="gray", vmin=0, vmax=1)
-    axes[2].set_title("Mascara alineada")
+    axes[2].set_title("Máscara alinhada")
     for ax in axes:
         ax.axis("off")
     fig.suptitle(f"{row['id']} | {row['breed']} | {row['split']} | {row['seg_status']}")
@@ -185,28 +185,28 @@ def main() -> None:
         "config": raw.get("config"),
         "breed_names": BREED_NAMES,
         "breed_to_idx": BREED_TO_IDX,
-        "input_transform": "RGB uint8/255 -> [-1,1]; resize bilineal solo si size!=image_size",
-        "output_display": "tensor_to_rgb_uint8: (x+1)/2 clamp [0,1] *255 (sin min-max por imagen)",
+        "input_transform": "RGB uint8/255 -> [-1,1]; resize bilinear só se size!=image_size",
+        "output_display": "tensor_to_rgb_uint8: (x+1)/2 clamp [0,1] *255 (sem min-max por imagem)",
         "decoder_activation": "Tanh -> [-1,1]",
         "notes_uncertain": [],
     }
-    # Inferencia sobre epoca real de pesos
+    # Inferência sobre a época real dos pesos
     gs = int(raw.get("global_step") or 0)
     bs = int((raw.get("config") or {}).get("batch_size") or 32)
-    # train elegibles ~1397; steps/epoch ~43-44
+    # train elegíveis ~1397; steps/epoch ~43-44
     steps_per_epoch_est = max(gs // 100, 1) if gs else None
     recovered["weight_epoch_inference"] = {
         "metadata_epoch": raw.get("epoch"),
         "global_step": gs,
         "note": (
-            "Tras el entrenamiento, fit_empirical_prior sobreescribe best.pt/last.pt con "
-            "state_dict del modelo actual (fin de bucle) + prior. El campo epoch del "
-            "checkpoint puede quedar desfasado respecto a los pesos."
+            "Após o treino, fit_empirical_prior sobrescreve best.pt/last.pt com "
+            "state_dict do modelo atual (fim do laço) + prior. O campo epoch do "
+            "checkpoint pode ficar defasado em relação aos pesos."
         ),
         "estimated_steps_per_epoch_if_100_epochs": steps_per_epoch_est,
     }
     if raw.get("prior_fitted") is not True:
-        recovered["notes_uncertain"].append("prior_fitted no True en checkpoint")
+        recovered["notes_uncertain"].append("prior_fitted não é True no checkpoint")
     pm = raw["model"]["prior_mean"]
     ps = raw["model"]["prior_std"]
     recovered["prior_stats"] = {
@@ -235,9 +235,9 @@ def main() -> None:
         json.dumps({"selection_seed": seed, "n_per_breed_split": n_per, "ids": sel_records}, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
-    log(f"seleccionados={len(selected)} (esperado {2 * 10 * n_per})")
+    log(f"selecionados={len(selected)} (esperado {2 * 10 * n_per})")
 
-    # --- Grades de comparacion ---
+    # --- Grades de comparação ---
     g = torch.Generator(device="cpu")
     g.manual_seed(seed)
     grid_meta = []
@@ -256,7 +256,7 @@ def main() -> None:
                 x = tensor_from_composed(comp_path, image_size).unsqueeze(0).to(device)
                 bidx = torch.tensor([BREED_TO_IDX[row["breed"]]], dtype=torch.long, device=device)
                 recon, z = model(x, bidx)
-                # generacion independiente del prior de la raza
+                # geração independente do prior da raça
                 gen = model.generate(int(bidx.item()), n=1, seed=seed + BREED_TO_IDX[row["breed"]] + (0 if split == "train" else 1000), device=device)
                 inp = tensor_to_rgb_uint8(x[0])
                 rec = tensor_to_rgb_uint8(recon[0])
@@ -295,8 +295,8 @@ def main() -> None:
 
     (out_dir / "grid_meta.json").write_text(json.dumps(grid_meta, indent=2), encoding="utf-8")
 
-    # --- MAE sobre todos los elegibles train+val ---
-    log("Calculando MAE train+val elegibles...")
+    # --- MAE sobre todos os elegíveis train+val ---
+    log("Calculando MAE train+val elegíveis...")
     metric_rows = []
     for split in ("train", "val"):
         sub = man[(man["split"] == split) & (man["eligible"] == True)]  # noqa: E712
@@ -375,7 +375,7 @@ def main() -> None:
     overall.to_csv(out_dir / "metrics_overall_by_split.csv", index=False)
     log("overall by split:\n" + overall.to_string(index=False))
 
-    # Figura resumen MAE animal vs full
+    # Figura resumo MAE animal vs full
     fig, ax = plt.subplots(figsize=(6, 4))
     for split, color in (("train", "C0"), ("val", "C1")):
         d = metrics_df[metrics_df["split"] == split]
@@ -384,13 +384,13 @@ def main() -> None:
     ax.set_xlabel("MAE full")
     ax.set_ylabel("MAE animal")
     ax.legend()
-    ax.set_title("Reconstruccion AE: MAE global vs animal")
+    ax.set_title("Reconstrução AE: MAE global vs animal")
     fig.tight_layout()
     fig.savefig(out_dir / "figures" / "mae_full_vs_animal.png", dpi=120)
     plt.close(fig)
 
     log_path.write_text("\n".join(logs) + "\n", encoding="utf-8")
-    log(f"listo. salidas en {out_dir}")
+    log(f"pronto. saídas em {out_dir}")
 
 
 if __name__ == "__main__":

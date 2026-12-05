@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Etapa 3: convertir pesos IMD1114, evaluar en val segmentada y congelar.
+"""Etapa 3: converter pesos IMD1114, avaliar na validação segmentada e congelar.
 
 Não calcula métricas de test (reservadas à etapa 8).
 """
@@ -56,7 +56,7 @@ def convert_legacy_pickle(src: Path, dst: Path) -> None:
         meta={
             "source": str(src.name),
             "decision": "pending_val_eval",
-            "train_images": "data/train.csv (1400, no segmentadas en IMD1114)",
+            "train_images": "data/train.csv (1400, não segmentadas no IMD1114)",
             "selection": "data/val.csv + kfold sobre kfold_train_val.csv",
             "test_held_out": True,
             "breeds": BREED_NAMES,
@@ -96,7 +96,7 @@ def main() -> None:
         "checkpoint": str(out),
         "decision": "reuse_weights" if report["breed_f1_macro"] >= 0.5 else "needs_finetune",
         "val_metrics": report,
-        "note": "Test metrics adiadas para etapa 8. Ajustes só com train; seleção em val.",
+        "note": "Métricas de teste adiadas para a etapa 8. Ajustes só com train; seleção em val.",
         "overlap_audit": {
             "imd1114_train": "data/train.csv",
             "imd1114_val": "data/val.csv",

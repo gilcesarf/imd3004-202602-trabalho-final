@@ -40,7 +40,7 @@ def animal_area_fraction(mask: np.ndarray) -> float:
 
 
 def largest_connected_component(mask: np.ndarray) -> np.ndarray:
-    """Conserva el mayor componente conectado 4-conectado."""
+    """Conserva o maior componente conectado 4-conectado."""
     from scipy import ndimage
 
     labeled, n = ndimage.label(mask.astype(bool))
@@ -69,13 +69,13 @@ class DeepLabPetSegmenter:
     @torch.inference_mode()
     def predict_mask(self, rgb: Image.Image) -> np.ndarray:
         """Devolve máscara bool HxW na resolução da imagem de entrada."""
-        # preprocess de torchvision redimensiona; interpolamos de vuelta
+        # o preprocess do torchvision redimensiona; interpolamos de volta
         batch = self.preprocess(rgb).unsqueeze(0).to(self.device)
         out = self.model(batch)["out"][0]  # C x h' x w'
         probs = torch.softmax(out, dim=0)
         pet = torch.maximum(probs[COCO_CAT], probs[COCO_DOG])
         small = (pet >= self.score_thresh).cpu().numpy()
-        # resize a tamaño original
+        # redimensiona para o tamanho original
         m_img = Image.fromarray((small.astype(np.uint8) * 255), mode="L")
         m_img = m_img.resize(rgb.size, Image.Resampling.NEAREST)
         mask = np.asarray(m_img) > 127
@@ -131,7 +131,7 @@ def build_segmented_dataset(
         trimap_iou = None
         if trimap_path.exists():
             gt = load_trimap(trimap_path)
-            # trimap puede diferir en tamaño raro; ajustar
+            # o trimap pode diferir em tamanho raro; ajustar
             if gt.shape != mask.shape:
                 gt_img = Image.fromarray(gt.astype(np.uint8) * 255, mode="L").resize(
                     rgb.size, Image.Resampling.NEAREST

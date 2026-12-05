@@ -1,4 +1,4 @@
-"""Precision y revocacion de variedades via prdc (lab_4 MPR)."""
+"""Precisão e revocação de variedades via prdc (lab_4 MPR)."""
 
 from __future__ import annotations
 
