@@ -1,27 +1,27 @@
-# IMD3004 — Trabajo final (generacion condicional de pets)
+# IMD3004 — Trabalho final (geração condicional de pets)
 
-Pipeline en Python 3 (sin Jupyter) para generar imagenes de perros/gatos condicionadas por raza, con fondo blanco, y comparar familias generativas. Incluye Fashion-MNIST como **segundo dataset** (pipeline aparte).
+Pipeline em Python 3 (sem Jupyter) para gerar imagens de cães/gatos condicionadas por raça, com fundo branco, e comparar famílias generativas. Inclui Fashion-MNIST como **segundo dataset** (pipeline separado).
 
-**Python validado:** 3.12.x (soportado: 3.11–3.13).
+**Python validado:** 3.12.x (suportado: 3.11–3.13).
 
-## Setup
+## Configuração
 
 ```bash
 ./setup_env.sh
 .venv/bin/python3 -c "import genpets; print(genpets.__version__)"
 ```
 
-`setup_env.sh` crea `.venv/`, instala `requirements.txt` y el paquete local con `pip install -e .` (no hace falta `PYTHONPATH`).
+`setup_env.sh` cria `.venv/`, instala `requirements.txt` e o pacote local com `pip install -e .` (não é necessário `PYTHONPATH`).
 
-## Datos (pets)
+## Dados (pets)
 
-- Originales en `data/` (**solo lectura**).
+- Originais em `data/` (**somente leitura**).
 - Auditoria: `data/audit_v1/`
-- Dataset segmentado: `data/segmentado_128_v1/` (protocolo atual; legado `segmentado_64_v1/` pode existir)
-- Device default: **MPS** (fallback CUDA/CPU) via `genpets.common.device.resolve_device`
+- Dataset segmentado: `data/segmentado_128_v1/` (protocolo atual; o legado `segmentado_64_v1/` pode existir)
+- Dispositivo padrão: **MPS** (fallback CUDA/CPU) via `genpets.common.device.resolve_device`
 - Protocolo: 128 px, 100 épocas, 5 blocos — ver `configs/experiment.yaml`
 
-## Comandos tipicos (pets)
+## Comandos típicos (pets)
 
 ```bash
 .venv/bin/python3 scripts/01_audit.py
@@ -43,14 +43,14 @@ Pipeline en Python 3 (sin Jupyter) para generar imagenes de perros/gatos condici
 
 - Resumo para revisão: [`RESULTADOS_FASHION.md`](RESULTADOS_FASHION.md)
 - Grades do piloto v2: [`index.html`](runs/fashion_mnist/pilot_v2_eval/index.html) (local) · [`README.md`](runs/fashion_mnist/pilot_v2_eval/README.md) (GitHub)
-- Raw: `data/fashion_mnist_raw/` (oficial torchvision, solo lectura tras download)
-- Preparado: `data/fashion_mnist_v1/` (pad 28→32, RGB por replicacion, val estratificada; **sin** segmentacion)
-- Runs: `runs/fashion_mnist/...` (no mezcla artefactos de pets)
+- Bruto: `data/fashion_mnist_raw/` (oficial torchvision, somente leitura após o download)
+- Preparado: `data/fashion_mnist_v1/` (pad 28→32, RGB por replicação, val estratificada; **sem** segmentação)
+- Runs: `runs/fashion_mnist/...` (não mistura artefatos de pets)
 - Protocolo: `configs/experiment_fashion.yaml`
-- Clasificador: `assets/weights/fashion_classifier_frozen.pt`
-- Metricas: `frechet_fashion_clf`, `precision_fashion_clf`, `recall_fashion_clf`, …
+- Classificador: `assets/weights/fashion_classifier_frozen.pt`
+- Métricas: `frechet_fashion_clf`, `precision_fashion_clf`, `recall_fashion_clf`, …
 
-**Estudio definitivo:** ejecutar el pipeline completo localmente:
+**Estudo definitivo:** executar o pipeline completo localmente:
 
 ```bash
 ./run_pipeline_fashion.sh
@@ -58,7 +58,7 @@ Pipeline en Python 3 (sin Jupyter) para generar imagenes de perros/gatos condici
 
 ### Parada controlada (treino)
 
-Apos salvar `last.pt`, o loop encerra se existir a sentinela (nao mata no meio da epoca).
+Após salvar `last.pt`, o loop encerra se existir a sentinela (não mata no meio da época).
 
 ```bash
 # pedir parada (Fashion)
@@ -70,9 +70,9 @@ EPOCHS=50 START_AT=5 ./run_pipeline_fashion.sh
 # opcional: FAMILIES=cgan,ae,vae START_AT=5 ./run_pipeline_fashion.sh
 ```
 
-Obs.: o processo **ja em execucao** so obedece depois de carregar o codigo novo (retoma). Ctrl+C no `run_pipeline_*.sh` tambem cria a sentinela.
+Obs.: o processo **já em execução** só obedece depois de carregar o código novo (retoma). Ctrl+C no `run_pipeline_*.sh` também cria a sentinela.
 
-Comandos unitarios (ejemplo / smoke):
+Comandos unitários (exemplo / smoke):
 
 ```bash
 .venv/bin/python3 scripts/02b_prepare_fashion.py
@@ -82,18 +82,18 @@ Comandos unitarios (ejemplo / smoke):
 .venv/bin/python3 scripts/05_generate_eval.py --family ae --ckpt runs/fashion_mnist/train/ae/seed0/best.pt --dataset data/fashion_mnist_v1 --resolution 32 --n-per-breed 4
 ```
 
-## Documentacion
+## Documentação
 
 - `RESULTADOS_FASHION.md` — protocolo Fashion, hipótese, piloto v2 e link das grades
 - `runs/fashion_mnist/pilot_v2_eval/index.html` — grades + métricas do piloto v2
-- `docs/REFERENCIAS.md` — origen del codigo adaptado
-- `docs/ASSETS.md` — trimaps/pesos e integridad
+- `docs/REFERENCIAS.md` — origem do código adaptado
+- `docs/ASSETS.md` — trimaps/pesos e integridade
 - `configs/experiment.yaml` — protocolo pets congelado
 - `configs/experiment_fashion.yaml` — protocolo Fashion
-- `Plano-Trabalho-Final-IMD3004-202602.md` — plan pedagogico
+- `Plano-Trabalho-Final-IMD3004-202602.md` — plano pedagógico
 - `RESULTADOS.md` — resultados do eixo pets
 
-## Nota sobre Frechet / FID
+## Nota sobre Fréchet / FID
 
-- **Pets:** Inception-v3 (clasificacion torchvision) → **variante interna** de Frechet (no FID canonico).
-- **Fashion:** features del `FashionCNN` congelado → `frechet_fashion_clf` / PRDC `*_fashion_clf`.
+- **Pets:** Inception-v3 (classificação torchvision) → **variante interna** de Fréchet (não é FID canônico).
+- **Fashion:** features do `FashionCNN` congelado → `frechet_fashion_clf` / PRDC `*_fashion_clf`.

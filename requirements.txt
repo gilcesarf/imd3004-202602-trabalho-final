@@ -17,3 +17,6 @@ regex==2024.11.6
 requests==2.32.3
 packaging==24.2
 typing-extensions==4.12.2
+torchview==0.2.7
+graphviz==0.21
+onnx==1.23.2
