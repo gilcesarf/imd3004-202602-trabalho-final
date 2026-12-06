@@ -1,0 +1,23 @@
+{
+  "source": "eval_final",
+  "best_block_per_family": {
+    "ddpm_unet": 1,
+    "ae": 2,
+    "vae": 3,
+    "cgan": 3,
+    "flow_ms": 2
+  },
+  "classes": [
+    "t_shirt_top",
+    "trouser",
+    "pullover",
+    "dress",
+    "coat",
+    "sandal",
+    "shirt",
+    "sneaker",
+    "bag",
+    "ankle_boot"
+  ],
+  "selection": "menor frechet_fashion_clf no teste por família"
+}

@@ -3,6 +3,14 @@
 Documento para revisão rápida do eixo **Fashion** (protocolo, hipótese, piloto v2 e próximos passos).  
 Eixo pets (128×128) permanece em [`RESULTADOS.md`](RESULTADOS.md).
 
+## Curvas de entrenamiento
+
+```bash
+./plot_curva_familia.sh <familia> <bloque> [teste|treino]
+```
+
+Por defecto el puesto del título usa el Fréchet de test. `treino` usa el Fréchet de validación del checkpoint elegido. Menor Fréchet es mejor. Detalle en [`README.md`](README.md).
+
 ## Como abrir as grades do piloto
 
 **Página principal (resumo + grades por classe):**

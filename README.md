@@ -56,6 +56,27 @@ Pipeline em Python 3 (sem Jupyter) para gerar imagens de cães/gatos condicionad
 ./run_pipeline_fashion.sh
 ```
 
+### Curvas de entrenamiento por familia y bloque
+
+El gráfico usa `history.csv` y `summary.json` de `runs/fashion_mnist/main/block_XX/<familia>/`. El panel derecho es el Fréchet de validación de las épocas candidatas. La línea roja marca la época del checkpoint elegido.
+
+El título incluye familia, bloque y el puesto del bloque en esa familia. El puesto usa Fréchet: menor es mejor.
+
+- `teste` (por defecto): Fréchet de test del checkpoint en `runs/fashion_mnist/eval_final/`.
+- `treino`: Fréchet de validación del checkpoint, `best_metric` de `summary.json`. Los runs no calcularon Fréchet sobre el split de train.
+
+```bash
+./plot_curva_familia.sh ae 2
+./plot_curva_familia.sh flow_ms 2 teste
+./plot_curva_familia.sh vae 3 treino
+.venv/bin/python3 scripts/plot_curva_familia.py --family ddpm_unet --block 1 --split teste
+```
+
+Salida por defecto:
+
+- teste: `relatorio_figuras_v2/curvas_<familia>_bloco<N>.png`
+- treino: `relatorio_figuras_v2/curvas_<familia>_bloco<N>_treino.png`
+
 ### Parada controlada (treino)
 
 Após salvar `last.pt`, o loop encerra se existir a sentinela (não mata no meio da época).
